@@ -119,19 +119,17 @@ struct TaskCard: View {
 
     private var titleRow: some View {
         HStack(spacing: 12) {
-            Image(task.plant.photo).resizable().scaledToFill()
-                .frame(width: 44, height: 44)
-                .clipShape(Circle())
+            PlantThumb(plant: task.plant, size: 44)
                 .padding(2)
                 .overlay(Circle().stroke(Color.kAmber, lineWidth: 2.5))
 
             VStack(alignment: .leading, spacing: 2) {
                 // Health cards lead with the problem; the others lead with the plant name.
-                Text(task.headline ?? task.plant.id)
+                Text(task.headline ?? task.plant.name)
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(Color.kInk)
                 if task.headline != nil {
-                    Text(task.plant.id).font(.system(size: 13)).foregroundStyle(Color.kSubtle)
+                    Text(task.plant.name).font(.system(size: 13)).foregroundStyle(Color.kSubtle)
                 }
             }
 

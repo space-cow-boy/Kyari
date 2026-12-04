@@ -5,15 +5,19 @@ Purpose : The app needs local copies of the per-stage plant renders (plants_v2, 
           care facts for the same plants from the dataset. (Garden scene art comes from Figma instead.)
 Inputs  : ~/Kyari_local/plants_v2/renders/<id>_<slug>_s<1-4>.png   (or the Drive copy plants_v2/renders)
           <Team R>/02_Data/Kyari_plant_care_dataset.csv
-Outputs : Kyari/Resources/Stages/*.png (50 %),
-          Kyari/Resources/plants.json   (exact dataset values; empty stays empty)
-How run : python3 tools/import_assets.py            (from the repo root; needs macOS `sips`)
-How checked: prints every copied file count; plants.json has one entry per plant in PLANT_IDS with the
-          dataset's own common_name; the app reads only these files (no network).
+Outputs : Kyari/Resources/Stages/*.png (50 %, the 10 Blender test plants in PLANT_IDS),
+          Kyari/Resources/plants.json   (ALL dataset plants, exact values; empty stays empty).
+          All plants are exported so "Add plant" can search every name; only PLANT_IDS have renders
+          (their `slug` is set, the others have slug "").
+How run : python3 tools/import_assets.py [--care-only]   (from the repo root; needs macOS `sips`)
+          --care-only: only rewrite plants.json (no renders needed).
+          KYARI_TEAM_R=<path to Team R> overrides the Drive folder (it differs per Mac / account).
+How checked: prints every copied file count; plants.json has one entry per dataset row, ids unique,
+          names as in the dataset; the app reads only these files (no network).
 """
 import csv, json, os, shutil, subprocess, sys
 
-TEAM_R = os.path.expanduser('~/Library/CloudStorage/GoogleDrive-ishant.off@gmail.com/My Drive/Team R')
+TEAM_R = os.environ.get('KYARI_TEAM_R') or os.path.expanduser('~/Library/CloudStorage/GoogleDrive-ishant.off@gmail.com/My Drive/Team R')
 BLENDER = os.path.join(TEAM_R, '05_Blender', 'Kyari_blender')
 DATASET = os.path.join(TEAM_R, '02_Data', 'Kyari_plant_care_dataset.csv')
 STAGE_SRC = [os.path.expanduser('~/Kyari_local/plants_v2/renders'), os.path.join(BLENDER, 'plants_v2', 'renders')]
@@ -49,10 +53,14 @@ def copy_stages():
 def export_care():
     with open(DATASET, encoding='utf-8-sig') as fh:
         rows = {int(r['plant_id']): r for r in csv.DictReader(fh)}
-    plants = [{k: rows[pid].get(k, '') for k in CARE_FIELDS} | {'slug': SLUGS[pid]} for pid in PLANT_IDS]
+    plants = [{k: row.get(k, '') for k in CARE_FIELDS} | {'slug': SLUGS.get(pid, '')} for pid, row in rows.items()]
+    assert len({p['plant_id'] for p in plants}) == len(plants), 'duplicate plant_id in the dataset'
+    assert all(pid in rows for pid in PLANT_IDS), 'a render plant is missing from the dataset'
     with open(os.path.join(RES, 'plants.json'), 'w') as fh: json.dump(plants, fh, indent=1, ensure_ascii=False)
     return len(plants)
 
 
 if __name__ == '__main__':
-    print('stage previews', copy_stages()); print('plants in plants.json', export_care())
+    if '--care-only' not in sys.argv:
+        print('stage previews', copy_stages())
+    print('plants in plants.json', export_care())

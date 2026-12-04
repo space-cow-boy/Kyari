@@ -104,21 +104,21 @@ struct MyGardenView: View {
                 .frame(width: BalconyScene.size.width, height: BalconyScene.size.height)
                 .clipped()
 
-            ForEach(BalconyScene.items) { item in
+            ForEach(sceneItems) { item in
                 Image(item.shadow).resizable().scaledToFill()
                     .frame(width: item.shadowFrame.width, height: item.shadowFrame.height)
                     .offset(x: item.shadowFrame.minX, y: item.shadowFrame.minY)
                     .allowsHitTesting(false)   // shadows should never steal a tap
             }
 
-            ForEach(BalconyScene.items) { item in
+            ForEach(sceneItems) { item in
                 Image(item.plant).resizable().scaledToFill()
                     .frame(width: item.plantFrame.width, height: item.plantFrame.height)
                     .offset(x: item.plantFrame.minX, y: item.plantFrame.minY)
                     .onTapGesture { open(item.id) }
             }
 
-            ForEach(BalconyScene.items) { item in
+            ForEach(sceneItems) { item in
                 Button { open(item.id) } label: {
                     GardenPin(label: item.id, needsCare: needsCare(item.id))
                 }
@@ -138,13 +138,16 @@ struct MyGardenView: View {
     /// "Add plant" button and the space page dots, floating over the bottom of the scene.
     private var bottomBar: some View {
         HStack {
-            HStack(spacing: 8) {
-                Text("+").font(.system(size: 18, weight: .bold))
-                Text("Add plant").font(.system(size: 12.5, weight: .semibold))
+            Button { shell.addPlant() } label: {
+                HStack(spacing: 8) {
+                    Text("+").font(.system(size: 18, weight: .bold))
+                    Text("Add plant").font(.system(size: 12.5, weight: .semibold))
+                }
+                .foregroundStyle(.white)
+                .padding(.leading, 10).padding(.trailing, 12).padding(.vertical, 8)
+                .background(Color.kGreen, in: Capsule())
             }
-            .foregroundStyle(.white)
-            .padding(.leading, 10).padding(.trailing, 12).padding(.vertical, 8)
-            .background(Color.kGreen, in: Capsule())
+            .buttonStyle(.plain)
             Spacer()
         }
         .overlay { Image("page_dots").resizable().frame(width: 56, height: 24) }
@@ -152,9 +155,15 @@ struct MyGardenView: View {
         .padding(.bottom, 14)
     }
 
+    /// The balcony art only has the six Figma plants: draw the ones the user has in their garden.
+    /// Other plants (and an empty garden) show an empty balcony for now.
+    private var sceneItems: [GardenItem] {
+        BalconyScene.items.filter { item in garden.plants.contains { $0.name == item.id } }
+    }
+
     /// A plant needs care if any of today's tasks is for it.
     private func needsCare(_ name: String) -> Bool {
-        garden.tasks.contains { $0.plant.id == name }
+        garden.tasks.contains { $0.plant.name == name }
     }
 
     /// Push the plant's profile page.

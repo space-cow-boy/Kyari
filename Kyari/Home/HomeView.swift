@@ -1,5 +1,6 @@
 // HomeView.swift
-// Home tab: greeting, today's Care card and the Garden Moment.
+// Home tab: greeting, today's Care card and the Garden Moment (demo) or Plant journey (real garden).
+// With no plants yet it shows Figma "Home / No plants yet" (14) instead.
 import SwiftUI
 
 /// The Home screen. Reads today's tasks from the shared Garden, so rows disappear as jobs get done.
@@ -11,8 +12,17 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 header
-                careCard
-                GardenMoment()
+                if garden.plants.isEmpty {
+                    NoPlantsCard { shell.addPlant() }
+                    HowItWorksCard()
+                } else {
+                    careCard
+                    if garden.isDemo {
+                        GardenMoment()
+                    } else if let newest = garden.plants.last {
+                        PlantJourneyCard(plant: newest) { shell.openPlant = newest }
+                    }
+                }
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
@@ -32,7 +42,8 @@ struct HomeView: View {
                         .font(.heading(34))
                         .foregroundStyle(Color.kInk)
                 }
-                Text("Sunny and 22°C. Water early, before it gets warm.")
+                // Fixed text: real weather needs a source we can use on-device (no third-party APIs).
+                Text(garden.plants.isEmpty ? "Let's start your garden." : "Sunny and 22°C. Water early, before it gets warm.")
                     .font(.system(size: 15))
                     .foregroundStyle(Color.kSubtle)
             }
@@ -58,15 +69,31 @@ struct HomeView: View {
         // Only the kinds (water / soil / health) that still have something to do.
         let kinds = CareKind.allCases.filter { !garden.tasks($0).isEmpty }
 
+        let upcoming = Array(garden.upcoming().prefix(3))
+
         return VStack(alignment: .leading, spacing: 12) {
-            Text("Care").font(.heading(30)).foregroundStyle(Color.kInk).padding(.leading, 6)
+            HStack {
+                Text("Care").font(.heading(30)).foregroundStyle(Color.kInk)
+                Spacer()
+                if kinds.isEmpty { CaughtUpPill() }
+            }
+            .padding(.leading, 6)
 
             if kinds.isEmpty {
-                Text("All caught up. Nothing to do today.")
-                    .font(.system(size: 15))
-                    .foregroundStyle(Color.kSubtle)
-                    .padding(.leading, 6)
-                    .padding(.vertical, 8)
+                if upcoming.isEmpty {
+                    Text("Nothing to do today.")
+                        .font(.system(size: 15))
+                        .foregroundStyle(Color.kSubtle)
+                        .padding(.leading, 6)
+                        .padding(.vertical, 8)
+                } else {
+                    Text("Upcoming").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.kSubtle)
+                        .padding(.leading, 6)
+                    ForEach(upcoming) { item in
+                        Button { shell.openPlant = item.plant } label: { UpcomingRow(item: item) }
+                            .buttonStyle(.plain)
+                    }
+                }
             }
 
             ForEach(kinds) { kind in
@@ -132,12 +159,10 @@ struct PlantAvatar: View {
 
     var body: some View {
         VStack(spacing: 5) {
-            Image(plant.photo).resizable().scaledToFill()
-                .frame(width: size, height: size)
-                .clipShape(Circle())
+            PlantThumb(plant: plant, size: size)
                 .padding(3)
                 .overlay(Circle().stroke(ringed ? Color.kAmber : .clear, lineWidth: 2.5))
-            Text(plant.id)
+            Text(plant.name)
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(Color.kSubtle)
                 .multilineTextAlignment(.center)
@@ -255,8 +280,183 @@ struct TrailingIcon: LabelStyle {
     }
 }
 
+
+// MARK: - New user and first plant (Figma 14, 2, 75)
+
+/// "No plants yet" card with the big green button (Figma "Home / No plants yet").
+struct NoPlantsCard: View {
+    var onAdd: () -> Void
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Image(systemName: "leaf.fill")
+                .font(.system(size: 34))
+                .foregroundStyle(Color.kGreen)
+                .frame(width: 80, height: 80)
+                .background(Color(hex: 0xFBE6D4), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            Text("No plants yet").font(.heading(28)).foregroundStyle(Color.kInk)
+            Text("Add a plant you own and we will remind you when it needs water, soil care or a check.")
+                .font(.system(size: 15))
+                .foregroundStyle(Color.kSubtle)
+                .multilineTextAlignment(.center)
+            Button(action: onAdd) {
+                Label("Add your first plant", systemImage: "plus")
+                    .font(.system(size: 16, weight: .semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(14)
+                    .foregroundStyle(.white)
+                    .background(Color.kGreen, in: Capsule())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity)
+        .background(.white, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.kHairline))
+    }
+}
+
+/// The three steps under "No plants yet" (Figma "How it works").
+struct HowItWorksCard: View {
+    private let steps: [(icon: String, tint: Color, title: String, text: String)] = [
+        ("camera", Color.kMint, "Take a photo", "We identify the plant for you"),
+        ("sun.max", Color(hex: 0xFCEFD0), "Place it in a space", "We work out its sunlight"),
+        ("drop.fill", Color(hex: 0xDDEBFA), "Get gentle reminders", "Care times shift with weather and growth"),
+    ]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("How it works").font(.heading(22)).foregroundStyle(Color.kInk)
+            ForEach(steps, id: \.title) { step in
+                HStack(spacing: 14) {
+                    Image(systemName: step.icon)
+                        .font(.system(size: 18))
+                        .foregroundStyle(Color.kGreen)
+                        .frame(width: 44, height: 44)
+                        .background(step.tint, in: RoundedRectangle(cornerRadius: 12))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(step.title).font(.system(size: 16, weight: .bold)).foregroundStyle(Color.kInk)
+                        Text(step.text).font(.system(size: 13)).foregroundStyle(Color.kSubtle)
+                    }
+                }
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.white, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.kHairline))
+    }
+}
+
+/// Green "All caught up ✓" pill next to the Care title.
+struct CaughtUpPill: View {
+    var body: some View {
+        Label("All caught up", systemImage: "checkmark")
+            .labelStyle(TrailingIcon())
+            .font(.system(size: 15, weight: .bold))
+            .foregroundStyle(Color.kGreen)
+            .padding(.horizontal, 12).padding(.vertical, 7)
+            .background(Color.kMint, in: Capsule())
+    }
+}
+
+/// One "Upcoming" row: picture, name, "Water, Front balcony" and when it is due.
+struct UpcomingRow: View {
+    let item: UpcomingCare
+
+    var body: some View {
+        HStack(spacing: 12) {
+            PlantThumb(plant: item.plant, size: 44)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.plant.name).font(.system(size: 16, weight: .bold)).foregroundStyle(Color.kInk)
+                Text([item.kind.title, item.plant.space].compactMap { $0 }.joined(separator: ", "))
+                    .font(.system(size: 13)).foregroundStyle(Color.kSubtle)
+            }
+            Spacer()
+            Text(Self.dayLabel(item.date))
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Color(hex: 0x2F6FB5))
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .background(Color(hex: 0xDDEBFA), in: Capsule())
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(Color.kBackground, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .contentShape(Rectangle())
+    }
+
+    /// "Tomorrow", a weekday this week, "Next week", or the date (Figma "Upcoming" chips).
+    static func dayLabel(_ date: Date, today: Date = .now, calendar: Calendar = .current) -> String {
+        let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: today),
+                                           to: calendar.startOfDay(for: date)).day ?? 0
+        switch days {
+        case ...0: return "Today"
+        case 1: return "Tomorrow"
+        case 2...6: return date.formatted(.dateTime.weekday(.wide))
+        case 7...13: return "Next week"
+        default: return date.formatted(.dateTime.day().month(.abbreviated))
+        }
+    }
+}
+
+/// "Your Jade's journey starts today" card for the newest plant (Figma "Plant journey").
+/// Shows our render of its stage until the user can add their own weekly photos.
+struct PlantJourneyCard: View {
+    let plant: GardenPlant
+    var onOpen: () -> Void
+
+    var body: some View {
+        let day = (Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: plant.addedAt),
+                                                    to: Calendar.current.startOfDay(for: .now)).day ?? 0) + 1
+        HStack(alignment: .top, spacing: 14) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Plant journey").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.kInk)
+                Text(day == 1 ? "Your \(plant.name)'s journey starts today" : "Day \(day) with your \(plant.name)")
+                    .font(.system(size: 18, weight: .heavy)).foregroundStyle(Color.kInk)
+                Text("Add a photo each week to see it grow.")
+                    .font(.system(size: 12.5)).foregroundStyle(Color.kSubtle)
+                Spacer(minLength: 0)
+                Button(action: onOpen) {
+                    Label("See the journey", systemImage: "arrow.right")
+                        .labelStyle(TrailingIcon())
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 14).padding(.vertical, 9)
+                        .background(Color.kGreen, in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            ZStack(alignment: .bottomLeading) {
+                PlantThumb(plant: plant, size: 170, cornerRadius: 20)
+                DateChip(text: "Day \(day)").padding(8)
+            }
+            .frame(width: 170, height: 170)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .padding(14)
+        .background(.white, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.kHairline))
+    }
+}
+
 #Preview("Home") {
     HomeView().previewEnvironment()
+}
+
+#Preview("Home / No plants yet") {
+    HomeView()
+        .environment(PlantStore())
+        .environment(Garden(plants: [], tasks: [], isDemo: false))
+        .environment(ShellModel())
+}
+
+#Preview("Home / First plant") {
+    HomeView()
+        .environment(PlantStore())
+        .environment(Garden.firstPlant)
+        .environment(ShellModel())
 }
 
 #Preview("Garden Moment") {

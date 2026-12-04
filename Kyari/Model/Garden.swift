@@ -1,14 +1,41 @@
 // Garden.swift
-// The user's plants and today's care tasks. Home, the care sheets and My Garden all read from here,
+// The user's plants and their care tasks. Home, the care sheets and My Garden all read from here,
 // so marking something done updates every screen at once.
-// For now the content is the Figma demo garden (Garden.demo). Later it will come from saved user data.
+// A new user starts with an empty garden that is saved on the phone (garden.json, no network).
+// Garden.demo is the Figma story, used by previews and the Settings "Load demo garden" switch.
 import SwiftUI
 
-/// A plant the user owns. `Hashable` is needed so a plant can drive navigation (push its page).
-struct GardenPlant: Identifiable, Hashable {
-    let id: String          // display name, also used as the key
-    let photo: String       // avatar image in the asset catalog
-    let dataId: Int?        // plant_id in the care dataset; nil if we have no care facts yet
+/// A plant the user owns. `Hashable` is needed so a plant can drive navigation (push its page),
+/// `Codable` so the garden can be saved as JSON.
+struct GardenPlant: Identifiable, Hashable, Codable {
+    let id: String                // unique key (a UUID for plants the user adds)
+    var name: String              // display name, from the dataset's common_name
+    var photo: String? = nil      // avatar in the asset catalog (demo plants only)
+    let dataId: Int?              // plant_id in the care dataset; nil if we have no care facts yet
+    var addedAt: Date = .now
+    var stage: Int? = nil         // GrowthStage raw value the user picked when adding
+    var space: String? = nil      // where it grows, e.g. "Balcony"
+    var waterEveryDays: Int? = nil   // watering_every_days from the dataset, copied when added
+    var lastWatered: Date? = nil
+
+    /// Demo plants: the name is the id, as before.
+    init(id: String, photo: String, dataId: Int?) {
+        self.id = id; self.name = id; self.photo = photo; self.dataId = dataId
+    }
+
+    /// A plant the user adds from the dataset.
+    init(name: String, dataId: Int?, stage: Int?, space: String?, waterEveryDays: Int?, addedAt: Date = .now) {
+        self.id = UUID().uuidString
+        self.name = name; self.dataId = dataId; self.stage = stage; self.space = space
+        self.waterEveryDays = waterEveryDays; self.addedAt = addedAt
+    }
+
+    /// Next watering day: the last watering (or the day it was added) plus the dataset's interval.
+    func nextWatering(calendar: Calendar = .current) -> Date? {
+        guard let every = waterEveryDays, every > 0 else { return nil }
+        let start = calendar.startOfDay(for: lastWatered ?? addedAt)
+        return calendar.date(byAdding: .day, value: every, to: start)
+    }
 }
 
 /// The three kinds of care on the Home screen. `CaseIterable` lets Home list them in order,
@@ -34,16 +61,88 @@ struct CareTask: Identifiable {
     var prevent: String? = nil    // health only
 }
 
+/// A care job that is not due yet, for the "Upcoming" list on Home.
+struct UpcomingCare: Identifiable {
+    let plant: GardenPlant
+    let kind: CareKind
+    let date: Date
+    var id: String { plant.id + kind.rawValue }
+}
+
 /// The shared garden. A class (not a struct) so every screen looks at the same copy,
-/// and `@Observable` so screens redraw when `tasks` changes.
+/// and `@Observable` so screens redraw when `plants` or `tasks` change.
 @Observable
 final class Garden {
     var plants: [GardenPlant]
     var tasks: [CareTask]
+    /// The demo garden keeps its fixed Figma tasks; a real garden builds tasks from the schedule.
+    private(set) var isDemo: Bool
+    /// Where the real garden is saved. nil = never saved (previews, demo).
+    private let fileURL: URL?
 
-    init(plants: [GardenPlant], tasks: [CareTask]) {
+    init(plants: [GardenPlant], tasks: [CareTask], isDemo: Bool = true, fileURL: URL? = nil) {
         self.plants = plants
         self.tasks = tasks
+        self.isDemo = isDemo
+        self.fileURL = fileURL
+    }
+
+    // MARK: Saved garden
+
+    /// garden.json in Application Support, on this phone only.
+    static var defaultFileURL: URL {
+        let dir = URL.applicationSupportDirectory
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir.appending(path: "garden.json")
+    }
+
+    /// The user's saved garden, or an empty one for a new user.
+    static func loadSaved(from url: URL = defaultFileURL) -> Garden {
+        let plants = (try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode([GardenPlant].self, from: $0) } ?? []
+        let garden = Garden(plants: plants, tasks: [], isDemo: false, fileURL: url)
+        garden.refreshTasks()
+        return garden
+    }
+
+    private func save() {
+        guard !isDemo, let fileURL, let data = try? JSONEncoder().encode(plants) else { return }
+        try? data.write(to: fileURL, options: .atomic)
+    }
+
+    // MARK: Schedule
+
+    /// Rebuild today's tasks from each plant's next watering day. Only water is scheduled for now:
+    /// it is the one care interval the dataset gives as a number (watering_every_days).
+    func refreshTasks(today: Date = .now, calendar: Calendar = .current) {
+        guard !isDemo else { return }
+        let endOfToday = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: today))!
+        tasks = plants.compactMap { plant in
+            guard let due = plant.nextWatering(calendar: calendar), due < endOfToday,
+                  let every = plant.waterEveryDays else { return nil }
+            let overdue = calendar.dateComponents([.day], from: due, to: calendar.startOfDay(for: today)).day ?? 0
+            return CareTask(kind: .water, plant: plant,
+                            tag: overdue > 0 ? "\(overdue) day\(overdue == 1 ? "" : "s") late" : nil,
+                            steps: ["Water every \(every) days (Kyari care data)",
+                                    "Tap Mark All Done when you have watered"])
+        }
+    }
+
+    /// Care that is not due today, soonest first.
+    func upcoming(today: Date = .now, calendar: Calendar = .current) -> [UpcomingCare] {
+        let endOfToday = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: today))!
+        return plants
+            .compactMap { p in p.nextWatering(calendar: calendar).map { UpcomingCare(plant: p, kind: .water, date: $0) } }
+            .filter { $0.date >= endOfToday }
+            .sorted { $0.date < $1.date }
+    }
+
+    // MARK: Changes
+
+    func add(_ plant: GardenPlant) {
+        if isDemo { plants = []; tasks = []; isDemo = false }
+        withAnimation { plants.append(plant) }
+        save()
+        refreshTasks()
     }
 
     /// Today's tasks of one kind, in the order they were added.
@@ -52,18 +151,36 @@ final class Garden {
     }
 
     func plant(named name: String) -> GardenPlant? {
-        plants.first { $0.id == name }
+        plants.first { $0.name == name }
     }
 
     /// Done, all clear and remind-me all take the task off today's list.
+    /// For a real garden, watering also moves that plant's next watering day.
     /// `withAnimation` makes the card or row slide away instead of vanishing.
     func complete(_ task: CareTask) {
+        if !isDemo, task.kind == .water, let i = plants.firstIndex(where: { $0.id == task.plant.id }) {
+            plants[i].lastWatered = .now
+            save()
+        }
         withAnimation { tasks.removeAll { $0.id == task.id } }
     }
 
     func completeAll(_ kind: CareKind) {
-        withAnimation { tasks.removeAll { $0.kind == kind } }
+        tasks(kind).forEach(complete)
     }
+
+    #if DEBUG
+    /// Settings (debug builds): swap in the Figma demo, or wipe the saved garden to test a new user.
+    func loadDemo() {
+        let demo = Garden.demo
+        plants = demo.plants; tasks = demo.tasks; isDemo = true
+    }
+
+    func removeAll() {
+        isDemo = false; plants = []; tasks = []
+        save()
+    }
+    #endif
 }
 
 // MARK: - Demo garden (the Figma story)
@@ -101,5 +218,14 @@ extension Garden {
                          prevent: "A strong spray of plain water knocks them off"),
             ]
         )
+    }
+
+    /// Preview: a new user with one plant added today (Figma "First plant / Home").
+    static var firstPlant: Garden {
+        let g = Garden(plants: [], tasks: [], isDemo: false)
+        g.plants = [GardenPlant(name: "Jade Plant", dataId: 26, stage: GrowthStage.established.rawValue,
+                                space: "Front balcony", waterEveryDays: 14)]
+        g.refreshTasks()
+        return g
     }
 }

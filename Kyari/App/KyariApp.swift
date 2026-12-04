@@ -9,7 +9,7 @@ import SwiftUI
 struct KyariApp: App {
     /// `@State` keeps these objects alive for the whole run of the app.
     @State private var store = PlantStore()   // care facts + plant pictures
-    @State private var garden = Garden.demo   // the user's plants and today's tasks
+    @State private var garden = Garden.loadSaved()   // the user's plants (saved on the phone) and today's tasks
 
     var body: some Scene {
         WindowGroup {
@@ -67,6 +67,13 @@ final class ShellModel {
     var showProfile = false
     var careSheet: CareKind?      // non-nil = the Water / Soil / Health sheet is open
     var openPlant: GardenPlant?   // non-nil = the plant profile page is pushed on top
+    var showAddPlant = false      // the Add plant flow covers the screen
+    var addPlantIsOnboarding = false   // first time after sign-in: "Skip for now" instead of close
+
+    func addPlant(onboarding: Bool = false) {
+        addPlantIsOnboarding = onboarding
+        showAddPlant = true
+    }
 }
 
 /// The app frame: the current tab's screen with the tab bar under it.
@@ -75,6 +82,12 @@ final class ShellModel {
 struct AppShell: View {
     var onSignOut: () -> Void
     @State private var shell = ShellModel()
+    @Environment(Garden.self) private var garden
+    @Environment(PlantStore.self) private var store
+    @Environment(\.scenePhase) private var scenePhase
+    /// The stage question shows once, right after the first sign-in (Figma 79). Skipping it lands on
+    /// the empty Home, which has its own "Add your first plant" button.
+    @AppStorage("didShowFirstPlantQuestion") private var didShowFirstPlantQuestion = false
 
     var body: some View {
         NavigationStack {
@@ -100,16 +113,39 @@ struct AppShell: View {
             }
         }
         .environment(shell)
+        // Sheets and covers get the shared data passed in explicitly: their content is a separate
+        // view tree, and a missing @Environment object crashes the app (seen with the care sheet).
         .sheet(isPresented: $shell.showProfile) {
-            SettingsView(onSignOut: onSignOut)
+            SettingsView(onSignOut: onSignOut).sharedEnvironment(store, garden, shell)
         }
         // `sheet(item:)` opens when careSheet gets a value and closes when it goes back to nil.
+        .fullScreenCover(isPresented: $shell.showAddPlant) {
+            AddPlantFlow(isOnboarding: shell.addPlantIsOnboarding).sharedEnvironment(store, garden, shell)
+        }
+        .onAppear {
+            if !didShowFirstPlantQuestion && garden.plants.isEmpty {
+                didShowFirstPlantQuestion = true
+                shell.addPlant(onboarding: true)
+            }
+        }
+        // A new day can make plants due: rebuild the tasks whenever the app comes back to the front.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { garden.refreshTasks() }
+        }
         .sheet(item: $shell.careSheet) { kind in
             CareSheet(kind: kind)
+                .sharedEnvironment(store, garden, shell)
                 .presentationDetents([.medium, .large])   // half height first, can be pulled up to full
                 .presentationDragIndicator(.visible)      // the small grey handle at the top
                 .presentationBackground(Color.kBackground)
         }
+    }
+}
+
+extension View {
+    /// The three shared objects every screen may read.
+    func sharedEnvironment(_ store: PlantStore, _ garden: Garden, _ shell: ShellModel) -> some View {
+        environment(store).environment(garden).environment(shell)
     }
 }
 
