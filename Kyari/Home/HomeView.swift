@@ -8,10 +8,26 @@ struct HomeView: View {
     @Environment(Garden.self) private var garden
     @Environment(ShellModel.self) private var shell
 
+    /// Figma's sleepy mascot shows when nothing is due; the happy one when there is work or no plants yet.
+    private var mascotRelaxed: Bool {
+        !garden.plants.isEmpty && garden.tasks.isEmpty
+    }
+
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                header
+          VStack(spacing: 0) {   // no gap between the header and the cards: they start at Figma y 228
+            // The hills and mascot sit behind the greeting; the cards start on top of the hills (Figma).
+            ZStack(alignment: .top) {
+                HomeHeaderArt(relaxed: mascotRelaxed)
+                VStack(alignment: .leading, spacing: 0) {
+                    header.padding(.horizontal, 4)
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 16)
+            }
+            // Only reserve space down to where the cards start; the front hill runs on under the cards.
+            .frame(height: HomeHeaderArt.cardsTop, alignment: .top)
+            VStack(alignment: .leading, spacing: 14) {
                 if garden.plants.isEmpty {
                     NoPlantsCard { shell.addPlant() }
                     HowItWorksCard()
@@ -24,17 +40,22 @@ struct HomeView: View {
                     }
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 12)
             .padding(.bottom, 24)
+          }
         }
         .scrollIndicators(.hidden)
         .background(Color.kBackground)
     }
 
-    /// Greeting, weather line and the profile button.
+    /// Profile button on its own row, then the greeting and the weather line under it (Figma:
+    /// profile at y 52, greeting at y 104, subtitle at y 144).
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 8) {
+        // Spacings are tuned so the text lands where Figma has it (Lilita One's line box is taller
+        // than Figma's 0.96 line height): profile top 52, greeting 104, subtitle 144.
+        VStack(alignment: .leading, spacing: -5) {
+            HStack { Spacer(); ProfileButton() }
+            VStack(alignment: .leading, spacing: 14) {
                 // TimelineView re-runs its closure every minute, so the greeting changes
                 // from "Good morning" to "Good afternoon" without reopening the app.
                 TimelineView(.everyMinute) { context in
@@ -44,14 +65,12 @@ struct HomeView: View {
                 }
                 // Fixed text: real weather needs a source we can use on-device (no third-party APIs).
                 Text(garden.plants.isEmpty ? "Let's start your garden." : "Sunny and 22°C. Water early, before it gets warm.")
+                    .frame(maxWidth: 220, alignment: .leading)   // Figma: wraps before the mascot
                     .font(.system(size: 15))
                     .foregroundStyle(Color.kSubtle)
             }
-            Spacer(minLength: 16)
-            ProfileButton()
         }
-        .padding(.top, 12)
-        .padding(.horizontal, 4)
+        .padding(.top, -10)   // profile 10 pt above the safe area, into the status bar's bottom edge
     }
 
     /// Picks the greeting from the hour of the day.
@@ -283,65 +302,114 @@ struct TrailingIcon: LabelStyle {
 
 // MARK: - New user and first plant (Figma 14, 2, 75)
 
-/// "No plants yet" card with the big green button (Figma "Home / No plants yet").
+/// Hills, sun rays and the clay mascot behind the greeting (Figma "Home" header).
+/// Positions are the Figma frame's points (402 wide). The hills stretch to the screen width;
+/// the mascot keeps its distance from the right edge, as in Figma.
+struct HomeHeaderArt: View {
+    var relaxed: Bool
+    /// Figma y that maps to the top of the safe area: the bottom of Figma's status bar (62),
+    /// the same as the safe-area top on current iPhones.
+    private static let y0: CGFloat = 62
+    /// Where the cards start (Figma y 228), so they overlap the front hill.
+    static let cardsTop: CGFloat = 228 - y0
+    private static let figmaWidth: CGFloat = 402
+
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let fromRight = { (x: CGFloat) in w - (Self.figmaWidth - x) }
+            let y = { (figmaY: CGFloat) in figmaY - Self.y0 }
+
+            ZStack(alignment: .topLeading) {
+                Image("home_hills_back").resizable().frame(width: w, height: 90).offset(y: y(160))
+                Image("home_hills_mid").resizable().frame(width: w, height: 80).offset(y: y(166))
+                Image("home_sun_rays").resizable().frame(width: 27, height: 26)
+                    .offset(x: fromRight(relaxed ? 236 : 237), y: y(relaxed ? 134 : 131))
+                if relaxed {
+                    // Sleepy mascot for "All caught up": drawn whole (object-contain), no separate paws.
+                    Image("mascot_relaxed_body").resizable().scaledToFit()
+                        .frame(width: 118, height: 157).offset(x: fromRight(249), y: y(78))
+                } else {
+                    // Happy mascot: body behind the front hill, paws on top of it (Figma component note).
+                    Image("mascot_clay_body").resizable().scaledToFill()
+                        .frame(width: 118, height: 131).clipped().offset(x: fromRight(234), y: y(91 - 3))
+                }
+                Image("home_hills_front").resizable().frame(width: w, height: 70).offset(y: y(180))
+                if !relaxed {
+                    Image("mascot_clay_paws").resizable().scaledToFill()
+                        .frame(width: 100, height: 24).clipped().offset(x: fromRight(243), y: y(192))
+                }
+            }
+        }
+        .frame(height: 250 - Self.y0)   // bottom of the front hill
+        .allowsHitTesting(false)
+    }
+}
+
+/// "No plants yet" card with the big green button (Figma "Home / No plants yet", node 247:3183).
 struct NoPlantsCard: View {
     var onAdd: () -> Void
 
     var body: some View {
-        VStack(spacing: 14) {
-            Image(systemName: "leaf.fill")
-                .font(.system(size: 34))
-                .foregroundStyle(Color.kGreen)
-                .frame(width: 80, height: 80)
-                .background(Color(hex: 0xFBE6D4), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-            Text("No plants yet").font(.heading(28)).foregroundStyle(Color.kInk)
+        VStack(spacing: 10) {
+            Image("home_empty_pot").resizable().frame(width: 80, height: 80)
+            Text("No plants yet").font(.heading(26)).foregroundStyle(Color.kInk)
             Text("Add a plant you own and we will remind you when it needs water, soil care or a check.")
-                .font(.system(size: 15))
+                .font(.system(size: 14))
                 .foregroundStyle(Color.kSubtle)
                 .multilineTextAlignment(.center)
+                .frame(maxWidth: 320)
             Button(action: onAdd) {
-                Label("Add your first plant", systemImage: "plus")
-                    .font(.system(size: 16, weight: .semibold))
-                    .frame(maxWidth: .infinity)
-                    .padding(14)
-                    .foregroundStyle(.white)
-                    .background(Color.kGreen, in: Capsule())
+                HStack(spacing: 6) {
+                    Image(systemName: "plus")
+                    Text("Add your first plant")
+                }
+                .font(.system(size: 15, weight: .semibold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .foregroundStyle(.white)
+                .background(Color.kGreen, in: Capsule())
             }
             .buttonStyle(.plain)
         }
-        .padding(20)
+        .padding(.horizontal, 20)
+        .padding(.top, 26)
+        .padding(.bottom, 22)
         .frame(maxWidth: .infinity)
         .background(.white, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.kHairline))
     }
 }
 
-/// The three steps under "No plants yet" (Figma "How it works").
+/// The three steps under "No plants yet" (Figma "How it works", node 247:3197).
 struct HowItWorksCard: View {
-    private let steps: [(icon: String, tint: Color, title: String, text: String)] = [
-        ("camera", Color.kMint, "Take a photo", "We identify the plant for you"),
-        ("sun.max", Color(hex: 0xFCEFD0), "Place it in a space", "We work out its sunlight"),
-        ("drop.fill", Color(hex: 0xDDEBFA), "Get gentle reminders", "Care times shift with weather and growth"),
+    private let steps: [(icon: String, tile: Color, tint: Color, title: String, text: String)] = [
+        ("camera", Color(hex: 0xE3F7E8), Color.kGreen, "Take a photo", "We identify the plant for you"),
+        ("sun.min", Color(hex: 0xFFF1CC), Color.kSoilText, "Place it in a space", "We work out its sunlight"),
+        ("drop.fill", Color(hex: 0xE3EEFF), Color(hex: 0x2F6FB5), "Get gentle reminders", "Care times shift with weather and growth"),
     ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("How it works").font(.heading(22)).foregroundStyle(Color.kInk)
+        VStack(alignment: .leading, spacing: 0) {
+            Text("How it works").font(.heading(20)).foregroundStyle(Color.kInk)
             ForEach(steps, id: \.title) { step in
-                HStack(spacing: 14) {
+                HStack(spacing: 12) {
                     Image(systemName: step.icon)
                         .font(.system(size: 18))
-                        .foregroundStyle(Color.kGreen)
-                        .frame(width: 44, height: 44)
-                        .background(step.tint, in: RoundedRectangle(cornerRadius: 12))
+                        .foregroundStyle(step.tint)
+                        .frame(width: 42, height: 42)
+                        .background(step.tile, in: RoundedRectangle(cornerRadius: 12))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(step.title).font(.system(size: 16, weight: .bold)).foregroundStyle(Color.kInk)
-                        Text(step.text).font(.system(size: 13)).foregroundStyle(Color.kSubtle)
+                        Text(step.title).font(.system(size: 15, weight: .bold)).foregroundStyle(Color.kInk)
+                        Text(step.text).font(.system(size: 12.5)).foregroundStyle(Color.kSubtle)
                     }
                 }
+                .padding(.vertical, 12)
             }
         }
-        .padding(18)
+        .padding(.horizontal, 18)
+        .padding(.top, 14)
+        .padding(.bottom, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.white, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.kHairline))

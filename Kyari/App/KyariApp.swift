@@ -11,6 +11,8 @@ struct KyariApp: App {
     @State private var store = PlantStore()   // care facts + plant pictures
     @State private var garden = Garden.loadSaved()   // the user's plants (saved on the phone) and today's tasks
 
+    init() { KyariFonts.register() }
+
     var body: some Scene {
         WindowGroup {
             RootView()
