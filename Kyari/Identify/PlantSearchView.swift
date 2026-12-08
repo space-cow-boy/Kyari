@@ -9,7 +9,7 @@ enum PlantChoice {
     case customName(String)
 }
 
-/// Searchable list of all dataset plants (common and botanical names).
+/// Searchable list of all dataset plants (common, botanical and Hinglish names).
 struct PlantSearchView: View {
     var onChoose: (PlantChoice) -> Void
     @Environment(PlantStore.self) private var store
@@ -24,7 +24,17 @@ struct PlantSearchView: View {
                     dismiss()
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(plant.commonName).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.kInk)
+                        HStack(spacing: 8) {
+                            Text(plant.commonName).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.kInk)
+                            // The Hindi name in English letters, for the 37 plants that have one.
+                            if let hindi = plant.hinglishName {
+                                Text(hindi)
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(Color.kGreen)
+                                    .padding(.horizontal, 8).padding(.vertical, 2)
+                                    .background(Color.kMint, in: Capsule())
+                            }
+                        }
                         Text(plant.scientificName).font(.system(size: 13)).foregroundStyle(Color.kSubtle)
                     }
                 }

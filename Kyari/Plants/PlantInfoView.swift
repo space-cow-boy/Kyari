@@ -47,6 +47,8 @@ struct PlantInfoView: View {
         .background(Color.kBackground)
         .ignoresSafeArea(edges: .top)          // let the picture run under the status bar
         .toolbar(.hidden, for: .navigationBar) // we draw our own back button
+        // Plants the user added open on the stage they picked.
+        .onAppear { if let s = plant.stage.flatMap(GrowthStage.init(rawValue:)) { stage = s } }
         .navigationBarBackButtonHidden()
     }
 
@@ -63,7 +65,7 @@ struct PlantInfoView: View {
                 if let render {
                     Image(uiImage: render).resizable().scaledToFit().padding(.top, 60).padding(.bottom, 36)
                 } else {
-                    PlantPhoto(plant: plant)
+                    PlantThumb(plant: plant, size: 220)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -22,7 +22,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 18 C.",
-  "colour_variants": "leaf: green | white-variegated"
+  "colour_variants": "leaf: green | white-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "2",
@@ -47,7 +49,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: golden | marble | neon"
+  "colour_variants": "leaf: golden | marble | neon",
+  "local_name_hi": "",
+  "slug": "golden_pothos"
  },
  {
   "plant_id": "3",
@@ -72,7 +76,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green | brasil | lime"
+  "colour_variants": "leaf: green | brasil | lime",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "4",
@@ -97,7 +103,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "flower: white; leaf: green"
+  "colour_variants": "flower: white; leaf: green",
+  "local_name_hi": "",
+  "slug": "peace_lily"
  },
  {
   "plant_id": "5",
@@ -122,7 +130,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 18 C.",
-  "colour_variants": "flower: red | pink | white; leaf: green"
+  "colour_variants": "flower: red | pink | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "6",
@@ -147,7 +157,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 8 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 21 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 21 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green | black"
+  "colour_variants": "leaf: green | black",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "7",
@@ -172,7 +184,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 6 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 15 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 15 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: silver-green | red-pink"
+  "colour_variants": "leaf: silver-green | red-pink",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "8",
@@ -197,7 +211,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green | white-variegated | pink"
+  "colour_variants": "leaf: green | white-variegated | pink",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "10",
@@ -222,7 +238,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: cream-variegated"
+  "colour_variants": "leaf: cream-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "11",
@@ -247,7 +265,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 10 days or when fully dry; shade from afternoon sun above 35 C. Monsoon (Jul to Sep): water about every 21 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 28 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: green-banded | yellow-edged"
+  "colour_variants": "leaf: green-banded | yellow-edged",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "12",
@@ -272,7 +292,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: white-striped | green"
+  "colour_variants": "leaf: white-striped | green",
+  "local_name_hi": "मुस्ली  Musli",
+  "slug": "spider_plant"
  },
  {
   "plant_id": "14",
@@ -297,7 +319,9 @@
   "common_pests": "Scale, mealybugs, spider mites, thrips.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 6 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 15 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 15 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green | yellow-striped"
+  "colour_variants": "leaf: green | yellow-striped",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "15",
@@ -322,7 +346,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 10 days or when fully dry; shade from afternoon sun above 35 C. Monsoon (Jul to Sep): water about every 21 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 28 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: green | cream-edged"
+  "colour_variants": "leaf: green | cream-edged",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "16",
@@ -347,7 +373,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 10 days or when fully dry; shade from afternoon sun above 35 C. Monsoon (Jul to Sep): water about every 21 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 28 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "17",
@@ -372,7 +400,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "18",
@@ -397,7 +427,9 @@
   "common_pests": "Scale, mealybugs, spider mites, thrips.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "19",
@@ -422,7 +454,9 @@
   "common_pests": "Scale, mealybugs, spider mites, thrips.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green | burgundy | cream-variegated | pink-variegated"
+  "colour_variants": "leaf: green | burgundy | cream-variegated | pink-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "20",
@@ -447,7 +481,9 @@
   "common_pests": "Scale, mealybugs, spider mites, thrips.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green | cream-variegated"
+  "colour_variants": "leaf: green | cream-variegated",
+  "local_name_hi": "पुकर pukar",
+  "slug": ""
  },
  {
   "plant_id": "21",
@@ -472,7 +508,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green | cream-variegated"
+  "colour_variants": "leaf: green | cream-variegated",
+  "local_name_hi": "छिपकली बेल chipkali bel",
+  "slug": ""
  },
  {
   "plant_id": "22",
@@ -497,7 +535,9 @@
   "common_pests": "Mealybugs, scale, spider mites.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 7 days or when fully dry; shade from afternoon sun above 28 C. Monsoon (Jul to Sep): water about every 15 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 20 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "flower: red | pink | white | orange | magenta; leaf: green"
+  "colour_variants": "flower: red | pink | white | orange | magenta; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "23",
@@ -522,7 +562,9 @@
   "common_pests": "Mealybugs, scale, spider mites.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 15 days or when fully dry; shade from afternoon sun above 38 C. Monsoon (Jul to Sep): water about every 32 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 42 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "flower: yellow; leaf: green"
+  "colour_variants": "flower: yellow; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "24",
@@ -547,7 +589,9 @@
   "common_pests": "Mealybugs, scale, spider mites.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 15 days or when fully dry; shade from afternoon sun above 40 C. Monsoon (Jul to Sep): water about every 32 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 42 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "flower: yellow; leaf: green"
+  "colour_variants": "flower: yellow; leaf: green",
+  "local_name_hi": "",
+  "slug": "golden_barrel_cactus"
  },
  {
   "plant_id": "25",
@@ -572,7 +616,9 @@
   "common_pests": "Mealybugs, scale, spider mites.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 15 days or when fully dry; shade from afternoon sun above 35 C. Monsoon (Jul to Sep): water about every 32 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 42 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "flower: pink; leaf: green"
+  "colour_variants": "flower: pink; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "26",
@@ -597,7 +643,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 10 days or when fully dry; shade from afternoon sun above 30 C. Monsoon (Jul to Sep): water about every 21 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 28 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: green | red-edged; flower: white | pink"
+  "colour_variants": "leaf: green | red-edged; flower: white | pink",
+  "local_name_hi": "",
+  "slug": "jade_plant"
  },
  {
   "plant_id": "27",
@@ -622,7 +670,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 10 days or when fully dry; shade from afternoon sun above 32 C. Monsoon (Jul to Sep): water about every 21 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 28 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: blue-green; flower: coral"
+  "colour_variants": "leaf: blue-green; flower: coral",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "28",
@@ -647,7 +697,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 10 days or when fully dry; shade from afternoon sun above 30 C. Monsoon (Jul to Sep): water about every 21 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 28 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: blue-green"
+  "colour_variants": "leaf: blue-green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "29",
@@ -672,7 +724,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 10 days or when fully dry; shade from afternoon sun above 30 C. Monsoon (Jul to Sep): water about every 21 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 28 days, no feeding; bring inside below 12 C.",
-  "colour_variants": "leaf: silver"
+  "colour_variants": "leaf: silver",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "30",
@@ -697,7 +751,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 18 C.",
-  "colour_variants": "leaf: red-veined | green"
+  "colour_variants": "leaf: red-veined | green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "32",
@@ -722,7 +778,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 18 C.",
-  "colour_variants": "leaf: green-patterned"
+  "colour_variants": "leaf: green-patterned",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "33",
@@ -747,7 +805,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 6 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 15 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 15 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green | cream-variegated"
+  "colour_variants": "leaf: green | cream-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "34",
@@ -772,7 +832,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: silver-striped"
+  "colour_variants": "leaf: silver-striped",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "35",
@@ -797,7 +859,9 @@
   "common_pests": "Aphids, mealybugs, spider mites, whiteflies.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 26 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 18 C.",
-  "colour_variants": "flower: purple | blue | pink | white; leaf: green"
+  "colour_variants": "flower: purple | blue | pink | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "36",
@@ -822,7 +886,9 @@
   "common_pests": "Aphids, mealybugs, spider mites, whiteflies.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 18 C.",
-  "colour_variants": "flower: red; leaf: green"
+  "colour_variants": "flower: red; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "37",
@@ -847,7 +913,9 @@
   "common_pests": "Aphids, mealybugs, spider mites, whiteflies.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "flower: red | orange | yellow | pink; leaf: green"
+  "colour_variants": "flower: red | orange | yellow | pink; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "38",
@@ -872,7 +940,9 @@
   "common_pests": "Aphids, mealybugs, spider mites, whiteflies.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "flower: pink; leaf: green"
+  "colour_variants": "flower: pink; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "40",
@@ -897,7 +967,9 @@
   "common_pests": "Aphids, mealybugs, spider mites, whiteflies.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 18 C.",
-  "colour_variants": "leaf: dark-red-veined; flower: white"
+  "colour_variants": "leaf: dark-red-veined; flower: white",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "41",
@@ -922,7 +994,9 @@
   "common_pests": "Scale, mealybugs. Avoid oil sprays on ferns.",
   "pest_warning": "Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 2 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 6 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 6 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": "boston_fern"
  },
  {
   "plant_id": "42",
@@ -947,7 +1021,9 @@
   "common_pests": "Scale, mealybugs. Avoid oil sprays on ferns.",
   "pest_warning": "Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "43",
@@ -972,7 +1048,9 @@
   "common_pests": "Scale, mealybugs. Avoid oil sprays on ferns.",
   "pest_warning": "Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: blue-green"
+  "colour_variants": "leaf: blue-green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "44",
@@ -997,7 +1075,9 @@
   "common_pests": "Spider mites (dry air), scale, mealybugs.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "45",
@@ -1022,7 +1102,9 @@
   "common_pests": "Spider mites (dry air), scale, mealybugs.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": "areca_palm"
  },
  {
   "plant_id": "46",
@@ -1047,7 +1129,9 @@
   "common_pests": "Spider mites (dry air), scale, mealybugs.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "47",
@@ -1072,7 +1156,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: silver-spotted; flower: white"
+  "colour_variants": "leaf: silver-spotted; flower: white",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "48",
@@ -1097,7 +1183,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 26 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: silver | red | purple | green-patterned"
+  "colour_variants": "leaf: silver | red | purple | green-patterned",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "49",
@@ -1122,7 +1210,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 13 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "50",
@@ -1147,7 +1237,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: bronze"
+  "colour_variants": "leaf: bronze",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "51",
@@ -1172,7 +1264,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 10 days or when fully dry; shade from afternoon sun above 32 C. Monsoon (Jul to Sep): water about every 21 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 28 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green | red"
+  "colour_variants": "leaf: green | red",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "52",
@@ -1197,7 +1291,9 @@
   "common_pests": "Scale, mealybugs, spider mites, thrips.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: red-yellow | yellow-green"
+  "colour_variants": "leaf: red-yellow | yellow-green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "53",
@@ -1222,7 +1318,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "54",
@@ -1247,7 +1345,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: red | lime | purple | red-yellow"
+  "colour_variants": "leaf: red | lime | purple | red-yellow",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "55",
@@ -1272,7 +1372,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 7 days or when fully dry; shade from afternoon sun above 30 C. Monsoon (Jul to Sep): water about every 15 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 20 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green | pink-variegated; flower: pink"
+  "colour_variants": "leaf: green | pink-variegated; flower: pink",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "56",
@@ -1297,7 +1399,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 7 days or when fully dry; shade from afternoon sun above 30 C. Monsoon (Jul to Sep): water about every 15 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 20 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: silver-green | pink-variegated"
+  "colour_variants": "leaf: silver-green | pink-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "57",
@@ -1322,7 +1426,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 25 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: green | white-variegated"
+  "colour_variants": "leaf: green | white-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "59",
@@ -1347,7 +1453,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: silver-purple"
+  "colour_variants": "leaf: silver-purple",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "60",
@@ -1372,7 +1480,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: green | white-variegated"
+  "colour_variants": "leaf: green | white-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "61",
@@ -1397,7 +1507,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 26 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: purple | green; flower: pale-pink | white"
+  "colour_variants": "leaf: purple | green; flower: pale-pink | white",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "62",
@@ -1422,7 +1534,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 10 days or when fully dry; shade from afternoon sun above 32 C. Monsoon (Jul to Sep): water about every 21 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 28 days, no feeding; bring inside below 13 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "Gheekumari घीकुमारी",
+  "slug": "aloe_vera"
  },
  {
   "plant_id": "64",
@@ -1447,7 +1561,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 18 C.",
-  "colour_variants": "leaf: white-veined | pink-veined | red-veined"
+  "colour_variants": "leaf: white-veined | pink-veined | red-veined",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "65",
@@ -1472,7 +1588,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 18 C.",
-  "colour_variants": "leaf: pink-spotted | white-spotted | red-spotted"
+  "colour_variants": "leaf: pink-spotted | white-spotted | red-spotted",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "66",
@@ -1497,7 +1615,9 @@
   "common_pests": "Aphids, whiteflies, mealybugs, spider mites; caterpillars outdoors.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (Apr to Jun): water every 6 days; shade from afternoon sun. Monsoon (Jul to Sep): water about every 15 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 15 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "flower: magenta | pink | red | orange | white | purple; leaf: green"
+  "colour_variants": "flower: magenta | pink | red | orange | white | purple; leaf: green",
+  "local_name_hi": "Booganbel बूगनबेल",
+  "slug": ""
  },
  {
   "plant_id": "67",
@@ -1522,7 +1642,9 @@
   "common_pests": "Aphids, whiteflies, mealybugs, spider mites; caterpillars outdoors.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "flower: red | pink | yellow | orange | white; leaf: green"
+  "colour_variants": "flower: red | pink | yellow | orange | white; leaf: green",
+  "local_name_hi": "Gurhal गुढ़ल",
+  "slug": "chinese_hibiscus"
  },
  {
   "plant_id": "68",
@@ -1547,7 +1669,9 @@
   "common_pests": "Scale, mealybugs, spider mites, thrips.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "69",
@@ -1572,7 +1696,9 @@
   "common_pests": "Aphids, mealybugs, spider mites, whiteflies.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 20 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "flower: pink | red | white | purple; leaf: silver-patterned"
+  "colour_variants": "flower: pink | red | white | purple; leaf: silver-patterned",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "70",
@@ -1597,7 +1723,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 9 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 9 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "flower: yellow; leaf: white-veined"
+  "colour_variants": "flower: yellow; leaf: white-veined",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "71",
@@ -1622,7 +1750,9 @@
   "common_pests": "Aphids, mealybugs, spider mites, whiteflies.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 9 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 9 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "flower: salmon | yellow; leaf: green"
+  "colour_variants": "flower: salmon | yellow; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "72",
@@ -1647,7 +1777,9 @@
   "common_pests": "Aphids, mealybugs, spider mites, whiteflies.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 9 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 9 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "flower: pink; leaf: silver-purple"
+  "colour_variants": "flower: pink; leaf: silver-purple",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "73",
@@ -1672,7 +1804,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 9 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 9 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: silver-purple"
+  "colour_variants": "leaf: silver-purple",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "74",
@@ -1697,7 +1831,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 13 days or when fully dry; shade from afternoon sun above 35 C. Monsoon (Jul to Sep): water about every 27 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 36 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "flower: yellow; leaf: green"
+  "colour_variants": "flower: yellow; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "75",
@@ -1722,7 +1858,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 13 days or when fully dry; shade from afternoon sun above 35 C. Monsoon (Jul to Sep): water about every 27 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 36 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "flower: white | yellow; leaf: green"
+  "colour_variants": "flower: white | yellow; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "76",
@@ -1747,7 +1885,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 13 days or when fully dry; shade from afternoon sun above 35 C. Monsoon (Jul to Sep): water about every 27 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 36 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: brown; flower: yellow"
+  "colour_variants": "leaf: brown; flower: yellow",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "82",
@@ -1772,7 +1912,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 13 days or when fully dry; shade from afternoon sun above 35 C. Monsoon (Jul to Sep): water about every 27 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 36 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "83",
@@ -1797,7 +1939,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 13 days or when fully dry; shade from afternoon sun above 35 C. Monsoon (Jul to Sep): water about every 27 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 36 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "84",
@@ -1822,7 +1966,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 13 days or when fully dry; shade from afternoon sun above 35 C. Monsoon (Jul to Sep): water about every 27 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 36 days, no feeding; bring inside below 10 C.",
-  "colour_variants": "leaf: green | cream-variegated"
+  "colour_variants": "leaf: green | cream-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "88",
@@ -1847,7 +1993,9 @@
   "common_pests": "Aphids, whiteflies, mealybugs, spider mites; caterpillars outdoors.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "flower: pink | red | white; leaf: green"
+  "colour_variants": "flower: pink | red | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "91",
@@ -1872,7 +2020,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: copper"
+  "colour_variants": "leaf: copper",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "92",
@@ -1897,7 +2047,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "93",
@@ -1922,7 +2074,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: black-silver-veined"
+  "colour_variants": "leaf: black-silver-veined",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "96",
@@ -1947,7 +2101,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: white-veined"
+  "colour_variants": "leaf: white-veined",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "100",
@@ -1972,7 +2128,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: blue-green"
+  "colour_variants": "leaf: blue-green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "102",
@@ -1997,7 +2155,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "103",
@@ -2022,7 +2182,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "105",
@@ -2047,7 +2209,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: red-green"
+  "colour_variants": "leaf: red-green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "107",
@@ -2072,7 +2236,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: bronze"
+  "colour_variants": "leaf: bronze",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "108",
@@ -2097,7 +2263,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: dark-green"
+  "colour_variants": "leaf: dark-green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "111",
@@ -2122,7 +2290,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "113",
@@ -2147,7 +2317,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "flower: white; leaf: green"
+  "colour_variants": "flower: white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "115",
@@ -2172,7 +2344,9 @@
   "common_pests": "Mealybugs, spider mites, scale, thrips, fungus gnats (over-watering).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "118",
@@ -2197,7 +2371,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green | cream-variegated"
+  "colour_variants": "leaf: green | cream-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "120",
@@ -2222,7 +2398,9 @@
   "common_pests": "Scale, mealybugs, spider mites, thrips.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "121",
@@ -2247,7 +2425,9 @@
   "common_pests": "Scale, mealybugs, spider mites, thrips.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green | cream-edged"
+  "colour_variants": "leaf: green | cream-edged",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "123",
@@ -2272,7 +2452,9 @@
   "common_pests": "Spider mites (dry air), scale, mealybugs.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "124",
@@ -2297,7 +2479,9 @@
   "common_pests": "Spider mites (dry air), scale, mealybugs.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "126",
@@ -2322,7 +2506,9 @@
   "common_pests": "Spider mites (dry air), scale, mealybugs.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "129",
@@ -2347,7 +2533,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 7 days or when fully dry; shade from afternoon sun above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 14 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: white-marked"
+  "colour_variants": "leaf: white-marked",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "136",
@@ -2372,7 +2560,9 @@
   "common_pests": "Scale, mealybugs, spider mites, thrips.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "148",
@@ -2397,7 +2587,9 @@
   "common_pests": "Mealybugs (incl. root mealybugs), spider mites, scale.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer (Apr to Jun): water every 7 days or when fully dry; shade from afternoon sun above 28 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 14 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: cream-variegated"
+  "colour_variants": "leaf: cream-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "151",
@@ -2422,7 +2614,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 9 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 9 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green; flower: pale-pink"
+  "colour_variants": "leaf: green; flower: pale-pink",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "152",
@@ -2447,7 +2641,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 9 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 9 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "flower: red | pink | white; leaf: silver-spotted"
+  "colour_variants": "flower: red | pink | white; leaf: silver-spotted",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "153",
@@ -2472,7 +2668,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 28 C. Monsoon (Jul to Sep): water about every 9 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 9 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: green; flower: white"
+  "colour_variants": "leaf: green; flower: white",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "177",
@@ -2497,7 +2695,9 @@
   "common_pests": "Spider mites (dry air), mealybugs, aphids, whiteflies, fungus gnats.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "Summer (Apr to Jun): water every 4 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 11 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 11 days, no feeding; bring inside below 16 C.",
-  "colour_variants": "leaf: purple; flower: pink"
+  "colour_variants": "leaf: purple; flower: pink",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "901",
@@ -2522,7 +2722,9 @@
   "common_pests": "Rose chafer beetle, scale, mealybugs, caterpillars, thrips, aphids; black spot, powdery mildew, die-back.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Summer (Apr to Jun): water every 1 to 2 days; shade from harsh afternoon sun above 28 C. Monsoon (Jul to Sep): water only when the top soil is dry; watch for black spot. Winter (Oct to Feb): pruning and main flowering season in the plains; feed after pruning.",
-  "colour_variants": "flower: red | pink | white | yellow | orange; leaf: green"
+  "colour_variants": "flower: red | pink | white | yellow | orange; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "902",
@@ -2547,7 +2749,9 @@
   "common_pests": "Bud worm, leaf webber, blossom midge, two-spotted and eriophyid mites; leaf yellowing (iron deficiency, nematodes or root rot), Alternaria leaf spot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants",
   "india_seasons": "Summer: main flowering season; water every 2 to 3 days; watch for mites in dry heat. Monsoon: water only when the top soil dries; avoid waterlogging (root rot). Winter: prune in late November and water less.",
-  "colour_variants": "flower: white; leaf: green"
+  "colour_variants": "flower: white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "903",
@@ -2572,7 +2776,9 @@
   "common_pests": "Mealybug, thrips, cutworms and Helicoverpa caterpillars, red spider mite; leaf spot and root rot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun)",
   "india_seasons": "Can be grown year-round from seed in much of India. Summer: water every 1 to 2 days. Monsoon: avoid waterlogging (root rot). Winter: main flowering season in North India.",
-  "colour_variants": "flower: orange | yellow; leaf: green"
+  "colour_variants": "flower: orange | yellow; leaf: green",
+  "local_name_hi": "गेंदा  Genda",
+  "slug": "marigold"
  },
  {
   "plant_id": "904",
@@ -2597,7 +2803,9 @@
   "common_pests": "Thrips, aphids, leaf-eating caterpillars; root rot, leaf spot, mosaic virus.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Thrips: warm, dry weather as weeds dry out (Mar to Jun)",
   "india_seasons": "Plant or take cuttings April to July; it flowers September to December as days shorten. Summer: water every 1 to 2 days. Monsoon: avoid waterlogging. Winter: flowering; remove spent flowers.",
-  "colour_variants": "flower: yellow | white | pink | purple | orange | red; leaf: green"
+  "colour_variants": "flower: yellow | white | pink | purple | orange | red; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "905",
@@ -2622,7 +2830,9 @@
   "common_pests": "Leaf rollers (neem-based sprays for organic control); powdery mildew, seedling blight and root rot.",
   "pest_warning": "Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Summer: water every 1 to 2 days (NMPB: about 3 field irrigations a month in summer). Monsoon: little or no extra watering; avoid waterlogging. Winter: protect from frost and cold nights; bring indoors near freezing.",
-  "colour_variants": "leaf: green | purple"
+  "colour_variants": "leaf: green | purple",
+  "local_name_hi": "Tulsi तुलसी",
+  "slug": ""
  },
  {
   "plant_id": "906",
@@ -2647,7 +2857,9 @@
   "common_pests": "Southern bacterial wilt, phytophthora blight and root rot, black root rot. No insect pests listed by the source.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Summer: thrives in heat; water every 2 to 3 days. Monsoon: most at risk of root rot, keep out of standing water. Winter: growth slows below about 10 C.",
-  "colour_variants": "flower: pink | white | magenta | purple; leaf: green"
+  "colour_variants": "flower: pink | white | magenta | purple; leaf: green",
+  "local_name_hi": "सदाबहार Sadabahar",
+  "slug": ""
  },
  {
   "plant_id": "907",
@@ -2672,7 +2884,9 @@
   "common_pests": "Aphids, scale, mealybugs; rot if the soil stays wet; fungal leaf spot.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer: water when the soil is dry, about weekly. Monsoon: protect from continuous rain (rot). Winter: may drop leaves and rest; water very little; bring in below 13 C.",
-  "colour_variants": "flower: pink | red | white; leaf: green"
+  "colour_variants": "flower: pink | red | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "908",
@@ -2697,7 +2911,9 @@
   "common_pests": "Aphids, slugs; crown rot in poorly drained soil.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov)",
   "india_seasons": "Summer: thrives in heat and sun; water every 3 to 5 days. Monsoon: keep out of waterlogging. Winter: flowers less; sow again in spring.",
-  "colour_variants": "flower: pink | red | orange | yellow | white; leaf: green"
+  "colour_variants": "flower: pink | red | orange | yellow | white; leaf: green",
+  "local_name_hi": "Nonia नोनिया",
+  "slug": ""
  },
  {
   "plant_id": "909",
@@ -2722,7 +2938,9 @@
   "common_pests": "Aphids, thrips, scale, mealybugs, bagworms, nematodes; sooty mould, root rot.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Flowers mainly in the warm months and on and off all year in warm areas. Keep it above 10 C.",
-  "colour_variants": "flower: red | orange | yellow | pink | white; leaf: green"
+  "colour_variants": "flower: red | orange | yellow | pink | white; leaf: green",
+  "local_name_hi": "Rugmini रुग्मिनी",
+  "slug": ""
  },
  {
   "plant_id": "910",
@@ -2747,7 +2965,9 @@
   "common_pests": "Mealybugs, whiteflies, aphids, mites (occasional).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Long flowering season in warm weather. Drops leaves below about 13 C; heavy rain damages the flowers.",
-  "colour_variants": "flower: orange | yellow | red; leaf: green"
+  "colour_variants": "flower: orange | yellow | red; leaf: green",
+  "local_name_hi": "प्रियदर्श priyadarsha",
+  "slug": ""
  },
  {
   "plant_id": "911",
@@ -2772,7 +2992,9 @@
   "common_pests": "Thrips, aphids, spider mites, scale, root-knot nematode; basal stem rot, anthracnose.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Plant bulbs in June to July (Tamil Nadu); flowers in summer and autumn. Water less once the leaves yellow and the bulb goes dormant.",
-  "colour_variants": "flower: white; leaf: green"
+  "colour_variants": "flower: white; leaf: green",
+  "local_name_hi": "रजनीगंधा Rajanigandha",
+  "slug": ""
  },
  {
   "plant_id": "912",
@@ -2797,7 +3019,9 @@
   "common_pests": "Aphids, whiteflies, thrips, red spider mites, leaf miners, root-knot nematode; powdery mildew, grey mould, flower bud rot, root rot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Whiteflies: warm, dry weather (Mar to Jun); Thrips: warm, dry weather as weeds dry out (Mar to Jun); Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Can be grown all year; ideal 22 to 25 C by day and 12 to 16 C at night. Drip watering every 2 to 3 days in production.",
-  "colour_variants": "flower: red | orange | yellow | pink | white; leaf: green"
+  "colour_variants": "flower: red | orange | yellow | pink | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "913",
@@ -2822,7 +3046,9 @@
   "common_pests": "Pests and diseases are common (the source names none).",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Winter flower in the Indian plains: plant tubers or cuttings in October to November for December to March flowers.",
-  "colour_variants": "flower: red | pink | yellow | orange | white | purple; leaf: green"
+  "colour_variants": "flower: red | pink | yellow | orange | white | purple; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "914",
@@ -2847,7 +3073,9 @@
   "common_pests": "Aphids, mites, Japanese beetles; powdery mildew, leaf spots, root rots, blights.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Summer to autumn flowers; may slow in peak heat. In India sow in February to March or June to July.",
-  "colour_variants": "flower: red | pink | orange | yellow | white | purple; leaf: green"
+  "colour_variants": "flower: red | pink | orange | yellow | white | purple; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "915",
@@ -2872,7 +3100,9 @@
   "common_pests": "No insect or disease pests listed; self-seeds and can become weedy.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Frost-tender annual that flowers from spring to autumn. In India sow with the monsoon, June to July.",
-  "colour_variants": "flower: pink | red | purple | white; leaf: green"
+  "colour_variants": "flower: pink | red | purple | white; leaf: green",
+  "local_name_hi": "गुल मेहेंदी Gul-mehndi",
+  "slug": ""
  },
  {
   "plant_id": "916",
@@ -2897,7 +3127,9 @@
   "common_pests": "Aphids, caterpillars; petal blight in rainy, humid weather; viruses.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov)",
   "india_seasons": "Cool-season annual: plant in October to November for winter and spring flowers in the plains.",
-  "colour_variants": "flower: purple | pink | red | white; leaf: green"
+  "colour_variants": "flower: purple | pink | red | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "917",
@@ -2922,7 +3154,9 @@
   "common_pests": "Rust (orange powder under the leaves) is the main problem; remove fallen leaves.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Flowers May to November; may drop leaves in the cool season. Sensitive to cold.",
-  "colour_variants": "flower: pink | red | white | yellow; leaf: green"
+  "colour_variants": "flower: pink | red | white | yellow; leaf: green",
+  "local_name_hi": "चम्पा Champa, गोबर चंपा Gobar Champa, गुलचीन Gulachin",
+  "slug": ""
  },
  {
   "plant_id": "918",
@@ -2947,7 +3181,9 @@
   "common_pests": "Scale, chewing insects; spider mites and whiteflies when kept indoors. No serious diseases.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Whiteflies: warm, dry weather (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Flowers spring to autumn, almost all year in warm areas. Heat and drought tolerant.",
-  "colour_variants": "flower: yellow; leaf: green"
+  "colour_variants": "flower: yellow; leaf: green",
+  "local_name_hi": "Piliya पीलिया",
+  "slug": ""
  },
  {
   "plant_id": "919",
@@ -2972,7 +3208,9 @@
   "common_pests": "No known pests or diseases listed.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Flowers summer to autumn.",
-  "colour_variants": "flower: yellow; leaf: green"
+  "colour_variants": "flower: yellow; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "920",
@@ -2997,7 +3235,9 @@
   "common_pests": "No significant problems; watch for whiteflies.",
   "pest_warning": "Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Flowers summer to autumn, followed by yellow-orange berries.",
-  "colour_variants": "flower: purple | white; leaf: green | golden"
+  "colour_variants": "flower: purple | white; leaf: green | golden",
+  "local_name_hi": "नीलकांता  Nilkanta",
+  "slug": ""
  },
  {
   "plant_id": "921",
@@ -3022,7 +3262,9 @@
   "common_pests": "Aphids, mealybugs, spider mites; root and stem rot from overwatering; powdery mildew.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Flowers late winter to spring. Needs about 14 hours of darkness a day for 6 weeks to set buds.",
-  "colour_variants": "flower: red | orange | yellow | pink | white; leaf: green"
+  "colour_variants": "flower: red | orange | yellow | pink | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "922",
@@ -3047,7 +3289,9 @@
   "common_pests": "Whiteflies (on stressed plants), aphids, thrips, scale.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Whiteflies: warm, dry weather (Mar to Jun); Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Fragrant flowers in spring and summer.",
-  "colour_variants": "flower: white; leaf: green"
+  "colour_variants": "flower: white; leaf: green",
+  "local_name_hi": "Gandhraj गंधराज",
+  "slug": ""
  },
  {
   "plant_id": "923",
@@ -3072,7 +3316,9 @@
   "common_pests": "Aphids, aster leafhopper, loopers; stem canker, powdery mildew, grey mould.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Long flowering season. In India sow in February to March or June to July.",
-  "colour_variants": "flower: pink | white | magenta; leaf: green"
+  "colour_variants": "flower: pink | white | magenta; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "924",
@@ -3097,7 +3343,9 @@
   "common_pests": "Slugs, snails; aphids and spider mites indoors; root rot; flowers rot in rain and high humidity.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov)",
   "india_seasons": "Thrives in heat and humidity; flowers from late spring to the first cold. In India sow in March to June.",
-  "colour_variants": "flower: red | yellow | orange | pink; leaf: green"
+  "colour_variants": "flower: red | yellow | orange | pink; leaf: green",
+  "local_name_hi": "गरखा Garkha, जंगली मुर्गा Jangali murga, कुरडू Kurdu, मोरशिखा Morshikha, सफेद मुर्गा Safed Murga, सिलियारी भाजी Siliyari Bhaji, सिलमिली Silmili",
+  "slug": ""
  },
  {
   "plant_id": "925",
@@ -3122,7 +3370,9 @@
   "common_pests": "Aphids, spider mites, whiteflies (mainly under cover); damping-off, powdery mildew, botrytis.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Whiteflies: warm, dry weather (Mar to Jun); Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Needs warmth; flowers from summer to the first cold. A winter to spring bedding plant in the Indian plains.",
-  "colour_variants": "flower: red | purple | white; leaf: green"
+  "colour_variants": "flower: red | purple | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "926",
@@ -3147,7 +3397,9 @@
   "common_pests": "Scale, mealybug, thrips, mites; leaf spots, stem and root rots, botrytis blight.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Flowers through the growing season, almost all year in warm areas. Keep above about 2 C.",
-  "colour_variants": "flower: red | pink | yellow | white; leaf: green"
+  "colour_variants": "flower: red | pink | yellow | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "927",
@@ -3172,7 +3424,9 @@
   "common_pests": "Aphids, caterpillars, mealybugs, scale; leaf spot, sooty mould, Armillaria.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Flowers late spring to late summer. Drought tolerant; damaged at 0 C.",
-  "colour_variants": "flower: pink | white | red; leaf: green"
+  "colour_variants": "flower: pink | white | red; leaf: green",
+  "local_name_hi": "कनेर Kaner, करब्बी Karabbi, करवीर Karavir, ललदंबु Laldambu, प्रतिहास Pratihas",
+  "slug": ""
  },
  {
   "plant_id": "928",
@@ -3197,7 +3451,9 @@
   "common_pests": "Spider mites, aphids, caterpillars.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov)",
   "india_seasons": "Flowers spring to autumn, and almost all year in warm areas.",
-  "colour_variants": "flower: red | pink | white | purple; leaf: green"
+  "colour_variants": "flower: red | pink | white | purple; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "929",
@@ -3222,7 +3478,9 @@
   "common_pests": "Slugs, snails, red spider mites, caterpillars, thrips; leaf spot, powdery mildew, black root rot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Cool-weather plant that dies in summer heat: plant October to November in the plains for winter and spring flowers.",
-  "colour_variants": "flower: purple | yellow | white | blue | orange; leaf: green"
+  "colour_variants": "flower: purple | yellow | white | blue | orange; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "930",
@@ -3247,7 +3505,9 @@
   "common_pests": "Slugs, snails, aphids, whiteflies; powdery mildew, cucumber mosaic virus.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Whiteflies: warm, dry weather (Mar to Jun); Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Does poorly in hot summers: sow October to November in the plains for winter flowers.",
-  "colour_variants": "flower: orange | yellow; leaf: green"
+  "colour_variants": "flower: orange | yellow; leaf: green",
+  "local_name_hi": "गुले अशर्फ़ी Gul-e-Ashrafi, गेंदा Genda",
+  "slug": ""
  },
  {
   "plant_id": "931",
@@ -3272,7 +3532,9 @@
   "common_pests": "Slugs and snails in too much shade; crown rot and rust in poorly drained soil.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Does not like hot, humid summers: a winter to spring flower in the plains.",
-  "colour_variants": "flower: red | pink | white; leaf: green"
+  "colour_variants": "flower: red | pink | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "932",
@@ -3297,7 +3559,9 @@
   "common_pests": "Aphids, spider mites, leafhoppers; wilt, stem rot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov)",
   "india_seasons": "Cool-weather annual: a winter flower in the plains (sowing time not confirmed from TNAU).",
-  "colour_variants": "flower: purple | pink | white | red; leaf: green"
+  "colour_variants": "flower: purple | pink | white | red; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "933",
@@ -3322,7 +3586,9 @@
   "common_pests": "Aphids, spider mites, nematodes, slugs; powdery mildew, downy mildew, Verticillium wilt.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Flowers late spring to early autumn; not cold tolerant and sensitive to heat.",
-  "colour_variants": "flower: red | pink | white | orange | purple; leaf: green"
+  "colour_variants": "flower: red | pink | white | orange | purple; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "934",
@@ -3347,7 +3613,9 @@
   "common_pests": "Mealybugs, slugs, snails, bulb mites.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "Flowers winter to spring about five weeks after potting. Injured below about 2 C.",
-  "colour_variants": "flower: red | white | pink | orange; leaf: green"
+  "colour_variants": "flower: red | white | pink | orange; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "935",
@@ -3372,7 +3640,9 @@
   "common_pests": "",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Flowers spring to autumn depending on the species; in India often right after rain.",
-  "colour_variants": "flower: pink | white | yellow; leaf: green"
+  "colour_variants": "flower: pink | white | yellow; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "936",
@@ -3397,7 +3667,9 @@
   "common_pests": "Canna leaf roller, Japanese beetles, aphids; canna rust, canna yellow mottle and yellow streak viruses.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov)",
   "india_seasons": "Flowers in late summer and autumn (August to October).",
-  "colour_variants": "flower: red | orange | yellow; leaf: green | bronze"
+  "colour_variants": "flower: red | orange | yellow; leaf: green | bronze",
+  "local_name_hi": "सर्वज्जय Sarvajjaya",
+  "slug": ""
  },
  {
   "plant_id": "937",
@@ -3422,7 +3694,9 @@
   "common_pests": "Mealybugs.",
   "pest_warning": "Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "Deciduous types need less water in late autumn and early winter to set flowers.",
-  "colour_variants": "flower: purple | white | pink; leaf: green"
+  "colour_variants": "flower: purple | white | pink; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "938",
@@ -3447,7 +3721,9 @@
   "common_pests": "Mealybugs, red spider mites, scale, whiteflies; root and stem rot from overwatering.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Red bracts in winter. To colour again: from late September give 16 hours of full darkness and 8 hours of bright light daily.",
-  "colour_variants": "flower: red | white | pink; leaf: green"
+  "colour_variants": "flower: red | white | pink; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "939",
@@ -3472,7 +3748,9 @@
   "common_pests": "Slugs and snails; no serious diseases.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Leaves die back in the cool season; store tubers dry above about 7 C and replant in spring. At its best in the monsoon.",
-  "colour_variants": "leaf: pink | white | red"
+  "colour_variants": "leaf: pink | white | red",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "940",
@@ -3497,7 +3775,9 @@
   "common_pests": "Mites, thrips, mealybugs, scale; leaf spot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Flowers in spring; rarely flowers as a houseplant. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: red-edged | tricolor"
+  "colour_variants": "leaf: red-edged | tricolor",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "941",
@@ -3522,7 +3802,9 @@
   "common_pests": "Red spider mites, mealybugs, scale; no serious diseases.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Flowers in summer; rarely flowers indoors. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green | yellow-variegated"
+  "colour_variants": "leaf: green | yellow-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "942",
@@ -3547,7 +3829,9 @@
   "common_pests": "Mites, mealybugs, scale, thrips; mild leaf spot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Small yellow flowers in spring; indoor plants rarely flower. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "943",
@@ -3572,7 +3856,9 @@
   "common_pests": "Slugs, snails, scale, mealybugs, leaf nematodes; bacterial leaf diseases.",
   "pest_warning": "Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "944",
@@ -3597,7 +3883,9 @@
   "common_pests": "Scale, mealybugs; root rot from overwatering; leaf spot when water sits on leaves.",
   "pest_warning": "Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Flowers late spring to early summer. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: white-banded"
+  "colour_variants": "leaf: white-banded",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "945",
@@ -3622,7 +3910,9 @@
   "common_pests": "Mealybugs, whiteflies, spider mites; root rot, leaf spot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Small white flowers at any time of year.",
-  "colour_variants": "leaf: green-purple | tricolor"
+  "colour_variants": "leaf: green-purple | tricolor",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "946",
@@ -3647,7 +3937,9 @@
   "common_pests": "Bagworms, spider mites.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants",
   "india_seasons": "Small flowers in spring; cones in summer and autumn. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green | golden"
+  "colour_variants": "leaf: green | golden",
+  "local_name_hi": "मोरपंखी Morpankhi, मयूरपंखी mayurpankhi",
+  "slug": ""
  },
  {
   "plant_id": "947",
@@ -3672,7 +3964,9 @@
   "common_pests": "Aphids, scale, spider mites, fungus gnats, thrips, mealybugs; leaf spot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep); Fungus gnats: soil kept wet: monsoon (Jul to Sep) and overwatered pots",
   "india_seasons": "White to pale lavender fragrant flowers in spring or summer. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: red | pink | green"
+  "colour_variants": "leaf: red | pink | green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "948",
@@ -3697,7 +3991,9 @@
   "common_pests": "",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Long flowering season in summer and autumn.",
-  "colour_variants": "flower: purple | blue | pink | white; leaf: green"
+  "colour_variants": "flower: purple | blue | pink | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "949",
@@ -3722,7 +4018,9 @@
   "common_pests": "Generally pest-free and disease-free.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Strongly scented flowers open at night, mainly in summer; free-flowering in the tropics.",
-  "colour_variants": "flower: cream; leaf: green"
+  "colour_variants": "flower: cream; leaf: green",
+  "local_name_hi": "रात की रानी Rat ki rani",
+  "slug": ""
  },
  {
   "plant_id": "950",
@@ -3747,7 +4045,9 @@
   "common_pests": "Whiteflies, scales, caterpillars, nematodes; sooty mould.",
   "pest_warning": "Whiteflies: warm, dry weather (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Flowers most of the year, most in the warm months; light scent at night.",
-  "colour_variants": "flower: white; leaf: green"
+  "colour_variants": "flower: white; leaf: green",
+  "local_name_hi": "चांदनी Chandni, पिण्डपुष्प Pindpushp, पिण्डीतगर Pinditagar, पीतपुष्प Pithpushp, तगर Tagar",
+  "slug": ""
  },
  {
   "plant_id": "951",
@@ -3772,7 +4072,9 @@
   "common_pests": "Pink hibiscus mealybug; spider mite (Oligonychus punicae); bee hawk moth caterpillar (Cephonodes hylas, recorded on the coffee family).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "",
-  "colour_variants": "flower: red | pink | white; leaf: green"
+  "colour_variants": "flower: red | pink | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "952",
@@ -3797,7 +4099,9 @@
   "common_pests": "Asian citrus psyllid (also carries citrus greening disease); giant whitefly.",
   "pest_warning": "Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Flowers all year with a strong citrus-like scent; red fruits follow.",
-  "colour_variants": "flower: white; leaf: green"
+  "colour_variants": "flower: white; leaf: green",
+  "local_name_hi": "Kamini कामिनी",
+  "slug": ""
  },
  {
   "plant_id": "953",
@@ -3822,7 +4126,9 @@
   "common_pests": "Mealybugs, spider mites.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "Flowers most of the year with enough light and warmth, most in summer. May drop leaves when cool: then water just enough to keep the soil from drying out until new growth starts.",
-  "colour_variants": "flower: white-red; leaf: green"
+  "colour_variants": "flower: white-red; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "954",
@@ -3847,7 +4153,9 @@
   "common_pests": "Chilli thrips (Scirtothrips dorsalis); spider mite (Oligonychus punicae).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Thrips: warm, dry weather as weeds dry out (Mar to Jun)",
   "india_seasons": "Flowers spring to autumn; clusters open white, turn pink, then red over about 3 days; pleasant scent.",
-  "colour_variants": "flower: white | pink | red; leaf: green"
+  "colour_variants": "flower: white | pink | red; leaf: green",
+  "local_name_hi": "मधु मालती Madhu Malati",
+  "slug": ""
  },
  {
   "plant_id": "955",
@@ -3872,7 +4180,9 @@
   "common_pests": "Aphids, caterpillars, mites, whiteflies, mealybugs; bacterial leaf spot and blight, Botrytis blight, oedema (overwatering and high humidity).",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Flowers continuously with enough light. Ideal 18 to 21 C by day and about 13 C at night, so in the plains it does best from October to March.",
-  "colour_variants": "flower: red | pink | white | orange | purple; leaf: green"
+  "colour_variants": "flower: red | pink | white | orange | purple; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "956",
@@ -3897,7 +4207,9 @@
   "common_pests": "Gladiolus thrips; corm and stem rots.",
   "pest_warning": "Thrips: warm, dry weather as weeds dry out (Mar to Jun)",
   "india_seasons": "Plant after the cold has passed, in batches 7 to 14 days apart for a longer show. Store lifted corms cool (about 10 C) and dry.",
-  "colour_variants": "flower: red | pink | white | yellow | orange | purple; leaf: green"
+  "colour_variants": "flower: red | pink | white | yellow | orange | purple; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "957",
@@ -3922,7 +4234,9 @@
   "common_pests": "No major pest or disease problems.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Small fragrant flowers on mature plants in spring or summer (genus page). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: yellow-edged | green"
+  "colour_variants": "leaf: yellow-edged | green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "958",
@@ -3947,7 +4261,9 @@
   "common_pests": "Scale insects; generally disease-free.",
   "pest_warning": "Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "",
-  "colour_variants": "leaf: green | cream-variegated"
+  "colour_variants": "leaf: green | cream-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "178",
@@ -3972,7 +4288,9 @@
   "common_pests": "Mealybugs, scale, aphids, spider mites; root rot from overwatering; powdery mildew in humid, still air.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; Scale insects: warm weather (Apr to Sep); Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Summer (Apr to Jun): water every 3 days; shade from afternoon sun and move indoors when it is above 30 C. Monsoon (Jul to Sep): water about every 8 days; keep out of standing rain; watch for fungus gnats and rot. Winter (Nov to Feb): water about every 8 days, no feeding; bring inside below 15 C.",
-  "colour_variants": "leaf: silver-patterned"
+  "colour_variants": "leaf: silver-patterned",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "959",
@@ -3997,7 +4315,9 @@
   "common_pests": "Generally free of pests and disease; whiteflies can damage it.",
   "pest_warning": "Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Flowers summer to autumn. Water moderately while flowering, sparingly in winter; not cold tolerant and may die back, then regrow in spring.",
-  "colour_variants": "flower: red; leaf: green"
+  "colour_variants": "flower: red; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "960",
@@ -4022,7 +4342,9 @@
   "common_pests": "No pests listed in our sources.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Evergreen in warm climates; purple flowers with a yellow throat on and off through the warm months.",
-  "colour_variants": "flower: purple | white; leaf: green"
+  "colour_variants": "flower: purple | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "961",
@@ -4047,7 +4369,9 @@
   "common_pests": "No pests listed in our sources.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "White fragrant flowers in summer and autumn; cannot take cold.",
-  "colour_variants": "flower: white; leaf: green"
+  "colour_variants": "flower: white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "962",
@@ -4072,7 +4396,9 @@
   "common_pests": "Mealybugs, thrips; rot and fungal diseases.",
   "pest_warning": "Mealybugs: warm weather, all year indoors; Thrips: warm, dry weather as weeds dry out (Mar to Jun)",
   "india_seasons": "Flowers from spring to the first cold; tolerates hot summers, some mild drought and heavy shade. Keep it out of cold.",
-  "colour_variants": "flower: red | pink | white; leaf: green | bronze"
+  "colour_variants": "flower: red | pink | white; leaf: green | bronze",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "963",
@@ -4097,7 +4423,9 @@
   "common_pests": "No serious pests; occasional slugs and snails; rot in wet soil.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Keep out of monsoon rain and let the soil dry between waterings; give full sun in winter.",
-  "colour_variants": "leaf: yellow-green; flower: yellow"
+  "colour_variants": "leaf: yellow-green; flower: yellow",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "964",
@@ -4122,7 +4450,9 @@
   "common_pests": "",
   "pest_warning": "",
   "india_seasons": "Free-flowering (red flowers). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: red | pink; leaf: green"
+  "colour_variants": "flower: red | pink; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "965",
@@ -4147,7 +4477,9 @@
   "common_pests": "Whiteflies, mealybugs, spider mites, caterpillars.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer (flowers inconspicuous; grown for leaves). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: copper | red-yellow | cream-variegated"
+  "colour_variants": "leaf: copper | red-yellow | cream-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "966",
@@ -4172,7 +4504,9 @@
   "common_pests": "Few pests: mealybugs, spider mites; overwatering causes root rot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "Mid-spring to early summer; rarely indoors. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green | white-variegated; flower: red"
+  "colour_variants": "leaf: green | white-variegated; flower: red",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "967",
@@ -4197,7 +4531,9 @@
   "common_pests": "Spider mites, whiteflies, anthracnose, bacterial soft rot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer to autumn. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: blue | white; leaf: green"
+  "colour_variants": "flower: blue | white; leaf: green",
+  "local_name_hi": "अपराजिता Aparajita",
+  "slug": ""
  },
  {
   "plant_id": "968",
@@ -4222,7 +4558,9 @@
   "common_pests": "Few problems; grey mould, root and stem rot, powdery mildew, leaf spot possible.",
   "pest_warning": "Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "June until frost; long flowering. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: magenta | purple | white | pink; leaf: green"
+  "colour_variants": "flower: magenta | purple | white | pink; leaf: green",
+  "local_name_hi": "गुले औरंग Gul-e aurang, गुले मख़मल Gul-e maḵẖmal",
+  "slug": ""
  },
  {
   "plant_id": "969",
@@ -4247,7 +4585,9 @@
   "common_pests": "Root rot if badly drained; Red Pierrot caterpillars tunnel leaves.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Bell-shaped pendulous flowers (cream, pink, red). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green; flower: red-pink"
+  "colour_variants": "leaf: green; flower: red-pink",
+  "local_name_hi": "Amar poi अमर पोई",
+  "slug": ""
  },
  {
   "plant_id": "970",
@@ -4272,7 +4612,9 @@
   "common_pests": "Scale (incl. cycad aulacaspis), mealybugs, spider mites; root rot if overwatered.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Does not flower (cones). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: dark-green"
+  "colour_variants": "leaf: dark-green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "971",
@@ -4297,7 +4639,9 @@
   "common_pests": "No significant problems.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Summer to autumn (all year in the tropics). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: orange | red; leaf: green"
+  "colour_variants": "flower: orange | red; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "972",
@@ -4322,7 +4666,9 @@
   "common_pests": "Root rot from overwatering.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Flowers open at night and drop by morning. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: white-red; leaf: green"
+  "colour_variants": "flower: white-red; leaf: green",
+  "local_name_hi": "हरसिंगार Harsingar, केसर Kesar, नैपालि Naipali, नेवारी Newari, नीलिका Nilika, निशिपुष्पा Nishi-Pushpa, प्राजक्ता Prajakta, रजनीहासा Rajani-Hasa, शीफालिका Shiphalika, शिउली Shiuli",
+  "slug": ""
  },
  {
   "plant_id": "973",
@@ -4347,7 +4693,9 @@
   "common_pests": "No significant problems; self-seeds and can become weedy.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Flowers open late afternoon; spring to autumn. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: magenta | yellow | white | red; leaf: green"
+  "colour_variants": "flower: magenta | yellow | white | red; leaf: green",
+  "local_name_hi": "गुल अब्बास Gul abbas, गुलबक्षी Gulbakshi",
+  "slug": ""
  },
  {
   "plant_id": "974",
@@ -4372,7 +4720,9 @@
   "common_pests": "Sucking insects; prone to fungal attack.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Pink flowers. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: burgundy | tricolor | green"
+  "colour_variants": "leaf: burgundy | tricolor | green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "975",
@@ -4397,7 +4747,9 @@
   "common_pests": "Leaf spot, bacterial wilt, powdery mildew.",
   "pest_warning": "Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Late spring and summer. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: blue | pink | white | purple; leaf: green"
+  "colour_variants": "flower: blue | pink | white | purple; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "976",
@@ -4422,7 +4774,9 @@
   "common_pests": "Mealybugs, spider mites, scale; root rot if overwatered; powdery mildew; sunburn.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep); Powdery mildew: mild, dry days and shade (Oct to Mar)",
   "india_seasons": "Night-blooming, late spring to early summer. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: white; leaf: green"
+  "colour_variants": "flower: white; leaf: green",
+  "local_name_hi": "निशागन्धी Nishagandhi",
+  "slug": ""
  },
  {
   "plant_id": "977",
@@ -4447,7 +4801,9 @@
   "common_pests": "No pests listed; sap causes skin irritation (wear gloves).",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Summer to autumn on new growth. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: blue | white; leaf: green"
+  "colour_variants": "flower: blue | white; leaf: green",
+  "local_name_hi": "Nila chitrak नीला चित्रक",
+  "slug": ""
  },
  {
   "plant_id": "978",
@@ -4472,7 +4828,9 @@
   "common_pests": "Generally pest-free; scale, sooty mould, leaf spot.",
   "pest_warning": "Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Does not flower in pots. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "979",
@@ -4497,7 +4855,9 @@
   "common_pests": "Aphids, Japanese beetles; bacterial wilt; self-seeds.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov)",
   "india_seasons": "Summer until frost. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: orange | yellow | red; leaf: green"
+  "colour_variants": "flower: orange | yellow | red; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "980",
@@ -4522,7 +4882,9 @@
   "common_pests": "Sucking insects; prone to fungal attack.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Pink flowers, deeper at the throat. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: yellow-striped"
+  "colour_variants": "leaf: yellow-striped",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "981",
@@ -4547,7 +4909,9 @@
   "common_pests": "",
   "pest_warning": "",
   "india_seasons": "Flowers once at 8-10 years old, then the rosette dies. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: blue-green | cream-edged"
+  "colour_variants": "leaf: blue-green | cream-edged",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "982",
@@ -4572,7 +4936,9 @@
   "common_pests": "No serious problems; spider mites or whiteflies indoors.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Autumn to spring; almost all year in warm climates. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: orange | yellow; leaf: green"
+  "colour_variants": "flower: orange | yellow; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "983",
@@ -4597,7 +4963,9 @@
   "common_pests": "No serious problems; spreads by seed and rhizomes.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Summer and autumn (about May to September). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: purple | pink | white; leaf: green"
+  "colour_variants": "flower: purple | pink | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "984",
@@ -4622,7 +4990,9 @@
   "common_pests": "Slugs, snails, spider mites.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants",
   "india_seasons": "Summer and autumn, after rain. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: white; leaf: green"
+  "colour_variants": "flower: white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "985",
@@ -4647,7 +5017,9 @@
   "common_pests": "",
   "pest_warning": "",
   "india_seasons": "Free-flowering; flowers close in the afternoon. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: yellow; leaf: green"
+  "colour_variants": "flower: yellow; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "986",
@@ -4672,7 +5044,9 @@
   "common_pests": "Mealybugs, aphids, spider mites; root rot if overwatered.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "Rarely flowers indoors; plant dies after flowering. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: blue-green"
+  "colour_variants": "leaf: blue-green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "987",
@@ -4697,7 +5071,9 @@
   "common_pests": "",
   "pest_warning": "",
   "india_seasons": "Red and yellow hanging bracts. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: red; leaf: green"
+  "colour_variants": "flower: red; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "988",
@@ -4722,7 +5098,9 @@
   "common_pests": "Scale, leaf spot, thrips.",
   "pest_warning": "Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Spring (small cream flowers). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "989",
@@ -4747,7 +5125,9 @@
   "common_pests": "Mealybugs, scale, red spider mites.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Any time of year. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: red | pink; leaf: green"
+  "colour_variants": "flower: red | pink; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "990",
@@ -4772,7 +5152,9 @@
   "common_pests": "Spider mites, aphids, mealybugs, nematodes; root rot if overwatered.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "May to July (inconspicuous). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green | red"
+  "colour_variants": "leaf: green | red",
+  "local_name_hi": "उंगली थौर  Anglithor, Barki-sehund, barki-thohar, Gangli-thor",
+  "slug": ""
  },
  {
   "plant_id": "991",
@@ -4797,7 +5179,9 @@
   "common_pests": "Generally disease resistant.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Late winter to early spring (UF/IFAS). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: red; leaf: green"
+  "colour_variants": "flower: red; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "992",
@@ -4822,7 +5206,9 @@
   "common_pests": "No serious problems.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Insignificant white flowers. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: burgundy | red-pink | tricolor"
+  "colour_variants": "leaf: burgundy | red-pink | tricolor",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "993",
@@ -4847,7 +5233,9 @@
   "common_pests": "Mealybugs, thrips, whiteflies; flea beetle; nematodes.",
   "pest_warning": "Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Summer until frost. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: purple | pink | white; leaf: green"
+  "colour_variants": "flower: purple | pink | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "994",
@@ -4872,7 +5260,9 @@
   "common_pests": "Mealybugs, aphids, spider mites, scale, thrips, whiteflies; root rot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Whiteflies: warm, dry weather (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Off and on most of the year. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: red; leaf: green"
+  "colour_variants": "flower: red; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "995",
@@ -4897,7 +5287,9 @@
   "common_pests": "No serious problems.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Late spring onwards; long season. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: red | yellow; leaf: green"
+  "colour_variants": "flower: red | yellow; leaf: green",
+  "local_name_hi": "रसीली Rasili",
+  "slug": ""
  },
  {
   "plant_id": "996",
@@ -4922,7 +5314,9 @@
   "common_pests": "",
   "pest_warning": "",
   "india_seasons": "Free-flowering (pinkish purple). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: purple | pink | white; leaf: green"
+  "colour_variants": "flower: purple | pink | white; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "997",
@@ -4947,7 +5341,9 @@
   "common_pests": "Mealybugs, scale, spider mites; root rot if overwatered; leaf spot.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "On and off through the year. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: orange; leaf: blue-green"
+  "colour_variants": "flower: orange; leaf: blue-green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "998",
@@ -4972,7 +5368,9 @@
   "common_pests": "Aphids, mealybugs, whiteflies; bacterial wilt.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Whiteflies: warm, dry weather (Mar to Jun)",
   "india_seasons": "Long season, spring to autumn. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: orange | yellow | red; leaf: green"
+  "colour_variants": "flower: orange | yellow | red; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "999",
@@ -4997,7 +5395,9 @@
   "common_pests": "Aphids, mealybugs, nematodes, mites.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "Rarely flowers. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green | white-marked"
+  "colour_variants": "leaf: green | white-marked",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1000",
@@ -5022,7 +5422,9 @@
   "common_pests": "",
   "pest_warning": "",
   "india_seasons": "Free-flowering (pink pompoms). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: pink; leaf: green"
+  "colour_variants": "flower: pink; leaf: green",
+  "local_name_hi": "Chui-mui छुई-मुई, Lajwanti लाजवंती",
+  "slug": ""
  },
  {
   "plant_id": "1001",
@@ -5047,7 +5449,9 @@
   "common_pests": "Shoot blight, fusarium wilt, root rot.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Rarely flowers in cultivation. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green | cream-variegated"
+  "colour_variants": "leaf: green | cream-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1002",
@@ -5072,7 +5476,9 @@
   "common_pests": "Rust (major), moulds, leaf spots, downy mildew, wilt, root rot.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "Spring to autumn in mild climates. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: pink | red | yellow | white | orange; leaf: green"
+  "colour_variants": "flower: pink | red | yellow | white | orange; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1003",
@@ -5097,7 +5503,9 @@
   "common_pests": "Usually resistant; mealybugs, aphids.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "Purple tubular flowers. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: tricolor | green-patterned"
+  "colour_variants": "leaf: tricolor | green-patterned",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1004",
@@ -5122,7 +5530,9 @@
   "common_pests": "Aphids, mealybugs, scale, thrips, spider mites; fungal leaf spots.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Seldom flowers indoors. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green"
+  "colour_variants": "leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1005",
@@ -5147,7 +5557,9 @@
   "common_pests": "Aphids, mealybugs, vine weevil.",
   "pest_warning": "Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "Early spring. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: silver | pale-pink"
+  "colour_variants": "leaf: silver | pale-pink",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1006",
@@ -5172,7 +5584,9 @@
   "common_pests": "Spider mites, aphids, mealybugs; root rot if overwatered.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "Late spring to early summer. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green | pink-variegated"
+  "colour_variants": "leaf: green | pink-variegated",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1007",
@@ -5197,7 +5611,9 @@
   "common_pests": "",
   "pest_warning": "",
   "india_seasons": "Off-white flowers. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: silver-purple"
+  "colour_variants": "leaf: silver-purple",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1008",
@@ -5222,7 +5638,9 @@
   "common_pests": "",
   "pest_warning": "",
   "india_seasons": "Free-flowering (yellow bracts, white flowers). Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: yellow; leaf: green"
+  "colour_variants": "flower: yellow; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1009",
@@ -5247,7 +5665,9 @@
   "common_pests": "Mealybugs, spider mites, aphids; rot if overwatered.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct",
   "india_seasons": "Late spring to early summer. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: red | orange | yellow | pink"
+  "colour_variants": "flower: red | orange | yellow | pink",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1010",
@@ -5272,7 +5692,9 @@
   "common_pests": "Greenhouse thrips, fern scale, mealybugs.",
   "pest_warning": "Mealybugs: warm weather, all year indoors; most from Apr to Oct; Thrips: warm, dry weather as weeds dry out (Mar to Jun); Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Summer, occasionally in pots. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green-banded"
+  "colour_variants": "leaf: green-banded",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1011",
@@ -5297,7 +5719,9 @@
   "common_pests": "Spider mites, mealybugs, aphids, scale; root rot; leaf spot; brown edges from fluoride or dry air.",
   "pest_warning": "Spider mites: hot, dry, dusty weather (Mar to Jun), worse on thirsty plants; Aphids: warm but not hot weather on new growth (Feb to Apr, Oct to Nov); Mealybugs: warm weather, all year indoors; most from Apr to Oct; Scale insects: warm weather (Apr to Sep)",
   "india_seasons": "Rarely flowers indoors. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green-patterned"
+  "colour_variants": "leaf: green-patterned",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1012",
@@ -5322,7 +5746,9 @@
   "common_pests": "",
   "pest_warning": "",
   "india_seasons": "Yellow flowers with red spots; each lasts about a day. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: yellow; leaf: green"
+  "colour_variants": "flower: yellow; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1013",
@@ -5347,7 +5773,9 @@
   "common_pests": "Chewing insects.",
   "pest_warning": "None of the 8 warning pests is listed for this plant",
   "india_seasons": "White and pink shell-like flowers. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "leaf: green | yellow-variegated; flower: white"
+  "colour_variants": "leaf: green | yellow-variegated; flower: white",
+  "local_name_hi": "",
+  "slug": ""
  },
  {
   "plant_id": "1014",
@@ -5372,6 +5800,8 @@
   "common_pests": "",
   "pest_warning": "",
   "india_seasons": "White to pink flowers. Grows in summer and monsoon; water less in winter (D1).",
-  "colour_variants": "flower: pale-pink; leaf: green"
+  "colour_variants": "flower: pale-pink; leaf: green",
+  "local_name_hi": "",
+  "slug": ""
  }
 ]

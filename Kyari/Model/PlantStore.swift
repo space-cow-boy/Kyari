@@ -22,11 +22,13 @@ final class PlantStore {
         plants = list
     }
 
-    /// Plants whose common or botanical name contains the text, A to Z. Empty text gives every plant.
+    /// Plants whose common, botanical or Hindi (Hinglish) name contains the text, A to Z.
+    /// Empty text gives every plant. Searching "Genda" finds Marigold.
     func search(_ text: String) -> [Plant] {
         let query = text.trimmingCharacters(in: .whitespaces)
         let matches = query.isEmpty ? plants : plants.filter {
             $0.commonName.localizedCaseInsensitiveContains(query) || $0.scientificName.localizedCaseInsensitiveContains(query)
+                || ($0.hinglishName?.localizedCaseInsensitiveContains(query) ?? false)
         }
         return matches.sorted { $0.commonName.localizedCaseInsensitiveCompare($1.commonName) == .orderedAscending }
     }

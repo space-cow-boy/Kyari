@@ -51,11 +51,10 @@ struct MyGardenView: View {
         VStack(spacing: 0) {
             header
 
-            if garden.isEmpty {
+            if garden.plants.isEmpty {
                 // A new user has no plants, so there is nothing to place in a space yet.
-                EmptyGardenCard(title: "No spaces yet",
-                                message: "Add a plant and we will set up its space for you.",
-                                onAdd: { shell.startAddingPlant() })
+                // A new user has no plants yet, so there is nothing to place in a space.
+                NoPlantsCard { shell.addPlant() }
                     .padding(.horizontal, 12)
                     .padding(.top, 20)
                 Spacer()
@@ -188,7 +187,7 @@ struct MyGardenView: View {
                 ForEach(unplacedPlants) { plant in
                     Button { shell.openPlant = plant } label: {
                         HStack(spacing: 6) {
-                            PlantPhoto(plant: plant).frame(width: 26, height: 26).clipShape(Circle())
+                            PlantThumb(plant: plant, size: 26)
                             Text(plant.name).font(.system(size: 12, weight: .semibold)).foregroundStyle(Color(hex: 0x1D2A1F))
                         }
                         .padding(.leading, 4).padding(.trailing, 10).padding(.vertical, 4)
@@ -269,7 +268,7 @@ struct WeatherCard: View {
 #Preview("My Garden, empty") {
     MyGardenView()
         .environment(PlantStore())
-        .environment(Garden())
+        .environment(Garden(plants: [], tasks: [], isDemo: false))
         .environment(ShellModel())
 }
 

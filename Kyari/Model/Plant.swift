@@ -29,6 +29,9 @@ struct Plant: Codable, Identifiable, Hashable {
     let pestWarning: String
     let indiaSeasons: String
     let colourVariants: String
+    /// Hindi name from the dataset as written, e.g. "गेंदा  Genda" or several names split by commas.
+    /// Empty for most exotic houseplants: no source gave a Hindi name, so we don't make one up.
+    let localNameHi: String
 
     var id: String { plantId }
 
@@ -40,7 +43,20 @@ struct Plant: Codable, Identifiable, Hashable {
         case idealHumidityPct = "ideal_humidity_pct", toxicToCats = "toxic_to_cats", toxicToDogs = "toxic_to_dogs"
         case directSunHours = "direct_sun_hours", soilMix = "soil_mix", pot, fertilizer, repotting, pruning
         case propagation, commonPests = "common_pests", pestWarning = "pest_warning"
-        case indiaSeasons = "india_seasons", colourVariants = "colour_variants"
+        case indiaSeasons = "india_seasons", colourVariants = "colour_variants", localNameHi = "local_name_hi"
+    }
+
+    /// The Hindi name written in English letters (Hinglish), e.g. "Genda" for Marigold; nil if there is none.
+    /// The team shows only the first name (text before the first comma), and the dataset writes each
+    /// name in both scripts, so we drop the Devanagari letters and keep the English-letter part.
+    var hinglishName: String? {
+        let first = localNameHi.split(separator: ",").first.map(String.init) ?? ""
+        // Devanagari letters sit in Unicode block U+0900 to U+097F; everything else is kept.
+        let latin = String(String.UnicodeScalarView(first.unicodeScalars.filter { !(0x0900...0x097F).contains($0.value) }))
+        let words = latin.split(separator: " ")
+        guard !words.isEmpty else { return nil }
+        // "chipkali bel" -> "Chipkali Bel": capitalise the first letter of each word only.
+        return words.map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
     }
 
     /// Short pet-safety line for the plant page. In the dataset 1 = toxic, 0 = not toxic, empty = no source says.

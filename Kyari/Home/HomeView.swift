@@ -1,5 +1,6 @@
 // HomeView.swift
-// Home tab: greeting, today's Care card and the Garden Moment.
+// Home tab: greeting, today's Care card and the Garden Moment (demo) or Plant journey (real garden).
+// With no plants yet it shows Figma "Home / No plants yet" (14) instead.
 import SwiftUI
 
 /// The Home screen. Reads today's tasks from the shared Garden, so rows disappear as jobs get done.
@@ -7,33 +8,54 @@ struct HomeView: View {
     @Environment(Garden.self) private var garden
     @Environment(ShellModel.self) private var shell
 
+    /// Figma's sleepy mascot shows when nothing is due; the happy one when there is work or no plants yet.
+    private var mascotRelaxed: Bool {
+        !garden.plants.isEmpty && garden.tasks.isEmpty
+    }
+
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                header
-                if garden.isEmpty {
-                    // A new user: invite them to add a plant, and explain how the app works.
-                    EmptyGardenCard(title: "No plants yet",
-                                    message: "Add a plant you own and we will remind you when it needs water, soil care or a check.",
-                                    onAdd: { shell.startAddingPlant() })
-                    HowItWorks()
+          VStack(spacing: 0) {   // no gap between the header and the cards: they start at Figma y 228
+            // The hills and mascot sit behind the greeting; the cards start on top of the hills (Figma).
+            ZStack(alignment: .top) {
+                HomeHeaderArt(relaxed: mascotRelaxed)
+                VStack(alignment: .leading, spacing: 0) {
+                    header.padding(.horizontal, 4)
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 16)
+            }
+            // Only reserve space down to where the cards start; the front hill runs on under the cards.
+            .frame(height: HomeHeaderArt.cardsTop, alignment: .top)
+            VStack(alignment: .leading, spacing: 14) {
+                if garden.plants.isEmpty {
+                    NoPlantsCard { shell.addPlant() }
+                    HowItWorksCard()
                 } else {
                     careCard
-                    YourPlants(plants: garden.plants, onOpen: { shell.openPlant = $0 })
-                    GardenMoment()
+                    if garden.isDemo {
+                        GardenMoment()
+                    } else if let newest = garden.plants.last {
+                        PlantJourneyCard(plant: newest) { shell.openPlant = newest }
+                    }
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 12)
             .padding(.bottom, 24)
+          }
         }
         .scrollIndicators(.hidden)
         .background(Color.kBackground)
     }
 
-    /// Greeting, weather line and the profile button.
+    /// Profile button on its own row, then the greeting and the weather line under it (Figma:
+    /// profile at y 52, greeting at y 104, subtitle at y 144).
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 8) {
+        // Spacings are tuned so the text lands where Figma has it (Lilita One's line box is taller
+        // than Figma's 0.96 line height): profile top 52, greeting 104, subtitle 144.
+        VStack(alignment: .leading, spacing: -5) {
+            HStack { Spacer(); ProfileButton() }
+            VStack(alignment: .leading, spacing: 14) {
                 // TimelineView re-runs its closure every minute, so the greeting changes
                 // from "Good morning" to "Good afternoon" without reopening the app.
                 TimelineView(.everyMinute) { context in
@@ -41,15 +63,14 @@ struct HomeView: View {
                         .font(.heading(34))
                         .foregroundStyle(Color.kInk)
                 }
-                Text(garden.isEmpty ? "Let's start your garden." : "Sunny and 22°C. Water early, before it gets warm.")
+                // Fixed text: real weather needs a source we can use on-device (no third-party APIs).
+                Text(garden.plants.isEmpty ? "Let's start your garden." : "Sunny and 22°C. Water early, before it gets warm.")
+                    .frame(maxWidth: 220, alignment: .leading)   // Figma: wraps before the mascot
                     .font(.system(size: 15))
                     .foregroundStyle(Color.kSubtle)
             }
-            Spacer(minLength: 16)
-            ProfileButton()
         }
-        .padding(.top, 12)
-        .padding(.horizontal, 4)
+        .padding(.top, -10)   // profile 10 pt above the safe area, into the status bar's bottom edge
     }
 
     /// Picks the greeting from the hour of the day.
@@ -67,15 +88,31 @@ struct HomeView: View {
         // Only the kinds (water / soil / health) that still have something to do.
         let kinds = CareKind.allCases.filter { !garden.tasks($0).isEmpty }
 
+        let upcoming = Array(garden.upcoming().prefix(3))
+
         return VStack(alignment: .leading, spacing: 12) {
-            Text("Care").font(.heading(30)).foregroundStyle(Color.kInk).padding(.leading, 6)
+            HStack {
+                Text("Care").font(.heading(30)).foregroundStyle(Color.kInk)
+                Spacer()
+                if kinds.isEmpty { CaughtUpPill() }
+            }
+            .padding(.leading, 6)
 
             if kinds.isEmpty {
-                Text("All caught up. Nothing to do today.")
-                    .font(.system(size: 15))
-                    .foregroundStyle(Color.kSubtle)
-                    .padding(.leading, 6)
-                    .padding(.vertical, 8)
+                if upcoming.isEmpty {
+                    Text("Nothing to do today.")
+                        .font(.system(size: 15))
+                        .foregroundStyle(Color.kSubtle)
+                        .padding(.leading, 6)
+                        .padding(.vertical, 8)
+                } else {
+                    Text("Upcoming").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.kSubtle)
+                        .padding(.leading, 6)
+                    ForEach(upcoming) { item in
+                        Button { shell.openPlant = item.plant } label: { UpcomingRow(item: item) }
+                            .buttonStyle(.plain)
+                    }
+                }
             }
 
             ForEach(kinds) { kind in
@@ -141,9 +178,7 @@ struct PlantAvatar: View {
 
     var body: some View {
         VStack(spacing: 5) {
-            PlantPhoto(plant: plant)
-                .frame(width: size, height: size)
-                .clipShape(Circle())
+            PlantThumb(plant: plant, size: size)
                 .padding(3)
                 .overlay(Circle().stroke(ringed ? Color.kAmber : .clear, lineWidth: 2.5))
             Text(plant.name)
@@ -264,47 +299,78 @@ struct TrailingIcon: LabelStyle {
     }
 }
 
-#Preview("Home") {
-    HomeView().previewEnvironment()
+
+// MARK: - New user and first plant (Figma 14, 2, 75)
+
+/// Hills, sun rays and the clay mascot behind the greeting (Figma "Home" header).
+/// Positions are the Figma frame's points (402 wide). The hills stretch to the screen width;
+/// the mascot keeps its distance from the right edge, as in Figma.
+struct HomeHeaderArt: View {
+    var relaxed: Bool
+    /// Figma y that maps to the top of the safe area: the bottom of Figma's status bar (62),
+    /// the same as the safe-area top on current iPhones.
+    private static let y0: CGFloat = 62
+    /// Where the cards start (Figma y 228), so they overlap the front hill.
+    static let cardsTop: CGFloat = 228 - y0
+    private static let figmaWidth: CGFloat = 402
+
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let fromRight = { (x: CGFloat) in w - (Self.figmaWidth - x) }
+            let y = { (figmaY: CGFloat) in figmaY - Self.y0 }
+
+            ZStack(alignment: .topLeading) {
+                Image("home_hills_back").resizable().frame(width: w, height: 90).offset(y: y(160))
+                Image("home_hills_mid").resizable().frame(width: w, height: 80).offset(y: y(166))
+                Image("home_sun_rays").resizable().frame(width: 27, height: 26)
+                    .offset(x: fromRight(relaxed ? 236 : 237), y: y(relaxed ? 134 : 131))
+                if relaxed {
+                    // Sleepy mascot for "All caught up": drawn whole (object-contain), no separate paws.
+                    Image("mascot_relaxed_body").resizable().scaledToFit()
+                        .frame(width: 118, height: 157).offset(x: fromRight(249), y: y(78))
+                } else {
+                    // Happy mascot: body behind the front hill, paws on top of it (Figma component note).
+                    Image("mascot_clay_body").resizable().scaledToFill()
+                        .frame(width: 118, height: 131).clipped().offset(x: fromRight(234), y: y(91 - 3))
+                }
+                Image("home_hills_front").resizable().frame(width: w, height: 70).offset(y: y(180))
+                if !relaxed {
+                    Image("mascot_clay_paws").resizable().scaledToFill()
+                        .frame(width: 100, height: 24).clipped().offset(x: fromRight(243), y: y(192))
+                }
+            }
+        }
+        .frame(height: 250 - Self.y0)   // bottom of the front hill
+        .allowsHitTesting(false)
+    }
 }
 
-#Preview("Home, no plants yet") {
-    HomeView()
-        .environment(PlantStore())
-        .environment(Garden())
-        .environment(ShellModel())
-}
-
-#Preview("Garden Moment") {
-    GardenMoment().padding()
-}
-
-// MARK: - Empty garden and plant list
-
-/// White card shown when there are no plants yet (Figma "Home / No plants yet" and "My Garden (empty)").
-struct EmptyGardenCard: View {
-    let title: String
-    let message: String
+/// "No plants yet" card with the big green button (Figma "Home / No plants yet", node 247:3183).
+struct NoPlantsCard: View {
     var onAdd: () -> Void
 
     var body: some View {
         VStack(spacing: 10) {
-            Image("care_soil").resizable().frame(width: 80, height: 80)
-            Text(title).font(.heading(26)).foregroundStyle(Color.kInk)
-            Text(message)
+            Image("home_empty_pot").resizable().frame(width: 80, height: 80)
+            Text("No plants yet").font(.heading(26)).foregroundStyle(Color.kInk)
+            Text("Add a plant you own and we will remind you when it needs water, soil care or a check.")
                 .font(.system(size: 14))
                 .foregroundStyle(Color.kSubtle)
                 .multilineTextAlignment(.center)
+                .frame(maxWidth: 320)
             Button(action: onAdd) {
-                Label("Add your first plant", systemImage: "plus")
-                    .font(.system(size: 15, weight: .semibold))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                    .foregroundStyle(.white)
-                    .background(Color.kGreen, in: Capsule())
+                HStack(spacing: 6) {
+                    Image(systemName: "plus")
+                    Text("Add your first plant")
+                }
+                .font(.system(size: 15, weight: .semibold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .foregroundStyle(.white)
+                .background(Color.kGreen, in: Capsule())
             }
             .buttonStyle(.plain)
-            .padding(.top, 4)
         }
         .padding(.horizontal, 20)
         .padding(.top, 26)
@@ -315,25 +381,24 @@ struct EmptyGardenCard: View {
     }
 }
 
-/// The three-step "How it works" card on the empty Home screen.
-struct HowItWorks: View {
-    /// One step: SF Symbol, tile colour, title, line of text. A tuple array keeps the three rows short.
-    private let steps: [(icon: String, tint: Color, title: String, text: String)] = [
-        ("camera", Color(hex: 0xE3F7E8), "Take a photo", "We identify the plant for you"),
-        ("sun.min", Color.kSoilChip, "Place it in a space", "We work out its sunlight"),
-        ("drop.fill", Color(hex: 0xE3EEFF), "Get gentle reminders", "Care times shift with weather and growth"),
+/// The three steps under "No plants yet" (Figma "How it works", node 247:3197).
+struct HowItWorksCard: View {
+    private let steps: [(icon: String, tile: Color, tint: Color, title: String, text: String)] = [
+        ("camera", Color(hex: 0xE3F7E8), Color.kGreen, "Take a photo", "We identify the plant for you"),
+        ("sun.min", Color(hex: 0xFFF1CC), Color.kSoilText, "Place it in a space", "We work out its sunlight"),
+        ("drop.fill", Color(hex: 0xE3EEFF), Color(hex: 0x2F6FB5), "Get gentle reminders", "Care times shift with weather and growth"),
     ]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("How it works").font(.heading(20)).foregroundStyle(Color.kInk).padding(.bottom, 4)
+            Text("How it works").font(.heading(20)).foregroundStyle(Color.kInk)
             ForEach(steps, id: \.title) { step in
                 HStack(spacing: 12) {
                     Image(systemName: step.icon)
                         .font(.system(size: 18))
-                        .foregroundStyle(Color.kInk)
+                        .foregroundStyle(step.tint)
                         .frame(width: 42, height: 42)
-                        .background(step.tint, in: RoundedRectangle(cornerRadius: 12))
+                        .background(step.tile, in: RoundedRectangle(cornerRadius: 12))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(step.title).font(.system(size: 15, weight: .bold)).foregroundStyle(Color.kInk)
                         Text(step.text).font(.system(size: 12.5)).foregroundStyle(Color.kSubtle)
@@ -351,31 +416,117 @@ struct HowItWorks: View {
     }
 }
 
-/// A side-scrolling row of every plant in the garden. Tapping one opens its page.
-struct YourPlants: View {
-    let plants: [GardenPlant]
-    var onOpen: (GardenPlant) -> Void
+/// Green "All caught up ✓" pill next to the Care title.
+struct CaughtUpPill: View {
+    var body: some View {
+        Label("All caught up", systemImage: "checkmark")
+            .labelStyle(TrailingIcon())
+            .font(.system(size: 15, weight: .bold))
+            .foregroundStyle(Color.kGreen)
+            .padding(.horizontal, 12).padding(.vertical, 7)
+            .background(Color.kMint, in: Capsule())
+    }
+}
+
+/// One "Upcoming" row: picture, name, "Water, Front balcony" and when it is due.
+struct UpcomingRow: View {
+    let item: UpcomingCare
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Your plants").font(.heading(20)).foregroundStyle(Color.kInk).padding(.leading, 6)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: 12) {
-                    ForEach(plants) { plant in
-                        Button { onOpen(plant) } label: { PlantAvatar(plant: plant, ringed: false) }
-                            .buttonStyle(.plain)
-                    }
-                }
-                .padding(.horizontal, 6)
+        HStack(spacing: 12) {
+            PlantThumb(plant: item.plant, size: 44)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.plant.name).font(.system(size: 16, weight: .bold)).foregroundStyle(Color.kInk)
+                Text([item.kind.title, item.plant.space].compactMap { $0 }.joined(separator: ", "))
+                    .font(.system(size: 13)).foregroundStyle(Color.kSubtle)
             }
+            Spacer()
+            Text(Self.dayLabel(item.date))
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Color(hex: 0x2F6FB5))
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .background(Color(hex: 0xDDEBFA), in: Capsule())
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(Color.kBackground, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .contentShape(Rectangle())
+    }
+
+    /// "Tomorrow", a weekday this week, "Next week", or the date (Figma "Upcoming" chips).
+    static func dayLabel(_ date: Date, today: Date = .now, calendar: Calendar = .current) -> String {
+        let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: today),
+                                           to: calendar.startOfDay(for: date)).day ?? 0
+        switch days {
+        case ...0: return "Today"
+        case 1: return "Tomorrow"
+        case 2...6: return date.formatted(.dateTime.weekday(.wide))
+        case 7...13: return "Next week"
+        default: return date.formatted(.dateTime.day().month(.abbreviated))
         }
     }
 }
 
-#Preview("Empty card") {
-    EmptyGardenCard(title: "No plants yet", message: "Add a plant you own.", onAdd: {}).padding()
+/// "Your Jade's journey starts today" card for the newest plant (Figma "Plant journey").
+/// Shows our render of its stage until the user can add their own weekly photos.
+struct PlantJourneyCard: View {
+    let plant: GardenPlant
+    var onOpen: () -> Void
+
+    var body: some View {
+        let day = (Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: plant.addedAt),
+                                                    to: Calendar.current.startOfDay(for: .now)).day ?? 0) + 1
+        HStack(alignment: .top, spacing: 14) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Plant journey").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.kInk)
+                Text(day == 1 ? "Your \(plant.name)'s journey starts today" : "Day \(day) with your \(plant.name)")
+                    .font(.system(size: 18, weight: .heavy)).foregroundStyle(Color.kInk)
+                Text("Add a photo each week to see it grow.")
+                    .font(.system(size: 12.5)).foregroundStyle(Color.kSubtle)
+                Spacer(minLength: 0)
+                Button(action: onOpen) {
+                    Label("See the journey", systemImage: "arrow.right")
+                        .labelStyle(TrailingIcon())
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 14).padding(.vertical, 9)
+                        .background(Color.kGreen, in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            ZStack(alignment: .bottomLeading) {
+                PlantThumb(plant: plant, size: 170, cornerRadius: 20)
+                DateChip(text: "Day \(day)").padding(8)
+            }
+            .frame(width: 170, height: 170)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .padding(14)
+        .background(.white, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.kHairline))
+    }
 }
 
-#Preview("How it works") {
-    HowItWorks().padding()
+#Preview("Home") {
+    HomeView().previewEnvironment()
+}
+
+#Preview("Home / No plants yet") {
+    HomeView()
+        .environment(PlantStore())
+        .environment(Garden(plants: [], tasks: [], isDemo: false))
+        .environment(ShellModel())
+}
+
+#Preview("Home / First plant") {
+    HomeView()
+        .environment(PlantStore())
+        .environment(Garden.firstPlant)
+        .environment(ShellModel())
+}
+
+#Preview("Garden Moment") {
+    GardenMoment().padding()
 }

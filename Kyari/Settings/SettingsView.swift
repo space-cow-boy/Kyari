@@ -8,6 +8,7 @@ struct SettingsView: View {
     /// Saved on the phone, and false by default: sharing is opt-in (07_Project_Memory/Kyari_data_sharing_optin.md).
     @AppStorage("shareAnonymousPhotos") private var share = false
     @Environment(Garden.self) private var garden
+    @AppStorage("didShowFirstPlantQuestion") private var didShowFirstPlantQuestion = false
 
     var body: some View {
         NavigationStack {
@@ -23,11 +24,19 @@ struct SettingsView: View {
                     LabeledContent("Version", value: "0.1 prototype")
                     LabeledContent("Models", value: "On-device, open-source")
                 }
-                // Handy while the app has no saved data: fill the garden with the Figma story, or empty it.
-                Section("Prototype") {
-                    Button("Load demo garden") { garden.replace(with: .demo) }
-                    Button("Clear garden", role: .destructive) { garden.replace(with: Garden()) }
+                #if DEBUG
+                Section {
+                    Button("Load demo garden (Figma story)") { garden.loadDemo() }
+                    Button("Start as a new user", role: .destructive) {
+                        garden.removeAll()
+                        didShowFirstPlantQuestion = false   // the stage question shows again after sign-in
+                    }
+                } header: {
+                    Text("Testing")
+                } footer: {
+                    Text("Debug builds only. The demo garden is not saved; a new user starts with no plants.")
                 }
+                #endif
                 Section {
                     Button("Sign out", role: .destructive, action: onSignOut)
                 }

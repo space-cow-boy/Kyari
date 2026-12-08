@@ -1,6 +1,6 @@
 // AddPlantFlow.swift
 // Adding a plant you own: take or pick a photo, let the identifier name it, check the details, save.
-// Screens: CameraView -> SavePlantView (Figma "Add plant / Save"), with PlantSearchView and
+// Screens: (first time only) OnboardingView -> CameraView -> SavePlantView (Figma "Add plant / Save"), with PlantSearchView and
 // StagePickerView pushed on top when the user wants to change the name or the stage.
 // Identification goes through the PlantIdentifier protocol; today that's PlaceholderIdentifier,
 // so the name card always ends with "choose from the list".
@@ -15,8 +15,8 @@ enum IdentifyState {
 
 /// The whole add-a-plant flow, shown full screen. Owns the photo and the answers so far.
 struct AddPlantFlow: View {
-    /// Stage already chosen in onboarding, if any. Otherwise the user sets it on the save screen.
-    var startStage: StartStage? = nil
+    /// true right after the first sign-in: ask the plant's stage first, with "Skip for now".
+    var isOnboarding = false
     /// Which identifier to use. The real Core ML one will be passed in here later.
     var identifier: any PlantIdentifier = PlaceholderIdentifier()
 
@@ -27,11 +27,15 @@ struct AddPlantFlow: View {
     @State private var photo: UIImage?
     /// A new id for every photo, so `.task(id:)` re-runs identification when the user retakes.
     @State private var photoID = UUID()
+    /// Stage picked on the onboarding screen. nil = not asked yet (onboarding) or set on the save screen.
+    @State private var startStage: StartStage?
 
     var body: some View {
         NavigationStack {
             Group {
-                if let photo {
+                if isOnboarding && startStage == nil {
+                    OnboardingView(onPick: { startStage = $0 }, onSkip: { dismiss() })
+                } else if let photo {
                     SavePlantView(photo: photo, photoID: photoID, startStage: startStage, identifier: identifier,
                                   onRetake: { self.photo = nil },
                                   onSave: save,
@@ -301,11 +305,14 @@ struct SavePlantView: View {
         var dataId: Int?
         if case .known(let plant) = choice { dataId = Int(plant.plantId) }
         let name = nickname.trimmingCharacters(in: .whitespaces)
+        var waterEvery: Int?
+        if case .known(let plant) = choice { waterEvery = Int(plant.wateringEveryDays) }   // drives the watering schedule
         let plant = GardenPlant(name: name.isEmpty ? displayName(choice) : name,
-                                userPhoto: photo.resized(maxSide: 900).jpegData(compressionQuality: 0.75),
                                 dataId: dataId,
-                                stage: stage.growthStage,
-                                space: space)
+                                stage: stage.growthStage.rawValue,
+                                space: space,
+                                waterEveryDays: waterEvery,
+                                userPhoto: photo.resized(maxSide: 900).jpegData(compressionQuality: 0.75))
         onSave(plant, addAnother)
     }
 }
@@ -393,4 +400,8 @@ extension UIImage {
 
 #Preview("Whole flow") {
     AddPlantFlow().previewEnvironment()
+}
+
+#Preview("Onboarding flow") {
+    AddPlantFlow(isOnboarding: true).previewEnvironment()
 }

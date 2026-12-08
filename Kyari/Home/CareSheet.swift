@@ -119,9 +119,7 @@ struct TaskCard: View {
 
     private var titleRow: some View {
         HStack(spacing: 12) {
-            PlantPhoto(plant: task.plant)
-                .frame(width: 44, height: 44)
-                .clipShape(Circle())
+            PlantThumb(plant: task.plant, size: 44)
                 .padding(2)
                 .overlay(Circle().stroke(Color.kAmber, lineWidth: 2.5))
 
