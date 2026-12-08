@@ -29,7 +29,6 @@ struct Plant: Codable, Identifiable, Hashable {
     let pestWarning: String
     let indiaSeasons: String
     let colourVariants: String
-    let slug: String
 
     var id: String { plantId }
 
@@ -41,7 +40,7 @@ struct Plant: Codable, Identifiable, Hashable {
         case idealHumidityPct = "ideal_humidity_pct", toxicToCats = "toxic_to_cats", toxicToDogs = "toxic_to_dogs"
         case directSunHours = "direct_sun_hours", soilMix = "soil_mix", pot, fertilizer, repotting, pruning
         case propagation, commonPests = "common_pests", pestWarning = "pest_warning"
-        case indiaSeasons = "india_seasons", colourVariants = "colour_variants", slug
+        case indiaSeasons = "india_seasons", colourVariants = "colour_variants"
     }
 
     /// Short pet-safety line for the plant page. In the dataset 1 = toxic, 0 = not toxic, empty = no source says.
@@ -55,7 +54,7 @@ struct Plant: Codable, Identifiable, Hashable {
     }
 }
 
-/// The four growth stages we render in Blender (BLENDER_PLAN stage table).
+/// The four growth stages we render in Blender.
 /// The raw value is the stage number used in the picture names, e.g. stage_67_s3.png.
 enum GrowthStage: Int, CaseIterable, Identifiable {
     case seedling = 1, young, established, mature

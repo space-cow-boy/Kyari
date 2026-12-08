@@ -22,6 +22,15 @@ final class PlantStore {
         plants = list
     }
 
+    /// Plants whose common or botanical name contains the text, A to Z. Empty text gives every plant.
+    func search(_ text: String) -> [Plant] {
+        let query = text.trimmingCharacters(in: .whitespaces)
+        let matches = query.isEmpty ? plants : plants.filter {
+            $0.commonName.localizedCaseInsensitiveContains(query) || $0.scientificName.localizedCaseInsensitiveContains(query)
+        }
+        return matches.sorted { $0.commonName.localizedCaseInsensitiveCompare($1.commonName) == .orderedAscending }
+    }
+
     /// Care facts for a dataset plant_id, or nil if this plant isn't in plants.json.
     func plant(_ id: Int) -> Plant? {
         plants.first { $0.plantId == String(id) }

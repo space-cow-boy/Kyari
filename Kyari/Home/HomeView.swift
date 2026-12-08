@@ -11,8 +11,17 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 header
-                careCard
-                GardenMoment()
+                if garden.isEmpty {
+                    // A new user: invite them to add a plant, and explain how the app works.
+                    EmptyGardenCard(title: "No plants yet",
+                                    message: "Add a plant you own and we will remind you when it needs water, soil care or a check.",
+                                    onAdd: { shell.startAddingPlant() })
+                    HowItWorks()
+                } else {
+                    careCard
+                    YourPlants(plants: garden.plants, onOpen: { shell.openPlant = $0 })
+                    GardenMoment()
+                }
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
@@ -32,7 +41,7 @@ struct HomeView: View {
                         .font(.heading(34))
                         .foregroundStyle(Color.kInk)
                 }
-                Text("Sunny and 22°C. Water early, before it gets warm.")
+                Text(garden.isEmpty ? "Let's start your garden." : "Sunny and 22°C. Water early, before it gets warm.")
                     .font(.system(size: 15))
                     .foregroundStyle(Color.kSubtle)
             }
@@ -132,12 +141,12 @@ struct PlantAvatar: View {
 
     var body: some View {
         VStack(spacing: 5) {
-            Image(plant.photo).resizable().scaledToFill()
+            PlantPhoto(plant: plant)
                 .frame(width: size, height: size)
                 .clipShape(Circle())
                 .padding(3)
                 .overlay(Circle().stroke(ringed ? Color.kAmber : .clear, lineWidth: 2.5))
-            Text(plant.id)
+            Text(plant.name)
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(Color.kSubtle)
                 .multilineTextAlignment(.center)
@@ -259,6 +268,114 @@ struct TrailingIcon: LabelStyle {
     HomeView().previewEnvironment()
 }
 
+#Preview("Home, no plants yet") {
+    HomeView()
+        .environment(PlantStore())
+        .environment(Garden())
+        .environment(ShellModel())
+}
+
 #Preview("Garden Moment") {
     GardenMoment().padding()
+}
+
+// MARK: - Empty garden and plant list
+
+/// White card shown when there are no plants yet (Figma "Home / No plants yet" and "My Garden (empty)").
+struct EmptyGardenCard: View {
+    let title: String
+    let message: String
+    var onAdd: () -> Void
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Image("care_soil").resizable().frame(width: 80, height: 80)
+            Text(title).font(.heading(26)).foregroundStyle(Color.kInk)
+            Text(message)
+                .font(.system(size: 14))
+                .foregroundStyle(Color.kSubtle)
+                .multilineTextAlignment(.center)
+            Button(action: onAdd) {
+                Label("Add your first plant", systemImage: "plus")
+                    .font(.system(size: 15, weight: .semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .foregroundStyle(.white)
+                    .background(Color.kGreen, in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 4)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 26)
+        .padding(.bottom, 22)
+        .frame(maxWidth: .infinity)
+        .background(.white, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.kHairline))
+    }
+}
+
+/// The three-step "How it works" card on the empty Home screen.
+struct HowItWorks: View {
+    /// One step: SF Symbol, tile colour, title, line of text. A tuple array keeps the three rows short.
+    private let steps: [(icon: String, tint: Color, title: String, text: String)] = [
+        ("camera", Color(hex: 0xE3F7E8), "Take a photo", "We identify the plant for you"),
+        ("sun.min", Color.kSoilChip, "Place it in a space", "We work out its sunlight"),
+        ("drop.fill", Color(hex: 0xE3EEFF), "Get gentle reminders", "Care times shift with weather and growth"),
+    ]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("How it works").font(.heading(20)).foregroundStyle(Color.kInk).padding(.bottom, 4)
+            ForEach(steps, id: \.title) { step in
+                HStack(spacing: 12) {
+                    Image(systemName: step.icon)
+                        .font(.system(size: 18))
+                        .foregroundStyle(Color.kInk)
+                        .frame(width: 42, height: 42)
+                        .background(step.tint, in: RoundedRectangle(cornerRadius: 12))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(step.title).font(.system(size: 15, weight: .bold)).foregroundStyle(Color.kInk)
+                        Text(step.text).font(.system(size: 12.5)).foregroundStyle(Color.kSubtle)
+                    }
+                }
+                .padding(.vertical, 12)
+            }
+        }
+        .padding(.horizontal, 18)
+        .padding(.top, 14)
+        .padding(.bottom, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.white, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.kHairline))
+    }
+}
+
+/// A side-scrolling row of every plant in the garden. Tapping one opens its page.
+struct YourPlants: View {
+    let plants: [GardenPlant]
+    var onOpen: (GardenPlant) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Your plants").font(.heading(20)).foregroundStyle(Color.kInk).padding(.leading, 6)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(plants) { plant in
+                        Button { onOpen(plant) } label: { PlantAvatar(plant: plant, ringed: false) }
+                            .buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 6)
+            }
+        }
+    }
+}
+
+#Preview("Empty card") {
+    EmptyGardenCard(title: "No plants yet", message: "Add a plant you own.", onAdd: {}).padding()
+}
+
+#Preview("How it works") {
+    HowItWorks().padding()
 }

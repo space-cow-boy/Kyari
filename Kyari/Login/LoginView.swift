@@ -1,190 +1,138 @@
 // xcode: set sdk=iOS
 
 // LoginView.swift
-// Ishant's sign-in screen (from the Gardening project), with a light and a dark version.
+// Sign-in screen, following the Figma "Sign in" frame (472:4324): pixel-art plant, vines,
+// the app name, then a rounded welcome card with Google and Apple buttons.
+// Ishant's version had a light and a dark look; that's kept: the card turns black in dark mode.
 // The buttons only flip the signed-in flag for now; no account service is called yet.
 import SwiftUI
 
-/// Two colours used only on this screen.
+/// Colours used only on this screen (from the Figma frame).
 extension Color {
-    static let vanillaCream = Color(red: 0.98, green: 0.95, blue: 0.92)
-    static let loginInk = Color(red: 0.12, green: 0.22, blue: 0.19)
+    static let loginBackground = Color(hex: 0xF8F1EA)
+    static let loginGrey = Color(hex: 0x80807D)
 }
 
-/// Picks the light or dark design to match the phone's appearance setting.
+/// The whole sign-in screen: decorative top half, welcome card at the bottom.
 struct LoginView: View {
     var onSignIn: () -> Void
-    /// `colorScheme` is .light or .dark, following the phone's settings.
+    /// `colorScheme` is .light or .dark, following the phone's appearance setting.
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        if colorScheme == .dark { LoginDark(onSignIn: onSignIn) } else { LoginLight(onSignIn: onSignIn) }
-    }
-}
-
-/// Light design: cream background, a drawn vine, the app name and the pixel-art plant, then the sign-in card.
-struct LoginLight: View {
-    var onSignIn: () -> Void
-
-    var body: some View {
         ZStack(alignment: .bottom) {
-            Color.vanillaCream.ignoresSafeArea()
+            Color.loginBackground.ignoresSafeArea()
 
-            VStack {
-                PlantVine().frame(height: 390)
-                Spacer()
-            }
+            LoginArt()
+                .frame(maxHeight: .infinity, alignment: .top)
 
-            VStack {
-                HStack {
-                    VStack(alignment: .leading) {
-                        Text("Kyari")
-                            .font(.system(size: 35, weight: .light, design: .monospaced))
-                            .tracking(2)
-                            .foregroundStyle(Color.loginInk)
-                            .padding(.bottom)
-                        Text("Better plants.").foregroundStyle(.secondary)
-                        Text("Better days.").foregroundStyle(.secondary)
-                    }
-                    .padding(.trailing)
-                    .padding(.bottom)
-
-                    Image("Pixel Plant Under Sunlit Sky")
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 110, height: 270)
-                        .clipShape(Capsule())
-                        .offset(x: -10, y: 40)
-                        .padding(.trailing)
-                }
-                Spacer()
-            }
-
-            LoginSheet(background: .white, onSignIn: onSignIn)
+            WelcomeCard(dark: colorScheme == .dark, onSignIn: onSignIn)
         }
     }
 }
 
-/// Dark design: same layout without the vine, and a black sign-in card.
-struct LoginDark: View {
-    var onSignIn: () -> Void
-
-    var body: some View {
-        ZStack(alignment: .bottom) {
-            Color.vanillaCream.ignoresSafeArea()
-
-            VStack {
-                Image("Pixel Plant Under Sunlit Sky")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 130, height: 300)
-                    .clipShape(Capsule())
-                    .offset(x: 65, y: 20)
-                Spacer()
-            }
-
-            LoginSheet(background: .black, onSignIn: onSignIn)
-        }
-    }
-}
-
-/// White (light) or black (dark) bottom card with the three sign-in buttons.
-struct LoginSheet: View {
-    let background: Color
-    var onSignIn: () -> Void
-
-    var body: some View {
-        // Only the top corners are rounded, so the card looks like it rises from the bottom edge.
-        UnevenRoundedRectangle(topLeadingRadius: 48, topTrailingRadius: 48)
-            .fill(background)
-            .frame(height: 420)
-            .ignoresSafeArea(edges: .bottom)
-            .overlay {
-                VStack(alignment: .center, spacing: 10) {
-                    Text("Welcome").font(.largeTitle)
-
-                    VStack(alignment: .center) {
-                        Text("Sign in to start your")
-                        Text("planting journey")
-                    }
-                    .foregroundStyle(.secondary)
-                    .padding(.bottom)
-
-                    Button(action: onSignIn) {
-                        Label {
-                            Text("Continue with Google")
-                        } icon: {
-                            Image("icons8-google-logo-48").resizable().scaledToFit().frame(width: 18, height: 18)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 56)
-                        .background(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 28))
-                        .overlay(RoundedRectangle(cornerRadius: 28).stroke(Color.secondary, lineWidth: 2))
-                        .contentShape(RoundedRectangle(cornerRadius: 28))
-                    }
-                    .padding(.horizontal, 30)
-
-                    Button(action: onSignIn) {
-                        Label("Continue with Apple", systemImage: "apple.logo")
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 56)
-                            .background(.black)
-                            .foregroundStyle(.white)
-                            .clipShape(RoundedRectangle(cornerRadius: 28))
-                            .overlay(RoundedRectangle(cornerRadius: 28).stroke(Color.secondary, lineWidth: 2))
-                            .contentShape(RoundedRectangle(cornerRadius: 28))
-                    }
-                    .padding(.horizontal, 30)                }
-            }
-    }
-}
-
-/// The thin green vine with two leaves drawn across the top of the light design.
-/// Points are fractions of the view's width and height, so it stretches with the screen.
-struct PlantVine: View {
+/// The top half: vines, two leaves, the pixel plant and the app name, placed as in Figma.
+/// Figma positions are for a 402 pt wide phone; GeometryReader + scaleEffect fit them to any width.
+struct LoginArt: View {
     var body: some View {
         GeometryReader { geo in
-            let w = geo.size.width
-            let h = geo.size.height
+            ZStack(alignment: .topLeading) {
+                Image("signin_vine_left").resizable().frame(width: 236, height: 95).offset(x: 0, y: 291)
+                Image("signin_vine_right").resizable().frame(width: 72, height: 92).offset(x: 330, y: 190)
+                // The leaves are tilted in Figma, so they get the same rotation here.
+                Image("signin_leaf_left").resizable().frame(width: 14, height: 26)
+                    .rotationEffect(.degrees(40)).offset(x: 54, y: 326)
+                Image("signin_leaf_right").resizable().frame(width: 14, height: 26)
+                    .rotationEffect(.degrees(-50)).offset(x: 357, y: 195)
 
-            // `addCurve` draws a smooth curve to the next point, bent towards the two control points.
-            Path { path in
-                path.move(to: CGPoint(x: -20, y: h * 0.55))
-                path.addCurve(to: CGPoint(x: w * 0.26, y: h * 0.82),
-                              control1: CGPoint(x: w * 0.11, y: h * 0.55), control2: CGPoint(x: w * 0.08, y: h * 0.82))
-                path.addCurve(to: CGPoint(x: w * 0.69, y: h * 0.62),
-                              control1: CGPoint(x: w * 0.43, y: h * 0.82), control2: CGPoint(x: w * 0.50, y: h * 0.61))
-                path.addCurve(to: CGPoint(x: w * 1.05, y: h * 0.27),
-                              control1: CGPoint(x: w * 0.92, y: h * 0.65), control2: CGPoint(x: w * 0.88, y: h * 0.28))
+                Image("signin_pixel_plant").resizable().scaledToFill()
+                    .frame(width: 102, height: 254)
+                    .clipShape(RoundedRectangle(cornerRadius: 51, style: .continuous))
+                    .offset(x: 232, y: 122)
+
+                Text("Kyari")
+                    .font(.heading(50))
+                    .foregroundStyle(Color.kGreen)
+                    .offset(x: 31, y: 165)
+
+                Text("Made to grow\nwith you.")
+                    .font(.system(size: 17))
+                    .lineSpacing(4)
+                    .foregroundStyle(Color.loginGrey)
+                    .offset(x: 34, y: 244)
             }
-            .stroke(Color(red: 0.59, green: 0.69, blue: 0.56), style: StrokeStyle(lineWidth: 1.3, lineCap: .round))
-
-            LeafShape()
-                .fill(Color(red: 0.62, green: 0.73, blue: 0.57))
-                .frame(width: 18, height: 27)
-                .rotationEffect(.degrees(15))
-                .position(x: w * 0.15, y: h * 0.70)
-
-            LeafShape()
-                .fill(Color(red: 0.62, green: 0.73, blue: 0.57))
-                .frame(width: 18, height: 27)
-                .rotationEffect(.degrees(-65))
-                .position(x: w * 0.90, y: h * 0.36)
+            .frame(width: 402, height: 456, alignment: .topLeading)
+            // Scale the 402 pt design to the real screen width, pinned to the top-left corner.
+            .scaleEffect(geo.size.width / 402, anchor: .topLeading)
         }
-        .allowsHitTesting(false)   // decoration only, taps go through to what's underneath
+        .ignoresSafeArea(edges: .top)
+        .allowsHitTesting(false)   // decoration only
     }
 }
 
-/// A pointed leaf made of two curves. A `Shape` can be filled with any colour and sized freely.
-struct LeafShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: 0, y: rect.height))
-        path.addQuadCurve(to: CGPoint(x: rect.width, y: 0), control: CGPoint(x: 0, y: 0))
-        path.addQuadCurve(to: CGPoint(x: 0, y: rect.height), control: CGPoint(x: rect.width, y: rect.height))
-        return path
+/// White (or black in dark mode) card with the welcome text and the two sign-in buttons.
+struct WelcomeCard: View {
+    let dark: Bool
+    var onSignIn: () -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Text("Welcome")
+                .font(.heading(34))
+                .foregroundStyle(dark ? .white : Color.kInk)
+                .padding(.top, 56)
+
+            Text("Sign in to start your\nplanting journey")
+                .font(.system(size: 17))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Color.loginGrey)
+                .padding(.top, 10)
+                .padding(.bottom, 34)
+
+            VStack(spacing: 10) {
+                Button(action: onSignIn) {
+                    HStack(spacing: 8) {
+                        Image("signin_google_logo").resizable().frame(width: 20, height: 20)
+                        Text("Continue with Google").font(.system(size: 18)).foregroundStyle(Color(hex: 0x007AFF))
+                    }
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 52)
+                    .background(.white, in: Capsule())
+                    .overlay(Capsule().stroke(Color(hex: 0x8C8C8C), lineWidth: 1.5))
+                }
+
+                Button(action: onSignIn) {
+                    Label("Continue with Apple", systemImage: "apple.logo")
+                        .font(.system(size: 18))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 52)
+                        .background(.black, in: Capsule())
+                        // In dark mode the black button would vanish on the black card, so give it an outline.
+                        .overlay(Capsule().stroke(dark ? Color.loginGrey : .clear, lineWidth: 1.5))
+                }
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 39)
+
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 418)
+        // Only the top corners are rounded, so the card looks like it rises from the bottom edge.
+        // The shape ignores the bottom safe area so the card colour runs under the home indicator too.
+        .background {
+            UnevenRoundedRectangle(topLeadingRadius: 36, topTrailingRadius: 36)
+                .fill(dark ? Color.black : Color.white)
+                .ignoresSafeArea(edges: .bottom)
+        }
     }
 }
 
-#Preview { LoginView(onSignIn: {}) }
+#Preview("Light") {
+    LoginView(onSignIn: {})
+}
+
+#Preview("Dark") {
+    LoginView(onSignIn: {}).preferredColorScheme(.dark)
+}

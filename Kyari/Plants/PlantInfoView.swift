@@ -63,7 +63,7 @@ struct PlantInfoView: View {
                 if let render {
                     Image(uiImage: render).resizable().scaledToFit().padding(.top, 60).padding(.bottom, 36)
                 } else {
-                    Image(plant.photo).resizable().scaledToFill()
+                    PlantPhoto(plant: plant)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -90,7 +90,7 @@ struct PlantInfoView: View {
 
     private func title(care: Plant?) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(plant.id).font(.heading(34)).foregroundStyle(Color.kInk)
+            Text(plant.name).font(.heading(34)).foregroundStyle(Color.kInk)
             if let care {
                 Text(care.scientificName).font(.system(size: 14)).italic().foregroundStyle(Color.kSubtle)
                 Label(care.petNote, systemImage: "pawprint.fill")

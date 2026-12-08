@@ -1,14 +1,19 @@
 // Garden.swift
 // The user's plants and today's care tasks. Home, the care sheets and My Garden all read from here,
-// so marking something done updates every screen at once.
-// For now the content is the Figma demo garden (Garden.demo). Later it will come from saved user data.
+// so adding a plant or marking something done updates every screen at once.
+// A new user starts with an empty garden. Garden.demo is the Figma story, used by previews and by
+// Settings → "Load demo garden". Nothing is saved to disk yet: closing the app starts fresh.
 import SwiftUI
 
 /// A plant the user owns. `Hashable` is needed so a plant can drive navigation (push its page).
 struct GardenPlant: Identifiable, Hashable {
-    let id: String          // display name, also used as the key
-    let photo: String       // avatar image in the asset catalog
-    let dataId: Int?        // plant_id in the care dataset; nil if we have no care facts yet
+    let id = UUID()            // unique, so two plants with the same name (two Tulsis) stay apart
+    var name: String           // what the user sees: the plant name or their nickname
+    var photo: String? = nil   // avatar in the asset catalog (demo plants)
+    var userPhoto: Data? = nil // the photo the user took when adding it (JPEG)
+    var dataId: Int? = nil     // plant_id in the care dataset; nil if we don't know the plant
+    var stage: GrowthStage = .established
+    var space: String = "Balcony"
 }
 
 /// The three kinds of care on the Home screen. `CaseIterable` lets Home list them in order,
@@ -35,16 +40,18 @@ struct CareTask: Identifiable {
 }
 
 /// The shared garden. A class (not a struct) so every screen looks at the same copy,
-/// and `@Observable` so screens redraw when `tasks` changes.
+/// and `@Observable` so screens redraw when `plants` or `tasks` change.
 @Observable
 final class Garden {
     var plants: [GardenPlant]
     var tasks: [CareTask]
 
-    init(plants: [GardenPlant], tasks: [CareTask]) {
+    init(plants: [GardenPlant] = [], tasks: [CareTask] = []) {
         self.plants = plants
         self.tasks = tasks
     }
+
+    var isEmpty: Bool { plants.isEmpty }
 
     /// Today's tasks of one kind, in the order they were added.
     func tasks(_ kind: CareKind) -> [CareTask] {
@@ -52,7 +59,11 @@ final class Garden {
     }
 
     func plant(named name: String) -> GardenPlant? {
-        plants.first { $0.id == name }
+        plants.first { $0.name == name }
+    }
+
+    func add(_ plant: GardenPlant) {
+        withAnimation { plants.append(plant) }
     }
 
     /// Done, all clear and remind-me all take the task off today's list.
@@ -64,6 +75,14 @@ final class Garden {
     func completeAll(_ kind: CareKind) {
         withAnimation { tasks.removeAll { $0.kind == kind } }
     }
+
+    /// Swap in another garden's contents (Settings → load demo / clear).
+    func replace(with other: Garden) {
+        withAnimation {
+            plants = other.plants
+            tasks = other.tasks
+        }
+    }
 }
 
 // MARK: - Demo garden (the Figma story)
@@ -72,12 +91,12 @@ extension Garden {
     /// The plants and tasks shown in the Figma prototype. A computed property, so every call
     /// returns a fresh garden (previews don't share state with each other).
     static var demo: Garden {
-        let marigold = GardenPlant(id: "Marigold", photo: "avatar_marigold", dataId: 903)
-        let hibiscus = GardenPlant(id: "Chinese Hibiscus", photo: "avatar_hibiscus", dataId: 67)
-        let aloe = GardenPlant(id: "Aloe vera", photo: "avatar_aloe", dataId: 62)
-        let spider = GardenPlant(id: "Spider plant", photo: "dx_spider", dataId: 12)
-        let money = GardenPlant(id: "Money plant", photo: "dx_money", dataId: 2)
-        let tulsi = GardenPlant(id: "Tulsi", photo: "dx_tulsi", dataId: nil)
+        let marigold = GardenPlant(name: "Marigold", photo: "avatar_marigold", dataId: 903)
+        let hibiscus = GardenPlant(name: "Chinese Hibiscus", photo: "avatar_hibiscus", dataId: 67)
+        let aloe = GardenPlant(name: "Aloe vera", photo: "avatar_aloe", dataId: 62)
+        let spider = GardenPlant(name: "Spider plant", photo: "dx_spider", dataId: 12)
+        let money = GardenPlant(name: "Money plant", photo: "dx_money", dataId: 2)
+        let tulsi = GardenPlant(name: "Tulsi", photo: "dx_tulsi", dataId: nil)
 
         return Garden(
             plants: [money, tulsi, hibiscus, marigold, spider, aloe],
@@ -103,3 +122,25 @@ extension Garden {
         )
     }
 }
+
+// MARK: - Plant photo
+
+/// Shows a garden plant's picture: the photo the user took, else its demo avatar, else a leaf icon.
+/// One place for this logic, so every screen shows the same picture for the same plant.
+struct PlantPhoto: View {
+    let plant: GardenPlant
+
+    var body: some View {
+        if let data = plant.userPhoto, let image = UIImage(data: data) {
+            Image(uiImage: image).resizable().scaledToFill()
+        } else if let name = plant.photo {
+            Image(name).resizable().scaledToFill()
+        } else {
+            ZStack {
+                Color.kMint
+                Image(systemName: "leaf.fill").foregroundStyle(Color.kGreen)
+            }
+        }
+    }
+}
+

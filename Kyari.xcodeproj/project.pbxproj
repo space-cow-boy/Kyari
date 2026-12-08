@@ -11,7 +11,11 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		AA0000000000000000000002 /* Kyari */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Kyari; sourceTree = "<group>"; };
+		AA0000000000000000000002 /* Kyari */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Kyari;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */

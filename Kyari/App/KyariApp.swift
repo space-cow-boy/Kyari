@@ -9,7 +9,7 @@ import SwiftUI
 struct KyariApp: App {
     /// `@State` keeps these objects alive for the whole run of the app.
     @State private var store = PlantStore()   // care facts + plant pictures
-    @State private var garden = Garden.demo   // the user's plants and today's tasks
+    @State private var garden = Garden()      // the user's plants and today's tasks (empty for a new user)
 
     var body: some Scene {
         WindowGroup {
@@ -20,18 +20,21 @@ struct KyariApp: App {
     }
 }
 
-/// Picks between the login screen and the app.
+/// Picks between the login screen, the first-time onboarding and the app.
 struct RootView: View {
-    /// `@AppStorage` saves the value in UserDefaults, so the user stays signed in after closing the app.
+    /// `@AppStorage` saves these in UserDefaults, so they survive closing the app.
     @AppStorage("isUserSignedIn") private var isUserSignedIn = false
+    @AppStorage("hasOnboarded") private var hasOnboarded = false
 
     var body: some View {
-        if isUserSignedIn {
-            // The closures below run when the user taps sign out / sign in.
-            // `withAnimation` makes the swap between the two screens fade instead of jump.
-            AppShell(onSignOut: { withAnimation { isUserSignedIn = false } })
-        } else {
+        if !isUserSignedIn {
             LoginView(onSignIn: { withAnimation { isUserSignedIn = true } })
+        } else {
+            // The closures below run when the user taps sign out or finishes onboarding.
+            // `withAnimation` makes the swap between screens fade instead of jump.
+            AppShell(showOnboarding: !hasOnboarded,
+                     onOnboarded: { hasOnboarded = true },
+                     onSignOut: { withAnimation { isUserSignedIn = false; hasOnboarded = false } })
         }
     }
 }
@@ -67,14 +70,31 @@ final class ShellModel {
     var showProfile = false
     var careSheet: CareKind?      // non-nil = the Water / Soil / Health sheet is open
     var openPlant: GardenPlant?   // non-nil = the plant profile page is pushed on top
+    var showAddSheet = false      // the small "Add a plant" sheet
+    var addPlant: AddPlantRequest? // non-nil = the full-screen camera + identify flow is open
+
+    /// Opens the add-a-plant flow straight away (camera first).
+    func startAddingPlant(stage: StartStage? = nil) {
+        addPlant = AddPlantRequest(stage: stage)
+    }
+}
+
+/// Starts the add-a-plant flow. Its own type (not just a Bool) so it can carry the stage chosen
+/// in onboarding, and `Identifiable` so `.fullScreenCover(item:)` can present it.
+struct AddPlantRequest: Identifiable {
+    let id = UUID()
+    var stage: StartStage?
 }
 
 /// The app frame: the current tab's screen with the tab bar under it.
 /// Everything sits in one NavigationStack so a plant page can slide in over the whole screen,
 /// tab bar included, the way the Figma plant page looks.
 struct AppShell: View {
+    var showOnboarding = false
+    var onOnboarded: () -> Void = {}
     var onSignOut: () -> Void
     @State private var shell = ShellModel()
+    @Environment(Garden.self) private var garden
 
     var body: some View {
         NavigationStack {
@@ -102,6 +122,27 @@ struct AppShell: View {
         .environment(shell)
         .sheet(isPresented: $shell.showProfile) {
             SettingsView(onSignOut: onSignOut)
+        }
+        // "Add a plant" choices; picking "A plant I own" closes it and opens the camera flow.
+        .sheet(isPresented: $shell.showAddSheet) {
+            AddPlantSheet(onOwnPlant: {
+                shell.showAddSheet = false
+                shell.startAddingPlant()
+            })
+            .presentationDetents([.height(280)])
+            .presentationDragIndicator(.visible)
+        }
+        // `fullScreenCover` is like a sheet but covers the whole screen (camera feels native this way).
+        .fullScreenCover(item: $shell.addPlant) { request in
+            AddPlantFlow(startStage: request.stage)
+                .environment(shell)
+        }
+        // First sign-in on a new garden: ask the stage question, then go to the camera.
+        .fullScreenCover(isPresented: .constant(showOnboarding && garden.isEmpty && shell.addPlant == nil)) {
+            OnboardingView(onPick: { stage in
+                onOnboarded()
+                shell.startAddingPlant(stage: stage)
+            }, onSkip: onOnboarded)
         }
         // `sheet(item:)` opens when careSheet gets a value and closes when it goes back to nil.
         .sheet(item: $shell.careSheet) { kind in
@@ -188,8 +229,15 @@ extension View {
 }
 #endif
 
-#Preview("App") {
+#Preview("App, demo garden") {
     AppShell(onSignOut: {}).previewEnvironment()
+}
+
+#Preview("App, new user") {
+    AppShell(showOnboarding: true, onSignOut: {})
+        .environment(PlantStore())
+        .environment(Garden())
+        .environment(ShellModel())
 }
 
 #Preview("Tab bar") {
