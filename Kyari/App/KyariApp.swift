@@ -70,9 +70,9 @@ struct AppShell: View {
     @Environment(Garden.self) private var garden
     @Environment(PlantStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
-    /// The stage question shows once, right after the first sign-in (Figma 79). Skipping it lands on
-    /// the empty Home, which has its own "Add your first plant" button.
-    @AppStorage("didShowFirstPlantQuestion") private var didShowFirstPlantQuestion = false
+    /// Set by RootView when the user signs in with an empty garden: show the stage question (Figma 79) once.
+    /// Skipping it lands on the empty Home, which has its own "Add your first plant" button.
+    @AppStorage("askFirstPlant") private var askFirstPlant = false
 
     var body: some View {
         NavigationStack {
@@ -116,10 +116,11 @@ struct AppShell: View {
         .fullScreenCover(isPresented: $shell.showAddPlant) {
             AddPlantFlow(isOnboarding: shell.addPlantIsOnboarding).sharedEnvironment(store, garden, shell)
         }
-        // Step 3 of the first sign-in (see RootView.swift): open the stage question once, right after login.
-        .onAppear {
-            if !didShowFirstPlantQuestion && garden.plants.isEmpty {
-                didShowFirstPlantQuestion = true
+        // Step 3 of the first sign-in (see RootView.swift): open the stage question right after login.
+        // `.task` runs once the shell is on screen, so the cover has a view to present from.
+        .task {
+            if askFirstPlant && garden.plants.isEmpty {
+                askFirstPlant = false
                 shell.addPlant(onboarding: true)
             }
         }

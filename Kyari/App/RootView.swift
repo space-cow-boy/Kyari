@@ -5,7 +5,7 @@
 //   1. KyariApp (KyariApp.swift) shows RootView.
 //   2. Not signed in -> LoginView (Login/LoginView.swift). Google or Apple sets isUserSignedIn = true.
 //      (No account service yet: the buttons only flip the flag.)
-//   3. Signed in -> AppShell (KyariApp.swift). On its first appearance with an empty garden it opens
+//   3. Signing in with an empty garden sets askFirstPlant. AppShell (KyariApp.swift) sees it and opens
 //      AddPlantFlow(isOnboarding: true) (Identify/AddPlantFlow.swift):
 //      stage question (OnboardingView) -> camera (CameraView) -> save screen -> My Garden.
 //      "Skip for now" lands on the empty Home, which has its own "Add your first plant" button.
@@ -16,6 +16,9 @@ import SwiftUI
 struct RootView: View {
     /// `@AppStorage` saves the value in UserDefaults, so the user stays signed in after closing the app.
     @AppStorage("isUserSignedIn") private var isUserSignedIn = false
+    /// Read by AppShell: ask about the first plant once the app is on screen.
+    @AppStorage("askFirstPlant") private var askFirstPlant = false
+    @Environment(Garden.self) private var garden
 
     var body: some View {
         if isUserSignedIn {
@@ -23,7 +26,10 @@ struct RootView: View {
             // `withAnimation` makes the swap between the two screens fade instead of jump.
             AppShell(onSignOut: { withAnimation { isUserSignedIn = false } })
         } else {
-            LoginView(onSignIn: { withAnimation { isUserSignedIn = true } })
+            LoginView(onSignIn: {
+                askFirstPlant = garden.plants.isEmpty   // a new (or emptied) garden gets the stage question
+                withAnimation { isUserSignedIn = true }
+            })
         }
     }
 }

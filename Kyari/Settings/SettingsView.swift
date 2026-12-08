@@ -8,7 +8,6 @@ struct SettingsView: View {
     /// Saved on the phone, and false by default: sharing is opt-in (07_Project_Memory/Kyari_data_sharing_optin.md).
     @AppStorage("shareAnonymousPhotos") private var share = false
     @Environment(Garden.self) private var garden
-    @AppStorage("didShowFirstPlantQuestion") private var didShowFirstPlantQuestion = false
 
     var body: some View {
         NavigationStack {
@@ -27,9 +26,10 @@ struct SettingsView: View {
                 #if DEBUG
                 Section {
                     Button("Load demo garden (Figma story)") { garden.loadDemo() }
+                    // Empties the garden and signs out, so the next sign-in starts like a new user.
                     Button("Start as a new user", role: .destructive) {
                         garden.removeAll()
-                        didShowFirstPlantQuestion = false   // the stage question shows again after sign-in
+                        onSignOut()
                     }
                 } header: {
                     Text("Testing")
