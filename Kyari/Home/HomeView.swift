@@ -48,11 +48,10 @@ struct HomeView: View {
         .background(Color.kBackground)
     }
 
-    /// Profile button on its own row, then the greeting and the weather line under it (Figma:
+    /// Profile button on its own row, then the greeting and a short line about today under it (Figma:
     /// profile at y 52, greeting at y 104, subtitle at y 144).
     private var header: some View {
-        // Spacings are tuned so the text lands where Figma has it (Lilita One's line box is taller
-        // than Figma's 0.96 line height): profile top 52, greeting 104, subtitle 144.
+        // Spacings are tuned so the text lands where Figma has it: profile top 52, greeting 104, subtitle 144.
         VStack(alignment: .leading, spacing: -5) {
             HStack { Spacer(); ProfileButton() }
             VStack(alignment: .leading, spacing: 14) {
@@ -60,17 +59,27 @@ struct HomeView: View {
                 // from "Good morning" to "Good afternoon" without reopening the app.
                 TimelineView(.everyMinute) { context in
                     Text(greeting(for: context.date))
-                        .font(.heading(34))
+                        .font(.heading(31))
                         .foregroundStyle(Color.kInk)
                 }
-                // Fixed text: real weather needs a source we can use on-device (no third-party APIs).
-                Text(garden.plants.isEmpty ? "Let's start your garden." : "Sunny and 22°C. Water early, before it gets warm.")
+                Text(todayLine)
                     .frame(maxWidth: 220, alignment: .leading)   // Figma: wraps before the mascot
                     .font(.system(size: 15))
                     .foregroundStyle(Color.kSubtle)
             }
         }
         .padding(.top, -10)   // profile 10 pt above the safe area, into the status bar's bottom edge
+    }
+
+    /// One short line under the greeting, built from the garden (no weather yet: that needs an on-device source).
+    private var todayLine: String {
+        if garden.plants.isEmpty { return "Let's start your garden." }
+        let due = Set(garden.tasks.map(\.plant.id)).count   // plants with something to do today
+        switch due {
+        case 0: return "Your plants are all set today."
+        case 1: return "1 plant needs you today."
+        default: return "\(due) plants need you today."
+        }
     }
 
     /// Picks the greeting from the hour of the day.

@@ -1,5 +1,5 @@
 // KyariApp.swift
-// Where the app starts. Shows the login first, then the three tabs.
+// Where the app starts. RootView (RootView.swift) decides between sign-in and the app.
 import SwiftUI
 
 /// `@main` tells iOS this is the app's entry point.
@@ -11,29 +11,11 @@ struct KyariApp: App {
     @State private var store = PlantStore()   // care facts + plant pictures
     @State private var garden = Garden.loadSaved()   // the user's plants (saved on the phone) and today's tasks
 
-    init() { KyariFonts.register() }
-
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(store)
                 .environment(garden)
-        }
-    }
-}
-
-/// Picks between the login screen and the app.
-struct RootView: View {
-    /// `@AppStorage` saves the value in UserDefaults, so the user stays signed in after closing the app.
-    @AppStorage("isUserSignedIn") private var isUserSignedIn = false
-
-    var body: some View {
-        if isUserSignedIn {
-            // The closures below run when the user taps sign out / sign in.
-            // `withAnimation` makes the swap between the two screens fade instead of jump.
-            AppShell(onSignOut: { withAnimation { isUserSignedIn = false } })
-        } else {
-            LoginView(onSignIn: { withAnimation { isUserSignedIn = true } })
         }
     }
 }
@@ -134,6 +116,7 @@ struct AppShell: View {
         .fullScreenCover(isPresented: $shell.showAddPlant) {
             AddPlantFlow(isOnboarding: shell.addPlantIsOnboarding).sharedEnvironment(store, garden, shell)
         }
+        // Step 3 of the first sign-in (see RootView.swift): open the stage question once, right after login.
         .onAppear {
             if !didShowFirstPlantQuestion && garden.plants.isEmpty {
                 didShowFirstPlantQuestion = true

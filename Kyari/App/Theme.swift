@@ -2,8 +2,6 @@
 // Colours and the heading font from the Figma UI page (file RdQXQvjdKrBxHoj7N0pNI7).
 // Keeping them here means a colour change in Figma is a one-line change in the app.
 import SwiftUI
-import CoreText
-import UIKit
 
 extension Color {
     /// Lets us write colours the way Figma shows them, e.g. Color(hex: 0x0B6B35).
@@ -29,24 +27,8 @@ extension Color {
 }
 
 extension Font {
-    /// Big headings in Lilita One, as in Figma (Resources/Fonts/LilitaOne-Regular.ttf, SIL OFL 1.1, see OFL.txt).
-    /// If the font failed to register, SF Rounded Heavy stands in so headings still look bold.
+    /// Big headings: SF Rounded Heavy, the system font, so nothing extra ships with the app.
     static func heading(_ size: CGFloat) -> Font {
-        KyariFonts.lilitaLoaded ? .custom(KyariFonts.lilita, size: size)
-                                : .system(size: size, weight: .heavy, design: .rounded)
-    }
-}
-
-/// Registers the bundled heading font at launch. Done in code because this project generates its
-/// Info.plist from build settings, which can't list fonts (UIAppFonts).
-enum KyariFonts {
-    static let lilita = "LilitaOne"   // PostScript name inside LilitaOne-Regular.ttf
-    private(set) static var lilitaLoaded = false
-
-    static func register() {
-        guard !lilitaLoaded, let url = Bundle.main.url(forResource: "LilitaOne-Regular", withExtension: "ttf") else { return }
-        CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
-        // Check by name: a second registration reports an error even though the font is usable.
-        lilitaLoaded = UIFont(name: lilita, size: 12) != nil
+        .system(size: size, weight: .heavy, design: .rounded)
     }
 }
