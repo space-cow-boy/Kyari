@@ -9,6 +9,8 @@ struct SpacePickerSheet: View {
     /// The plant being saved; nil when the user typed their own name (then we can't judge the fit).
     let plant: Plant?
     let selected: String?
+    /// "Where does it grow?" when saving; "Move Tulsi to" from the plant page menu (Figma 400:4122).
+    var title = "Where does it grow?"
     /// The photo just taken, shown on the sun result next to the plant.
     var photo: UIImage? = nil
     /// Called with the chosen space's name, also right after a new space is made.
@@ -43,7 +45,7 @@ struct SpacePickerSheet: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Where does it grow?").font(.heading(26)).foregroundStyle(Color.kInk)
+            Text(title).font(.heading(26)).foregroundStyle(Color.kInk)
             if let plant, !plant.lightLevel.isEmpty {
                 Text("\(plant.commonName) likes \(plant.lightLevel.lowercased()) light")
                     .font(.system(size: 14)).foregroundStyle(Color.kSubtle)
