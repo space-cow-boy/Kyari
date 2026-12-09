@@ -98,7 +98,7 @@ struct PlantInfoView: View {
                     .font(.system(size: 14)).foregroundStyle(Color.kSubtle).multilineTextAlignment(.center)
                 HStack(spacing: 10) {
                     Button("Cancel") { withAnimation { confirmRemove = false } }
-                        .buttonStyle(PillButton(filled: false))
+                        .buttonStyle(.secondary)
                     Button("Remove") {
                         garden.remove(plant.id)
                         dismiss()

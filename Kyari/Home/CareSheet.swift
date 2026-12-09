@@ -123,8 +123,8 @@ struct TaskCard: View {
             // Health tasks are checks, so they get their own two answers instead of the big button.
             if task.kind == .health, !task.isDone {
                 HStack(spacing: 10) {
-                    Button("All clear", action: onDone).buttonStyle(PillButton(filled: true))
-                    Button("Remind me in 3 days", action: onRemind).buttonStyle(PillButton(filled: false))
+                    Button("All clear", action: onDone).buttonStyle(.primary)
+                    Button("Remind me in 3 days", action: onRemind).buttonStyle(.secondary)
                 }
             }
         }
@@ -219,21 +219,6 @@ struct StepList: View {
 }
 
 /// A ButtonStyle controls how a button looks, including while it's pressed.
-/// Green filled pill or white outlined pill (the two health buttons).
-struct PillButton: ButtonStyle {
-    let filled: Bool
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: 15, weight: .semibold))
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
-            .foregroundStyle(filled ? .white : Color.kGreen)
-            .background(filled ? Color.kGreen : .white, in: Capsule())
-            .overlay(Capsule().stroke(filled ? .clear : Color.kHairline))
-            .opacity(configuration.isPressed ? 0.7 : 1)   // a little fade while the finger is down
-    }
-}
 
 private extension String {
     /// "Mist the leaves" -> "mist the leaves", so it reads well after "Prevent:".
