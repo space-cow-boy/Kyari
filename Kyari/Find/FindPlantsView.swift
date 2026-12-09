@@ -218,7 +218,7 @@ struct FindPlantsResults: View {
             .filter { kind.includes($0) && time.allows($0) }
             .compactMap { plant in PlantFit.of(plant, in: space).map { (plant, $0) } }
         // Plants we have artwork for come first, so the list doesn't open on blank tiles.
-        let hasArt = { (plant: Plant) in Bundle.main.path(forResource: "stage_\(plant.plantId)_s\(GrowthStage.established.rawValue)", ofType: "png") != nil }
+        let hasArt = { (plant: Plant) in store.hasStageImage(plant, .established) }
         let sorted = matches.filter { hasArt($0.0) } + matches.filter { !hasArt($0.0) }
         let good = sorted.filter { $0.1.verdict == .good }
         let okay = sorted.filter { $0.1.verdict == .okay }
@@ -279,18 +279,18 @@ struct FindPlantsResults: View {
         .cardStyle()
     }
 
-    /// Our Blender render if we have one, otherwise a leaf on a pale green tile.
-    @ViewBuilder
+    /// The plant's photo or render filling the tile, otherwise a leaf on a pale green tile.
     private func picture(_ plant: Plant) -> some View {
-        Group {
-            if let image = store.stageImage(plant, .established) {
-                Image(uiImage: image).resizable().scaledToFit().padding(4)
-            } else {
-                Image(systemName: "leaf").font(.system(size: 28)).foregroundStyle(Color.kGreen)
+        Color.kMint.opacity(0.6)
+            .overlay {
+                if let image = store.stageImage(plant, .established) {
+                    Image(uiImage: image).resizable().scaledToFill()
+                } else {
+                    Image(systemName: "leaf").font(.system(size: 28)).foregroundStyle(Color.kGreen)
+                }
             }
-        }
-        .frame(width: 84, height: 96)
-        .background(Color.kMint.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .frame(width: 84, height: 96)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
     /// Start it as a seed in the chosen space; watering follows the dataset like any added plant.

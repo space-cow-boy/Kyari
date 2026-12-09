@@ -153,12 +153,24 @@ struct PlantInfoView: View {
     /// The selected growth stage of our Blender render, or the plant's photo if we have no render.
     private func hero(care: Plant?) -> some View {
         let render = care.flatMap { store.stageImage($0, stage) }
+        // Photos have their own background, so they fill the top; cut-out renders sit on our beige.
+        let isPhoto = care.map { store.hasPhoto($0, stage) } ?? false
 
         return ZStack(alignment: .topLeading) {
             LinearGradient(colors: [Color(hex: 0xEDE6DA), Color(hex: 0xE2D9CB)], startPoint: .top, endPoint: .bottom)
 
             Group {
-                if let render {
+                if let render, isPhoto {
+                    // The whole photo, on its own background colour so there's no visible edge.
+                    Image(uiImage: render).resizable().scaledToFit()
+                        // Soft left and right edges so the photo melts into the colour behind it.
+                        .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.12),
+                                                     .init(color: .black, location: 0.88), .init(color: .clear, location: 1)],
+                                             startPoint: .leading, endPoint: .trailing))
+                        .padding(.top, 50).padding(.bottom, 30)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(render.cornerColor.map(Color.init) ?? .clear)
+                } else if let render {
                     Image(uiImage: render).resizable().scaledToFit().padding(.top, 60).padding(.bottom, 36)
                 } else {
                     PlantThumb(plant: plant, size: 220)
@@ -318,15 +330,15 @@ struct StageThumb: View {
         VStack(spacing: 6) {
             Group {
                 if let image {
-                    Image(uiImage: image).resizable().scaledToFit()
+                    // Fill the tile: photos bring their own background; renders get cropped a little at the sides.
+                    Color(hex: 0xEDE6DA).overlay { Image(uiImage: image).resizable().scaledToFill() }
                 } else {
-                    Color.clear
+                    Color(hex: 0xEDE6DA)
                 }
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 86)
-            .padding(4)
-            .background(Color(hex: 0xEDE6DA), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .frame(height: 94)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .stroke(selected ? Color.kGreen : .clear, lineWidth: 2)
