@@ -24,6 +24,7 @@ extension Color {
     static let kAmber = Color(hex: 0xFFC93C)        // "needs care" ring
     static let kSoilChip = Color(hex: 0xFFF1CC)     // pale yellow chips
     static let kSoilText = Color(hex: 0x7A5200)     // text on those chips
+    static let kDoneTint = Color(hex: 0xE2F1DF)     // pale green "done" rows and banner
 }
 
 extension Font {
