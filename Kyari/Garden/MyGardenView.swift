@@ -10,8 +10,6 @@ struct GardenItem: Identifiable {
     let dataId: Int?          // dataset plant_id this artwork shows (nil if the plant isn't in the dataset)
     let plant: String         // plant image in the asset catalog
     let plantFrame: CGRect
-    let shadow: String        // its shadow image
-    let shadowFrame: CGRect
     let pin: CGPoint          // top-left corner of the name pin
     let base: CGPoint         // bottom of the pot (top of the hook for hanging plants) in the Figma layout
     let home: String          // the spot it stands in on the Figma screen (GardenSpots.swift)
@@ -25,22 +23,16 @@ enum BalconyScene {
 
     static let items: [GardenItem] = [
         GardenItem(id: "Money plant", dataId: 2, plant: "gplant_money", plantFrame: CGRect(x: 0, y: 0, width: 124, height: 270.5),
-                   shadow: "gshadow_money", shadowFrame: CGRect(x: 183, y: 211, width: 159, height: 192.5),
                    pin: CGPoint(x: 10, y: 141), base: CGPoint(x: 62, y: 0), home: "hang-0", kinds: [.hanging]),
         GardenItem(id: "Tulsi", dataId: nil, plant: "gplant_tulsi", plantFrame: CGRect(x: 323, y: 93, width: 62, height: 148.5),
-                   shadow: "gshadow_tulsi", shadowFrame: CGRect(x: 330, y: 120, width: 58, height: 124.5),
                    pin: CGPoint(x: 318, y: 182), base: CGPoint(x: 354, y: 241), home: "shelf", kinds: [.shelf]),
         GardenItem(id: "Chinese Hibiscus", dataId: 67, plant: "gplant_hibiscus", plantFrame: CGRect(x: 238.5, y: 320, width: 86.5, height: 119),
-                   shadow: "gshadow_hibiscus", shadowFrame: CGRect(x: 271.5, y: 248, width: 85, height: 191.5),
                    pin: CGPoint(x: 215, y: 384), base: CGPoint(x: 282, y: 439), home: "floor-2", kinds: [.floor]),
         GardenItem(id: "Marigold", dataId: 903, plant: "gplant_marigold", plantFrame: CGRect(x: 33, y: 359.5, width: 74.5, height: 123),
-                   shadow: "gshadow_marigold", shadowFrame: CGRect(x: 52, y: 423.5, width: 172, height: 60.5),
                    pin: CGPoint(x: 25, y: 418), base: CGPoint(x: 70, y: 482), home: "floor-0", kinds: [.floor]),
         GardenItem(id: "Spider plant", dataId: 12, plant: "gplant_spider", plantFrame: CGRect(x: 157.5, y: 401.5, width: 244.5, height: 219.5),
-                   shadow: "gshadow_spider", shadowFrame: CGRect(x: 243.5, y: 248.5, width: 161.5, height: 340),
                    pin: CGPoint(x: 244, y: 468), base: CGPoint(x: 296, y: 528), home: "floor-5", kinds: [.floor]),
         GardenItem(id: "Aloe vera", dataId: 62, plant: "gplant_aloe", plantFrame: CGRect(x: 62, y: 426.5, width: 160.5, height: 121.5),
-                   shadow: "gshadow_aloe", shadowFrame: CGRect(x: 113, y: 475, width: 174.5, height: 75.5),
                    pin: CGPoint(x: 89, y: 479), base: CGPoint(x: 142, y: 544), home: "floor-4", kinds: [.floor]),
     ]
 }
@@ -163,13 +155,11 @@ struct MyGardenView: View {
                 .frame(width: BalconyScene.size.width, height: BalconyScene.size.height)
                 .clipped()
 
-            // Figma's shadows fall on the floor or the wall, so they only make sense in the same kind of spot.
+            // Shadows are made from each plant's own picture where it stands now, so they follow it around.
             ForEach(placedItems) { item in
-                if let spot = layout[item.id], spot.kind == item.homeSpot.kind, dragging != item.id {
-                    let frame = item.place(item.shadowFrame, in: spot)
-                    Image(item.shadow).resizable().scaledToFill()
-                        .frame(width: frame.width, height: frame.height)
-                        .offset(x: frame.minX, y: frame.minY)
+                if let spot = layout[item.id] {
+                    PlantShadow(item: item, spot: spot)
+                        .offset(dragging == item.id ? dragOffset : .zero)
                         .allowsHitTesting(false)   // shadows should never steal a tap
                 }
             }
@@ -222,19 +212,21 @@ struct MyGardenView: View {
 
     // MARK: Name pins
 
-    /// Where each name pin goes. Starts at its Figma place next to the plant, is kept on screen, and moves
-    /// down below a pin it would cover (neighbours on the back row sit closer than two long names).
+    /// Where each name pin goes. Starts at its Figma place next to the plant and is kept on screen.
+    /// Front plants are placed first and keep their place; a pin further back that would cover one moves
+    /// up above it, onto its own plant's leaves, instead of sliding down over a pot.
     private var pinPlaces: [String: CGPoint] {
         let spots = layout
         var placed: [String: CGPoint] = [:]
         var taken: [CGRect] = []
         let items = placedItems.compactMap { item in spots[item.id].map { (item, item.pin(in: $0)) } }
-        for (item, start) in items.sorted(by: { ($0.1.y, $0.1.x) < ($1.1.y, $1.1.x) }) {
+        for (item, start) in items.sorted(by: { ($0.1.y, $0.1.x) > ($1.1.y, $1.1.x) }) {
             let size = GardenPin.size(for: owner(of: item)?.name ?? item.id)
             var rect = CGRect(origin: start, size: size)
             rect.origin.x = min(max(rect.minX, 4), BalconyScene.size.width - size.width - 4)
             while let hit = taken.first(where: { $0.insetBy(dx: -2, dy: -2).intersects(rect) }) {
-                rect.origin.y = hit.maxY + 4
+                rect.origin.y = max(hit.minY - size.height - 4, 4)
+                if rect.minY <= 4 { rect.origin.x = hit.maxX + 4; break }   // no room above: sit beside it
             }
             taken.append(rect)
             placed[item.id] = rect.origin
@@ -441,4 +433,45 @@ struct WeatherCard: View {
     }
     .padding()
     .background(Color.kBackground)
+}
+
+/// A plant's shadow, worked out from where it stands and how big it is drawn, so it follows the plant.
+/// Floor plants: a dark patch under the pot plus a soft one stretching right, the way the railing's
+/// shadows fall in the balcony picture (light from the left). Hanging and shelf plants: a soft dark
+/// copy of the plant on the wall just behind it.
+struct PlantShadow: View {
+    let item: GardenItem
+    let spot: GardenSpot
+
+    private let ink = Color(hex: 0x2A2118)
+
+    var body: some View {
+        let frame = item.place(item.plantFrame, in: spot)
+        let k = frame.height / item.plantFrame.height
+        // The pot is about 60 points wide at full size; the leaves decide how long the shadow is.
+        let pot = 60 * k
+        let length = min(frame.width, 170 * k) * 1.1
+
+        if spot.kind == .floor {
+            ZStack(alignment: .topLeading) {
+                Ellipse()
+                    .fill(ink.opacity(0.22))
+                    .frame(width: length, height: pot * 0.38)
+                    .blur(radius: 6 * k)
+                    .offset(x: spot.anchor.x - pot * 0.3, y: spot.anchor.y - pot * 0.3)
+                Ellipse()
+                    .fill(ink.opacity(0.35))
+                    .frame(width: pot * 1.05, height: pot * 0.22)
+                    .blur(radius: 3 * k)
+                    .offset(x: spot.anchor.x - pot * 0.5, y: spot.anchor.y - pot * 0.14)
+            }
+        } else {
+            Image(item.plant).renderingMode(.template).resizable().scaledToFill()
+                .foregroundStyle(ink)
+                .frame(width: frame.width, height: frame.height)
+                .blur(radius: 5)
+                .opacity(0.16)
+                .offset(x: frame.minX + 10, y: frame.minY + 8)
+        }
+    }
 }
