@@ -209,7 +209,7 @@ struct MorePill: View {
     var body: some View {
         VStack(spacing: 0) {
             Text("+\(count)").font(.system(size: 15, weight: .bold))
-            Text("more").font(.system(size: 10))
+            Text("more").font(.system(size: 11))
         }
         .foregroundStyle(Color.kGreen)
         .frame(width: 50, height: 66)
@@ -295,7 +295,7 @@ struct DateChip: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: 10.5, weight: .semibold))
+            .font(.system(size: 11, weight: .semibold))
             .foregroundStyle(Color.kInk)
             .padding(.horizontal, 7).padding(.vertical, 3)
             .background(.white, in: Capsule())

@@ -13,6 +13,9 @@ struct GardenItem: Identifiable {
     let shadow: String        // its shadow image
     let shadowFrame: CGRect
     let pin: CGPoint          // top-left corner of the name pin
+    let base: CGPoint         // bottom of the pot (top of the hook for hanging plants) in the Figma layout
+    let home: String          // the spot it stands in on the Figma screen (GardenSpots.swift)
+    let kinds: Set<SpotKind>  // where this artwork can go: only Tulsi goes on the shelf, only baskets hang
 }
 
 /// The balcony layout copied from Figma. An enum with only static values is just a namespace:
@@ -23,22 +26,22 @@ enum BalconyScene {
     static let items: [GardenItem] = [
         GardenItem(id: "Money plant", dataId: 2, plant: "gplant_money", plantFrame: CGRect(x: 0, y: 0, width: 124, height: 270.5),
                    shadow: "gshadow_money", shadowFrame: CGRect(x: 183, y: 211, width: 159, height: 192.5),
-                   pin: CGPoint(x: 10, y: 141)),
+                   pin: CGPoint(x: 10, y: 141), base: CGPoint(x: 62, y: 0), home: "hang-0", kinds: [.hanging]),
         GardenItem(id: "Tulsi", dataId: nil, plant: "gplant_tulsi", plantFrame: CGRect(x: 323, y: 93, width: 62, height: 148.5),
                    shadow: "gshadow_tulsi", shadowFrame: CGRect(x: 330, y: 120, width: 58, height: 124.5),
-                   pin: CGPoint(x: 318, y: 182)),
+                   pin: CGPoint(x: 318, y: 182), base: CGPoint(x: 354, y: 241), home: "shelf", kinds: [.shelf]),
         GardenItem(id: "Chinese Hibiscus", dataId: 67, plant: "gplant_hibiscus", plantFrame: CGRect(x: 238.5, y: 320, width: 86.5, height: 119),
                    shadow: "gshadow_hibiscus", shadowFrame: CGRect(x: 271.5, y: 248, width: 85, height: 191.5),
-                   pin: CGPoint(x: 215, y: 384)),
+                   pin: CGPoint(x: 215, y: 384), base: CGPoint(x: 282, y: 439), home: "floor-2", kinds: [.floor]),
         GardenItem(id: "Marigold", dataId: 903, plant: "gplant_marigold", plantFrame: CGRect(x: 33, y: 359.5, width: 74.5, height: 123),
                    shadow: "gshadow_marigold", shadowFrame: CGRect(x: 52, y: 423.5, width: 172, height: 60.5),
-                   pin: CGPoint(x: 25, y: 418)),
+                   pin: CGPoint(x: 25, y: 418), base: CGPoint(x: 70, y: 482), home: "floor-0", kinds: [.floor]),
         GardenItem(id: "Spider plant", dataId: 12, plant: "gplant_spider", plantFrame: CGRect(x: 157.5, y: 401.5, width: 244.5, height: 219.5),
                    shadow: "gshadow_spider", shadowFrame: CGRect(x: 243.5, y: 248.5, width: 161.5, height: 340),
-                   pin: CGPoint(x: 244, y: 468)),
+                   pin: CGPoint(x: 244, y: 468), base: CGPoint(x: 296, y: 528), home: "floor-5", kinds: [.floor]),
         GardenItem(id: "Aloe vera", dataId: 62, plant: "gplant_aloe", plantFrame: CGRect(x: 62, y: 426.5, width: 160.5, height: 121.5),
                    shadow: "gshadow_aloe", shadowFrame: CGRect(x: 113, y: 475, width: 174.5, height: 75.5),
-                   pin: CGPoint(x: 89, y: 479)),
+                   pin: CGPoint(x: 89, y: 479), base: CGPoint(x: 142, y: 544), home: "floor-4", kinds: [.floor]),
     ]
 }
 
@@ -46,13 +49,18 @@ enum BalconyScene {
 struct MyGardenView: View {
     @Environment(ShellModel.self) private var shell
     @Environment(Garden.self) private var garden
+    @Environment(SpaceStore.self) private var spaces
+    @State private var picked: String?   // the space chosen in the header menu; nil = the first one
+    @State private var showSpaces = false
+    @State private var headerHeight: CGFloat = 0
+    @State private var dragging: String?        // artwork id of the plant being moved
+    @State private var dragOffset: CGSize = .zero
 
     var body: some View {
         VStack(spacing: 0) {
             header
 
             if garden.plants.isEmpty {
-                // A new user has no plants, so there is nothing to place in a space yet.
                 // A new user has no plants yet, so there is nothing to place in a space.
                 NoPlantsCard { shell.addPlant() }
                     .padding(.horizontal, 12)
@@ -63,6 +71,7 @@ struct MyGardenView: View {
             }
         }
         .background(Color.kBackground)
+        .overlay(alignment: .topLeading) { if showSpaces { spaceDropdown } }
     }
 
     /// The balcony scene, scaled to fill the space under the header.
@@ -91,25 +100,60 @@ struct MyGardenView: View {
     /// Space name (a menu to switch spaces), weather and profile on one row, so the scene gets the height.
     private var header: some View {
         HStack(spacing: 10) {
-            // Menu shows a small pop-up list when tapped. Only the balcony has art for now.
-            Menu {
-                Button("Balcony") {}
-                Button("Back balcony") {}.disabled(true)
-                Button("Bedroom") {}.disabled(true)
-            } label: {
+            // Tapping the name opens a small list of the user's spaces (spaceDropdown).
+            // Only the balcony has artwork so far, so every space uses that scene for now.
+            Button { showSpaces.toggle() } label: {
                 HStack(spacing: 6) {
-                    Text("Balcony").font(.heading(34)).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(currentSpace).font(.heading(34)).lineLimit(1).minimumScaleFactor(0.7)
                     Image(systemName: "chevron.down").font(.system(size: 15, weight: .bold))
+                        .rotationEffect(.degrees(showSpaces ? 180 : 0))
                 }
                 .foregroundStyle(Color.kInk)
             }
+            .buttonStyle(.plain)
             Spacer(minLength: 4)
-            WeatherCard()
+            WeatherCard(sunLine: sunLine)
             ProfileButton()
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)
         .padding(.bottom, 10)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }   // the list opens just below
+    }
+
+    /// The space list: only as wide as the names, the picked one on a darker row (no tick).
+    /// A tap anywhere else closes it.
+    private var spaceDropdown: some View {
+        ZStack(alignment: .topLeading) {
+            Color.black.opacity(0.001)   // nearly clear, but still catches the tap that closes the list
+                .ignoresSafeArea()
+                .onTapGesture { showSpaces = false }
+
+            VStack(alignment: .leading, spacing: 2) {
+                ForEach(spaceNames, id: \.self) { name in
+                    Button {
+                        picked = name
+                        showSpaces = false
+                    } label: {
+                        Text(name)
+                            .font(.system(size: 16, weight: name == currentSpace ? .semibold : .regular))
+                            .foregroundStyle(Color.kInk)
+                            .frame(minWidth: 120, alignment: .leading)
+                            .padding(.horizontal, 12).padding(.vertical, 9)
+                            .background(name == currentSpace ? Color.kInk.opacity(0.08) : .clear,
+                                        in: RoundedRectangle(cornerRadius: 10))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(5)
+            .fixedSize()
+            .background(.white, in: RoundedRectangle(cornerRadius: 14))
+            .shadow(color: Color(hex: 0x4D4066, opacity: 0.15), radius: 10, y: 4)
+            .padding(.leading, 16)
+            .padding(.top, headerHeight - 4)
+        }
     }
 
     /// Backdrop, then all shadows, then all plants, then all pins, so pins always sit on top.
@@ -119,47 +163,178 @@ struct MyGardenView: View {
                 .frame(width: BalconyScene.size.width, height: BalconyScene.size.height)
                 .clipped()
 
+            // Figma's shadows fall on the floor or the wall, so they only make sense in the same kind of spot.
             ForEach(placedItems) { item in
-                Image(item.shadow).resizable().scaledToFill()
-                    .frame(width: item.shadowFrame.width, height: item.shadowFrame.height)
-                    .offset(x: item.shadowFrame.minX, y: item.shadowFrame.minY)
-                    .allowsHitTesting(false)   // shadows should never steal a tap
-            }
-
-            ForEach(placedItems) { item in
-                Image(item.plant).resizable().scaledToFill()
-                    .frame(width: item.plantFrame.width, height: item.plantFrame.height)
-                    .offset(x: item.plantFrame.minX, y: item.plantFrame.minY)
-                    .onTapGesture { shell.openPlant = owner(of: item) }
-            }
-
-            ForEach(placedItems) { item in
-                Button { shell.openPlant = owner(of: item) } label: {
-                    GardenPin(label: owner(of: item)?.name ?? item.id, needsCare: needsCare(owner(of: item)))
+                if let spot = layout[item.id], spot.kind == item.homeSpot.kind, dragging != item.id {
+                    let frame = item.place(item.shadowFrame, in: spot)
+                    Image(item.shadow).resizable().scaledToFill()
+                        .frame(width: frame.width, height: frame.height)
+                        .offset(x: frame.minX, y: frame.minY)
+                        .allowsHitTesting(false)   // shadows should never steal a tap
                 }
-                .buttonStyle(.plain)
-                .offset(x: item.pin.x, y: item.pin.y)
             }
+
+            if let id = dragging, let item = BalconyScene.items.first(where: { $0.id == id }) { spotMarkers(for: item) }
+
+            // Back to front, so nearer pots overlap the ones behind them. Hold and drag a plant to move it.
+            ForEach(placedItems.sorted { (layout[$0.id]?.anchor.y ?? 0) < (layout[$1.id]?.anchor.y ?? 0) }) { item in
+                if let spot = layout[item.id] {
+                    let frame = item.place(item.plantFrame, in: spot)
+                    Image(item.plant).resizable().scaledToFill()
+                        .frame(width: frame.width, height: frame.height)
+                        .offset(x: frame.minX, y: frame.minY)
+                        .offset(dragging == item.id ? dragOffset : .zero)
+                        .scaleEffect(dragging == item.id ? 1.05 : 1, anchor: .bottom)
+                        .zIndex(dragging == item.id ? 1 : 0)
+                        .allowsHitTesting(false)   // the pictures have wide see-through edges; touches go to grabArea
+                }
+            }
+
+            // One touch area per plant, around its pot, so a big plant can't catch a touch meant for its neighbour.
+            ForEach(placedItems) { item in
+                if let spot = layout[item.id] {
+                    let area = item.grabArea(in: spot)
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .frame(width: area.width, height: area.height)
+                        .offset(x: area.minX, y: area.minY)
+                        .offset(dragging == item.id ? dragOffset : .zero)
+                        .onTapGesture { shell.openPlant = owner(of: item) }
+                        .gesture(moveGesture(for: item))
+                        .accessibilityLabel(owner(of: item)?.name ?? item.id)
+                }
+            }
+
+            let pins = pinPlaces
+            ForEach(placedItems) { item in
+                if let pin = pins[item.id] {
+                    Button { shell.openPlant = owner(of: item) } label: {
+                        GardenPin(label: owner(of: item)?.name ?? item.id, needsCare: needsCare(owner(of: item)))
+                    }
+                    .buttonStyle(.plain)
+                    .offset(x: pin.x, y: pin.y)
+                    .offset(dragging == item.id ? dragOffset : .zero)
+                }
+            }
+        }
+        .coordinateSpace(name: "garden")   // drag positions in Figma scene points, whatever the zoom
+    }
+
+    // MARK: Name pins
+
+    /// Where each name pin goes. Starts at its Figma place next to the plant, is kept on screen, and moves
+    /// down below a pin it would cover (neighbours on the back row sit closer than two long names).
+    private var pinPlaces: [String: CGPoint] {
+        let spots = layout
+        var placed: [String: CGPoint] = [:]
+        var taken: [CGRect] = []
+        let items = placedItems.compactMap { item in spots[item.id].map { (item, item.pin(in: $0)) } }
+        for (item, start) in items.sorted(by: { ($0.1.y, $0.1.x) < ($1.1.y, $1.1.x) }) {
+            let size = GardenPin.size(for: owner(of: item)?.name ?? item.id)
+            var rect = CGRect(origin: start, size: size)
+            rect.origin.x = min(max(rect.minX, 4), BalconyScene.size.width - size.width - 4)
+            while let hit = taken.first(where: { $0.insetBy(dx: -2, dy: -2).intersects(rect) }) {
+                rect.origin.y = hit.maxY + 4
+            }
+            taken.append(rect)
+            placed[item.id] = rect.origin
+        }
+        return placed
+    }
+
+    // MARK: Moving plants
+
+    /// Spots in the scene, keyed by artwork id (see BalconyScene.layout).
+    private var layout: [String: GardenSpot] {
+        BalconyScene.layout(BalconyScene.items.compactMap { item in owner(of: item).map { (item, $0) } })
+    }
+
+    /// The spot a dragged plant would land in: the nearest one it fits, if the finger is close enough.
+    private func target(for item: GardenItem) -> GardenSpot? {
+        guard let from = layout[item.id] else { return nil }
+        let point = CGPoint(x: from.anchor.x + dragOffset.width, y: from.anchor.y + dragOffset.height)
+        func distance(_ spot: GardenSpot) -> CGFloat { hypot(spot.anchor.x - point.x, spot.anchor.y - point.y) }
+        guard let nearest = BalconyScene.spots.filter(item.fits).min(by: { distance($0) < distance($1) }),
+              distance(nearest) < 80 else { return nil }
+        return nearest
+    }
+
+    private func moveGesture(for item: GardenItem) -> some Gesture {
+        DragGesture(minimumDistance: 8, coordinateSpace: .named("garden"))
+            .onChanged { value in
+                dragging = item.id
+                dragOffset = value.translation
+            }
+            .onEnded { _ in
+                drop(item)
+                withAnimation(.spring(duration: 0.3)) { dragging = nil; dragOffset = .zero }
+            }
+    }
+
+    /// Puts the plant in the spot under it. If another plant is there, the two swap places,
+    /// as long as that plant fits where this one came from (a floor pot can't go up on a hook).
+    private func drop(_ item: GardenItem) {
+        let current = layout
+        guard let from = current[item.id], let to = target(for: item), to != from, let plant = owner(of: item) else { return }
+        if let otherID = current.first(where: { $0.value == to })?.key {
+            guard let other = BalconyScene.items.first(where: { $0.id == otherID }), other.fits(from),
+                  let otherPlant = owner(of: other) else { return }
+            garden.move(otherPlant.id, to: from.id)
+        }
+        garden.move(plant.id, to: to.id)
+    }
+
+    /// While dragging: a soft ring on every spot the plant fits, green on the one it would land in.
+    private func spotMarkers(for item: GardenItem) -> some View {
+        let landing = target(for: item)
+        return ForEach(BalconyScene.spots.filter(item.fits)) { spot in
+            let on = spot == landing
+            let size = spot.kind == .hanging ? CGSize(width: 18, height: 18) : CGSize(width: 64 * spot.depth, height: 22 * spot.depth)
+            Ellipse()
+                .fill(.white.opacity(on ? 0.55 : 0.3))
+                .overlay(Ellipse().stroke(on ? Color.kGreen : .white, lineWidth: on ? 3 : 1.5))
+                .frame(width: size.width, height: size.height)
+                .position(x: spot.anchor.x, y: spot.anchor.y + (spot.kind == .hanging ? 12 : 0))
+                .allowsHitTesting(false)
         }
     }
 
-    /// The Figma balcony has artwork for six plants. Show the ones the user actually owns.
+    /// Saved spaces, plus any space name a plant points to that isn't saved (plants added before spaces existed).
+    /// "Balcony" when there are none, as in the Figma demo garden.
+    private var spaceNames: [String] {
+        var names = spaces.spaces.map(\.name)
+        for name in garden.plants.compactMap(\.space) where !names.contains(name) { names.append(name) }
+        return names.isEmpty ? ["Balcony"] : names
+    }
+
+    private var currentSpace: String {
+        if let picked, spaceNames.contains(picked) { return picked }
+        return spaceNames[0]
+    }
+
+    /// The space's own sun, from its setup ("About 3 hrs of sun"). A space name that only a plant
+    /// mentions was never set up, so it has no sun to show.
+    private var sunLine: String {
+        spaces.spaces.first { $0.name == currentSpace }?.lightSummary ?? "Sun not set up yet"
+    }
+
+    /// Plants in the space shown. Plants with no space (the demo garden) count as being in the first one.
+    private var plantsHere: [GardenPlant] {
+        garden.plants.filter { ($0.space ?? spaceNames[0]) == currentSpace }
+    }
+
+    /// The Figma balcony has artwork for six plants. Only those are shown; plants without artwork stay off the scene for now.
     private var placedItems: [GardenItem] {
-        BalconyScene.items.filter { owner(of: $0) != nil }
+        let spots = layout
+        return BalconyScene.items.filter { spots[$0.id] != nil }
     }
 
     /// The user's plant drawn by this artwork: same dataset plant, or (for Tulsi, not in the dataset) same name.
     private func owner(of item: GardenItem) -> GardenPlant? {
-        garden.plants.first { plant in
+        plantsHere.first { plant in
             if let id = item.dataId { return plant.dataId == id }
             return plant.name == item.id
         }
-    }
-
-    /// Plants we have no artwork for yet. They get a small row so nothing the user adds goes missing.
-    private var unplacedPlants: [GardenPlant] {
-        let placed = Set(placedItems.compactMap { owner(of: $0)?.id })
-        return garden.plants.filter { !placed.contains($0.id) }
     }
 
     /// Soft cream fade at the top of the scene, so the picture blends into the header.
@@ -171,34 +346,9 @@ struct MyGardenView: View {
 
     /// "Add plant" button and the space page dots, floating over the bottom of the scene.
     private var bottomBar: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            if !unplacedPlants.isEmpty { unplacedRow }
-            addPlantRow
-        }
+        addPlantRow
         .padding(.horizontal, 14)
         .padding(.bottom, 14)
-    }
-
-    /// "Also here": plants in this garden that don't have artwork in the scene yet.
-    private var unplacedRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                Text("Also here").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.kSubtle)
-                ForEach(unplacedPlants) { plant in
-                    Button { shell.openPlant = plant } label: {
-                        HStack(spacing: 6) {
-                            PlantThumb(plant: plant, size: 26)
-                            Text(plant.name).font(.system(size: 12, weight: .semibold)).foregroundStyle(Color(hex: 0x1D2A1F))
-                        }
-                        .padding(.leading, 4).padding(.trailing, 10).padding(.vertical, 4)
-                        .background(.white.opacity(0.96), in: Capsule())
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(.horizontal, 10).padding(.vertical, 6)
-            .background(.white.opacity(0.6), in: Capsule())
-        }
     }
 
     private var addPlantRow: some View {
@@ -230,6 +380,13 @@ struct GardenPin: View {
     let label: String
     let needsCare: Bool
 
+    /// The pin's size, measured the same way it is drawn, so the scene can keep pins from covering each other.
+    static func size(for label: String) -> CGSize {
+        let font = UIFont.systemFont(ofSize: 12, weight: .semibold)
+        let text = (label as NSString).size(withAttributes: [.font: font])
+        return CGSize(width: ceil(text.width) + 10 + 7 + 6 + 11, height: ceil(text.height) + 10)
+    }
+
     var body: some View {
         HStack(spacing: 6) {
             Image(needsCare ? "pin_dot_due" : "pin_dot_healthy").resizable().frame(width: 7, height: 7)
@@ -242,7 +399,10 @@ struct GardenPin: View {
 }
 
 /// Small white weather card in the header (Figma "Weather"). Fixed text until we have real weather.
+/// Weather and the space's sun. The weather line is still a placeholder (no weather source yet).
 struct WeatherCard: View {
+    var sunLine = "About 4 hrs of sun"
+
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "sun.min")
@@ -250,7 +410,7 @@ struct WeatherCard: View {
                 .foregroundStyle(Color(hex: 0xF2A900))
             VStack(alignment: .leading, spacing: 0) {
                 Text("Sunny 22°C").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.kInk)
-                Text("5–6 hrs of sun").font(.system(size: 10.5)).foregroundStyle(Color.kSubtle)
+                Text(sunLine).font(.system(size: 11)).foregroundStyle(Color.kSubtle)
             }
             .lineLimit(1)
             .fixedSize()   // never wrap; the card grows to fit instead
@@ -269,6 +429,7 @@ struct WeatherCard: View {
     MyGardenView()
         .environment(PlantStore())
         .environment(Garden(plants: [], tasks: [], isDemo: false))
+        .environment(SpaceStore(spaces: []))
         .environment(ShellModel())
 }
 

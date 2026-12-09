@@ -8,6 +8,8 @@ struct SettingsView: View {
     /// Saved on the phone, and false by default: sharing is opt-in (07_Project_Memory/Kyari_data_sharing_optin.md).
     @AppStorage("shareAnonymousPhotos") private var share = false
     @Environment(Garden.self) private var garden
+    @Environment(SpaceStore.self) private var spaces
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
@@ -29,6 +31,7 @@ struct SettingsView: View {
                     // Empties the garden and signs out, so the next sign-in starts like a new user.
                     Button("Start as a new user", role: .destructive) {
                         garden.removeAll()
+                        spaces.removeAll()
                         onSignOut()
                     }
                 } header: {
@@ -42,7 +45,17 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
         }
+        // Full height with a grabber and rounded top corners, so it reads as a sheet over the app.
+        .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
+        .presentationCornerRadius(32)
     }
 }
 

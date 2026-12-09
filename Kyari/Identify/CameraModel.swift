@@ -2,7 +2,7 @@
 // The live camera for "Add a plant". Wraps AVFoundation (Apple's camera framework) so the
 // SwiftUI screen only has to call start(), capture() and stop().
 // The iOS Simulator has no camera; then `isAvailable` stays false and the screen offers a sample photo.
-import AVFoundation
+@preconcurrency import AVFoundation   // AVCaptureSession is safe to start on a background queue
 import SwiftUI
 import UIKit
 

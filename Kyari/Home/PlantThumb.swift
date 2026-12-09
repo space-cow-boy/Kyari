@@ -40,3 +40,13 @@ struct PlantThumb: View {
         return store.stageImage(care, stage)
     }
 }
+
+#if DEBUG
+#Preview("Thumbs") {
+    HStack(spacing: 12) {
+        ForEach(Array(Garden.demo.plants.prefix(4))) { PlantThumb(plant: $0) }
+    }
+    .padding()
+    .previewEnvironment()
+}
+#endif

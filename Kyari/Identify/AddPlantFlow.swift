@@ -78,15 +78,13 @@ struct SavePlantView: View {
     @State private var choice: PlantChoice?
     @State private var nickname = ""
     @State private var stage: StartStage = .established
-    @State private var space = "Balcony"
+    @State private var space: String?          // nil until the user picks where it grows
+    @State private var showSpacePicker = false
     @State private var showSearch = false
     @State private var showStagePicker = false
     /// The photo we already identified. Coming back from the list or the stage picker makes this screen
     /// "appear" again, and we must not start over (that would wipe the user's choice).
     @State private var identifiedPhoto: UUID?
-
-    /// Spaces offered for now. They will come from the user's own spaces later.
-    private let spaces = ["Balcony", "Back balcony", "Terrace", "Window sill", "Bedroom", "Living room"]
 
     var body: some View {
         ScrollView {
@@ -111,6 +109,15 @@ struct SavePlantView: View {
         // Pushed screens for changing the name and the stage.
         .navigationDestination(isPresented: $showSearch) {
             PlantSearchView(onChoose: { choice = $0 })
+        }
+        // "Where does it grow?" picks one of the user's spaces or makes a new one (Spaces/ folder).
+        .sheet(isPresented: $showSpacePicker) {
+            SpacePickerSheet(plant: knownPlant, selected: space, photo: photo) { picked in
+                space = picked
+                showSpacePicker = false
+            }
+            .presentationDetents([.large])
+            .presentationDragIndicator(.visible)
         }
         .navigationDestination(isPresented: $showStagePicker) {
             StagePickerView(onPick: { picked in
@@ -258,11 +265,9 @@ struct SavePlantView: View {
             Divider()
             DetailRow(title: "Stage", value: stage.title) { showStagePicker = true }
             Divider()
-            // Menu shows a small list of spaces right where the user tapped.
-            Menu {
-                ForEach(spaces, id: \.self) { option in Button(option) { space = option } }
-            } label: {
-                DetailRowLabel(title: "Space", value: space)
+            // Green "Choose" until a space is picked, as in Figma 595:5092.
+            DetailRow(title: "Space", value: space ?? "Choose", valueColor: space == nil ? Color.kGreen : nil) {
+                showSpacePicker = true
             }
         }
         .padding(.horizontal, 16)
@@ -278,19 +283,27 @@ struct SavePlantView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 15)
                     .foregroundStyle(.white)
-                    .background(choice == nil ? Color.kSubtle.opacity(0.4) : Color.kGreen, in: Capsule())
+                    .background(canSave ? Color.kGreen : Color.kSubtle.opacity(0.4), in: Capsule())
             }
-            .disabled(choice == nil)   // a plant needs a name before it can be saved
+            .disabled(!canSave)   // a plant needs a name and a space before it can be saved
 
             Button("Save and add another") { save(addAnother: true) }
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(choice == nil ? Color.kSubtle.opacity(0.5) : Color.kGreen)
-                .disabled(choice == nil)
+                .foregroundStyle(canSave ? Color.kGreen : Color.kSubtle.opacity(0.5))
+                .disabled(!canSave)
         }
         .padding(.top, 6)
     }
 
     // MARK: Saving
+
+    private var canSave: Bool { choice != nil && space != nil }
+
+    /// The dataset plant, when the name came from the identifier or the list (not typed by hand).
+    private var knownPlant: Plant? {
+        if case .known(let plant) = choice { return plant }
+        return nil
+    }
 
     private func displayName(_ picked: PlantChoice) -> String {
         switch picked {
@@ -301,7 +314,7 @@ struct SavePlantView: View {
 
     /// Builds the garden plant from what's on screen. The photo is shrunk first so the garden stays light.
     private func save(addAnother: Bool) {
-        guard let choice else { return }
+        guard let choice, let space else { return }
         var dataId: Int?
         if case .known(let plant) = choice { dataId = Int(plant.plantId) }
         let name = nickname.trimmingCharacters(in: .whitespaces)
@@ -321,10 +334,11 @@ struct SavePlantView: View {
 struct DetailRow: View {
     let title: String
     let value: String
+    var valueColor: Color? = nil
     var action: () -> Void
 
     var body: some View {
-        Button(action: action) { DetailRowLabel(title: title, value: value) }
+        Button(action: action) { DetailRowLabel(title: title, value: value, valueColor: valueColor) }
             .buttonStyle(.plain)
     }
 }
@@ -333,12 +347,13 @@ struct DetailRow: View {
 struct DetailRowLabel: View {
     let title: String
     let value: String
+    var valueColor: Color? = nil
 
     var body: some View {
         HStack {
             Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.kInk)
             Spacer()
-            Text(value).font(.system(size: 15)).foregroundStyle(Color.kSubtle)
+            Text(value).font(.system(size: 15)).foregroundStyle(valueColor ?? Color.kSubtle)
             Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.kSubtle)
         }
         .padding(.vertical, 14)

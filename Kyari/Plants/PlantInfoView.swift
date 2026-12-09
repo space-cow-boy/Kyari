@@ -95,12 +95,7 @@ struct PlantInfoView: View {
             Text(plant.name).font(.heading(34)).foregroundStyle(Color.kInk)
             if let care {
                 Text(care.scientificName).font(.system(size: 14)).italic().foregroundStyle(Color.kSubtle)
-                Label(care.petNote, systemImage: "pawprint.fill")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(Color.kSoilText)
-                    .padding(.horizontal, 10).padding(.vertical, 5)
-                    .background(Color.kSoilChip, in: Capsule())
-                    .padding(.top, 6)
+                // Pet-safety chip (care.petNote) is hidden for now, by the user's call.
             }
         }
     }
