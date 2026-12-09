@@ -62,6 +62,10 @@ struct CareTask: Identifiable {
     var tag: String? = nil        // small chip, e.g. "Feed", "Repot", "This week"
     let steps: [String]
     var prevent: String? = nil    // health only
+    var doneAt: Date? = nil       // set when finished; the sheet keeps showing it as done for the day
+    var doneNote: String? = nil   // replaces the usual done line, e.g. "Reminder in 3 days"
+
+    var isDone: Bool { doneAt != nil }
 }
 
 /// A care job that is not due yet, for the "Upcoming" list on Home.
@@ -119,7 +123,8 @@ final class Garden {
     func refreshTasks(today: Date = .now, calendar: Calendar = .current) {
         guard !isDemo else { return }
         let endOfToday = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: today))!
-        tasks = plants.compactMap { plant in
+        let doneToday = tasks.filter { $0.isDone && calendar.isDate($0.doneAt!, inSameDayAs: today) }
+        tasks = doneToday + plants.compactMap { plant in
             guard let due = plant.nextWatering(calendar: calendar), due < endOfToday,
                   let every = plant.waterEveryDays else { return nil }
             let overdue = calendar.dateComponents([.day], from: due, to: calendar.startOfDay(for: today)).day ?? 0
@@ -155,8 +160,16 @@ final class Garden {
         save()
     }
 
-    /// Today's tasks of one kind, in the order they were added.
+    /// Today's tasks still to do, all kinds. Home and the garden pins count only these.
+    var openTasks: [CareTask] { tasks.filter { !$0.isDone } }
+
+    /// Today's tasks of one kind still to do, in the order they were added.
     func tasks(_ kind: CareKind) -> [CareTask] {
+        openTasks.filter { $0.kind == kind }
+    }
+
+    /// Everything of one kind for today, done ones included, for the care sheet's done state.
+    func todaysTasks(_ kind: CareKind) -> [CareTask] {
         tasks.filter { $0.kind == kind }
     }
 
@@ -164,19 +177,26 @@ final class Garden {
         plants.first { $0.name == name }
     }
 
-    /// Done, all clear and remind-me all take the task off today's list.
+    /// Done, all clear and remind-me all mark the task done for today. It stays in the care sheet
+    /// with the time it was done (Figma "Sheet / Water (done)") and leaves Home's to-do counts.
     /// For a real garden, watering also moves that plant's next watering day.
-    /// `withAnimation` makes the card or row slide away instead of vanishing.
-    func complete(_ task: CareTask) {
+    func complete(_ task: CareTask, at time: Date = .now, note: String? = nil) {
+        guard let t = tasks.firstIndex(where: { $0.id == task.id }), !tasks[t].isDone else { return }
         if !isDemo, task.kind == .water, let i = plants.firstIndex(where: { $0.id == task.plant.id }) {
-            plants[i].lastWatered = .now
+            plants[i].lastWatered = time
             save()
         }
-        withAnimation { tasks.removeAll { $0.id == task.id } }
+        withAnimation { tasks[t].doneAt = time; tasks[t].doneNote = note }
+    }
+
+    /// Health "Undo": the check goes back on today's list. Watering is not undone (the plant was watered).
+    func undo(_ task: CareTask) {
+        guard let t = tasks.firstIndex(where: { $0.id == task.id }) else { return }
+        withAnimation { tasks[t].doneAt = nil; tasks[t].doneNote = nil }
     }
 
     func completeAll(_ kind: CareKind) {
-        tasks(kind).forEach(complete)
+        tasks(kind).forEach { complete($0) }
     }
 
     #if DEBUG
