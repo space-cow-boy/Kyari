@@ -1,11 +1,12 @@
 // AddPlantSheet.swift
 // Small sheet that opens from "Add plant" (Figma "Sheet / Add a plant"): add a plant you own,
-// or find plants that suit your space (not built yet).
+// or find plants that suit your space (FindPlantsView).
 import SwiftUI
 
 /// Two choices. The first starts the photo + identify flow.
 struct AddPlantSheet: View {
     var onOwnPlant: () -> Void
+    var onFindPlants: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -20,10 +21,11 @@ struct AddPlantSheet: View {
 
                 Rectangle().fill(Color.kHairline).frame(height: 1).padding(.leading, 70)
 
-                // Plant suggestions come later; shown so the layout matches Figma.
-                AddOptionRow(icon: "magnifyingglass", tint: Color.kSoilChip, iconColor: Color.kSoilText,
-                             title: "Find plants for my space", subtitle: "Coming soon")
-                    .opacity(0.5)
+                Button(action: onFindPlants) {
+                    AddOptionRow(icon: "magnifyingglass", tint: Color.kSoilChip, iconColor: Color.kSoilText,
+                                 title: "Find plants for my space", subtitle: "Suggestions that suit your space's light")
+                }
+                .buttonStyle(.plain)
             }
             .padding(.horizontal, 14)
             .background(.white, in: RoundedRectangle(cornerRadius: 22, style: .continuous))

@@ -55,6 +55,7 @@ final class ShellModel {
     var openPlant: GardenPlant?   // non-nil = the plant profile page is pushed on top
     var showAddPlant = false      // the Add plant flow covers the screen
     var showAddSheet = false      // the small "Add a plant" choice sheet (My Garden)
+    var showFindPlants = false    // "Find plants for my space" covers the screen
     var addPlantIsOnboarding = false   // first time after sign-in: "Skip for now" instead of close
 
     func addPlant(onboarding: Bool = false) {
@@ -112,9 +113,15 @@ struct AppShell: View {
             AddPlantSheet(onOwnPlant: {
                 shell.showAddSheet = false
                 shell.addPlant()
+            }, onFindPlants: {
+                shell.showAddSheet = false
+                shell.showFindPlants = true
             })
             .presentationDetents([.height(280)])
             .presentationBackground(Color.kBackground)
+        }
+        .fullScreenCover(isPresented: $shell.showFindPlants) {
+            FindPlantsView().sharedEnvironment(store, garden, spaces, shell)
         }
         .fullScreenCover(isPresented: $shell.showAddPlant) {
             AddPlantFlow(isOnboarding: shell.addPlantIsOnboarding).sharedEnvironment(store, garden, spaces, shell)
