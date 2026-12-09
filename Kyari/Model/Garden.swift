@@ -160,6 +160,21 @@ final class Garden {
         save()
     }
 
+    /// Plant page menu: the plant now grows in another space. It gets a fresh spot in that scene.
+    func moveToSpace(_ plantID: String, _ space: String) {
+        guard let i = plants.firstIndex(where: { $0.id == plantID }) else { return }
+        plants[i].space = space
+        plants[i].spot = nil
+        save()
+    }
+
+    /// Plant page menu: remove the plant, its photo and its tasks.
+    func remove(_ plantID: String) {
+        plants.removeAll { $0.id == plantID }
+        tasks.removeAll { $0.plant.id == plantID }
+        save()
+    }
+
     /// Today's tasks still to do, all kinds. Home and the garden pins count only these.
     var openTasks: [CareTask] { tasks.filter { !$0.isDone } }
 
