@@ -33,3 +33,25 @@ extension Font {
         .system(size: size, weight: .heavy, design: .rounded)
     }
 }
+
+/// The two button looks used across the app.
+/// Primary: the dark green of "Add plant", white text. Secondary: the lime of the selected tab, green text.
+struct KyariButtonStyle: ButtonStyle {
+    enum Kind { case primary, secondary }
+    var kind: Kind = .primary
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 15, weight: .semibold))
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+            .foregroundStyle(kind == .primary ? .white : Color.kGreen)
+            .background(kind == .primary ? Color.kGreen : Color.kLime, in: Capsule())
+            .opacity(configuration.isPressed ? 0.7 : 1)   // a little fade while the finger is down
+    }
+}
+
+extension ButtonStyle where Self == KyariButtonStyle {
+    static var primary: KyariButtonStyle { KyariButtonStyle(kind: .primary) }
+    static var secondary: KyariButtonStyle { KyariButtonStyle(kind: .secondary) }
+}
