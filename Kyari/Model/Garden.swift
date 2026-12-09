@@ -18,6 +18,7 @@ struct GardenPlant: Identifiable, Hashable, Codable {
     var waterEveryDays: Int? = nil   // watering_every_days from the dataset, copied when added
     var lastWatered: Date? = nil
     var userPhoto: Data? = nil    // the photo the user took when adding it (small JPEG), saved with the garden
+    var spot: String? = nil       // where it stands in its space's My Garden scene, e.g. "floor-4" (GardenSpots.swift)
 
     /// Demo plants: the name is the id, as before.
     init(id: String, photo: String, dataId: Int?) {
@@ -145,6 +146,13 @@ final class Garden {
         withAnimation { plants.append(plant) }
         save()
         refreshTasks()
+    }
+
+    /// My Garden: the user dragged the plant to another spot in the scene.
+    func move(_ plantID: String, to spot: String) {
+        guard let i = plants.firstIndex(where: { $0.id == plantID }) else { return }
+        plants[i].spot = spot
+        save()
     }
 
     /// Today's tasks of one kind, in the order they were added.
