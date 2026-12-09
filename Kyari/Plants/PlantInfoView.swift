@@ -8,10 +8,14 @@ import SwiftUI
 struct PlantInfoView: View {
     let plant: GardenPlant
     @Environment(PlantStore.self) private var store
+    @Environment(Garden.self) private var garden
+    @Environment(SpaceStore.self) private var spaces
     /// `dismiss` closes whatever presented this page; for a pushed page it goes back.
     @Environment(\.dismiss) private var dismiss
     /// Which growth stage the big picture shows. Starts at the usual, full-grown look.
     @State private var stage: GrowthStage = .established
+    @State private var showMove = false
+    @State private var confirmRemove = false
 
     var body: some View {
         // Care facts for this plant, if the dataset has it. `flatMap` turns "id or nil" into "plant or nil".
@@ -50,6 +54,67 @@ struct PlantInfoView: View {
         // Plants the user added open on the stage they picked.
         .onAppear { if let s = plant.stage.flatMap(GrowthStage.init(rawValue:)) { stage = s } }
         .navigationBarBackButtonHidden()
+        .sheet(isPresented: $showMove) {
+            SpacePickerSheet(plant: care, selected: plant.space, title: "Move \(plant.name) to") { space in
+                garden.moveToSpace(plant.id, space)
+                showMove = false
+            }
+            .environment(store).environment(spaces)
+            .presentationDetents([.large])
+            .presentationDragIndicator(.visible)
+        }
+        .overlay { if confirmRemove { removeCard } }
+    }
+
+    // MARK: Menu
+
+    /// The round "..." button: move to another space, or remove (Figma "Plant profile / Plant menu").
+    private var menu: some View {
+        Menu {
+            Button { showMove = true } label: { Label("Move to another space", systemImage: "sun.max") }
+            Button(role: .destructive) { withAnimation { confirmRemove = true } } label: {
+                Label("Remove plant", systemImage: "trash")
+            }
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(Color.kInk)
+                .frame(width: 44, height: 44)
+                .background(.white, in: Circle())
+                .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
+        }
+        .accessibilityLabel("Plant options")
+    }
+
+    /// "Remove Tulsi?" card over a dimmed page (Figma "Plant profile / Remove plant").
+    private var removeCard: some View {
+        ZStack {
+            Color.black.opacity(0.35).ignoresSafeArea()
+                .onTapGesture { withAnimation { confirmRemove = false } }
+            VStack(spacing: 12) {
+                PlantThumb(plant: plant, size: 64)
+                Text("Remove \(plant.name)?").font(.heading(24)).foregroundStyle(Color.kInk)
+                Text("Its photos, care history and journey will be removed. This can't be undone.")
+                    .font(.system(size: 14)).foregroundStyle(Color.kSubtle).multilineTextAlignment(.center)
+                HStack(spacing: 10) {
+                    Button("Cancel") { withAnimation { confirmRemove = false } }
+                        .buttonStyle(PillButton(filled: false))
+                    Button("Remove") {
+                        garden.remove(plant.id)
+                        dismiss()
+                    }
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity).padding(.vertical, 12)
+                    .background(Color(hex: 0xD93A2B), in: Capsule())
+                }
+                .padding(.top, 4)
+            }
+            .padding(20)
+            .background(Color.kBackground, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .padding(.horizontal, 28)
+            .transition(.scale(scale: 0.9).combined(with: .opacity))
+        }
     }
 
     // MARK: Picture
@@ -84,6 +149,11 @@ struct PlantInfoView: View {
             }
             .padding(.leading, 16)
             .padding(.top, 60)
+
+            menu
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .padding(.trailing, 16)
+                .padding(.top, 60)
         }
         .frame(height: 380)
     }
