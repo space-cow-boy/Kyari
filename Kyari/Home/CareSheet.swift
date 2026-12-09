@@ -1,6 +1,7 @@
 // CareSheet.swift
 // The sheet that opens from a Care row (Figma "Sheet / Water", "Sheet / Soil", "Sheet / Health").
-// One card per task with numbered steps. Finishing a task removes it; when the list is empty the sheet closes.
+// One card per task with numbered steps. A finished task stays, showing when it was done
+// (Figma "Sheet / Water (done)", "Soil (done)", "Health (done)"); when all are done a banner replaces the button.
 import SwiftUI
 
 /// The care sheet for one kind of care. Lists today's tasks of that kind from the shared Garden.
@@ -11,17 +12,20 @@ struct CareSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        let tasks = garden.tasks(kind)
+        let tasks = garden.todaysTasks(kind)
+        let open = tasks.filter { !$0.isDone }.count
 
         ScrollView {
             VStack(spacing: 12) {
-                header(count: tasks.count)
-                markAllButton(count: tasks.count)
+                header(count: tasks.count, open: open)
+                if open == 0 { allDoneBanner } else { markAllButton(count: open) }
 
                 ForEach(tasks) { task in
-                    // Two closures: what "done" does, and what tapping the plant does.
+                    // Closures: what "done" does, what "undo" does, and what tapping the plant does.
                     TaskCard(task: task,
                              onDone: { garden.complete(task) },
+                             onRemind: { garden.complete(task, note: "We'll remind you in 3 days") },
+                             onUndo: { garden.undo(task) },
                              onOpenPlant: { openPlantPage(task.plant) })
                 }
             }
@@ -29,20 +33,27 @@ struct CareSheet: View {
             .padding(.top, 20)
             .padding(.bottom, 30)
         }
-        // Close the sheet by itself once the last task is gone.
-        .onChange(of: tasks.isEmpty) { _, isEmpty in
-            if isEmpty { dismiss() }
-        }
+    }
+
+    /// Soft green bar in place of the button once everything is done.
+    private var allDoneBanner: some View {
+        Label("All done for today", systemImage: "checkmark")
+            .font(.system(size: 16, weight: .semibold))
+            .foregroundStyle(Color.kGreen)
+            .frame(maxWidth: .infinity)
+            .padding(14)
+            .background(Color.kDoneTint, in: Capsule())
     }
 
     /// Icon, title (and for health a short count), and the round close button.
-    private func header(count: Int) -> some View {
+    private func header(count: Int, open: Int) -> some View {
         HStack(spacing: 12) {
             Image(kind.icon).resizable().frame(width: 48, height: 48)
             VStack(alignment: .leading, spacing: 2) {
                 Text(kind.title).font(.heading(26)).foregroundStyle(Color.kInk)
                 if kind == .health {
-                    Text("\(count) things to watch this week")
+                    Text(open == 0 ? (count == 2 ? "Both checked, nothing found" : "All checked, nothing found")
+                                   : "\(open) thing\(open == 1 ? "" : "s") to watch this week")
                         .font(.system(size: 13))
                         .foregroundStyle(Color.kSubtle)
                 }
@@ -64,7 +75,6 @@ struct CareSheet: View {
     private func markAllButton(count: Int) -> some View {
         Button {
             garden.completeAll(kind)
-            dismiss()
         } label: {
             Label(kind == .health ? "Mark All as Checked (\(count))" : "Mark All Done", systemImage: "checkmark")
                 .font(.system(size: 16, weight: .semibold))
@@ -88,6 +98,8 @@ struct CareSheet: View {
 struct TaskCard: View {
     let task: CareTask
     var onDone: () -> Void
+    var onRemind: () -> Void = {}
+    var onUndo: () -> Void = {}
     var onOpenPlant: () -> Void
 
     var body: some View {
@@ -96,25 +108,55 @@ struct TaskCard: View {
             Button(action: onOpenPlant) { titleRow }
                 .buttonStyle(.plain)
 
-            StepList(steps: task.steps)
+            if let doneAt = task.doneAt {
+                doneRow(doneAt)
+            } else {
+                StepList(steps: task.steps)
 
-            if let prevent = task.prevent {
-                Text("Prevent: \(prevent.lowercasedFirst)")
-                    .font(.system(size: 11.5))
-                    .foregroundStyle(Color.kGreen)
+                if let prevent = task.prevent {
+                    Text("Prevent: \(prevent.lowercasedFirst)")
+                        .font(.system(size: 11.5))
+                        .foregroundStyle(Color.kGreen)
+                }
             }
 
             // Health tasks are checks, so they get their own two answers instead of the big button.
-            if task.kind == .health {
+            if task.kind == .health, !task.isDone {
                 HStack(spacing: 10) {
                     Button("All clear", action: onDone).buttonStyle(PillButton(filled: true))
-                    Button("Remind me in 3 days", action: onDone).buttonStyle(PillButton(filled: false))
+                    Button("Remind me in 3 days", action: onRemind).buttonStyle(PillButton(filled: false))
                 }
             }
         }
         .padding(12)
         .background(.white, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.kHairline))
+    }
+
+    /// Green line that replaces the steps once the task is done: "Watered today, 7:40 am".
+    private func doneRow(_ time: Date) -> some View {
+        HStack {
+            Label(task.doneNote ?? doneText(time), systemImage: task.doneNote == nil ? "checkmark" : "bell")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Color.kGreen)
+            Spacer()
+            if task.kind == .health {
+                Button("Undo", action: onUndo)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color.kInk)
+                    .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 12).padding(.vertical, 9)
+        .background(Color.kDoneTint, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    private func doneText(_ time: Date) -> String {
+        switch task.kind {
+        case .water: "Watered today, \(time.clockText)"
+        case .soil: "Done today, \(time.clockText)"
+        case .health: "Checked today, looks fine"
+        }
     }
 
     private var titleRow: some View {
@@ -135,7 +177,13 @@ struct TaskCard: View {
 
             Spacer()
 
-            if let tag = task.tag {
+            if task.isDone, task.kind != .water {
+                Text(task.kind != .health ? "Done" : task.doneNote == nil ? "Checked" : "Later")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Color.kGreen)
+                    .padding(.horizontal, 10).padding(.vertical, 4)
+                    .background(Color.kDoneTint, in: Capsule())
+            } else if let tag = task.tag {
                 Text(tag)
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(Color.kSoilText)
@@ -202,4 +250,18 @@ private extension String {
 
 #Preview("Health") {
     CareSheet(kind: .health).previewEnvironment()
+}
+
+/// Figma "Sheet / Water (done)": every water task finished.
+#Preview("Water (done)") {
+    let garden = Garden.demo
+    garden.completeAll(.water)
+    return CareSheet(kind: .water).previewEnvironment().environment(garden)
+}
+
+extension Date {
+    /// "7:40 am": the short clock time used in done rows.
+    var clockText: String {
+        formatted(.dateTime.hour(.defaultDigits(amPM: .abbreviated)).minute()).lowercased()
+    }
 }
