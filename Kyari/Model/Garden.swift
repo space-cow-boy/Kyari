@@ -19,6 +19,19 @@ struct GardenPlant: Identifiable, Hashable, Codable {
     var lastWatered: Date? = nil
     var userPhoto: Data? = nil    // the photo the user took when adding it (small JPEG), saved with the garden
     var spot: String? = nil       // where it stands in its space's My Garden scene, e.g. "floor-4" (GardenSpots.swift)
+    var journey: [JourneyPhoto]? = nil   // photos added later from the plant page, oldest first
+
+    /// Every photo of this plant in date order: the one taken when it was added, then the journey photos.
+    var journeyPhotos: [JourneyPhoto] {
+        var all = journey ?? []
+        if let userPhoto { all.insert(JourneyPhoto(id: "first", date: addedAt, note: "Added to the garden", image: userPhoto), at: 0) }
+        return all
+    }
+
+    /// Day 1 is the day it was added.
+    func day(of date: Date, calendar: Calendar = .current) -> Int {
+        (calendar.dateComponents([.day], from: calendar.startOfDay(for: addedAt), to: calendar.startOfDay(for: date)).day ?? 0) + 1
+    }
 
     /// Demo plants: the name is the id, as before.
     init(id: String, photo: String, dataId: Int?) {
@@ -168,6 +181,13 @@ final class Garden {
         save()
     }
 
+    /// Plant page: a new photo for the growth journey.
+    func addJourneyPhoto(_ plantID: String, image: Data, note: String?, at date: Date = .now) {
+        guard let i = plants.firstIndex(where: { $0.id == plantID }) else { return }
+        plants[i].journey = (plants[i].journey ?? []) + [JourneyPhoto(date: date, note: note, image: image)]
+        save()
+    }
+
     /// Plant page menu: remove the plant, its photo and its tasks.
     func remove(_ plantID: String) {
         plants.removeAll { $0.id == plantID }
@@ -273,4 +293,12 @@ extension Garden {
         g.refreshTasks()
         return g
     }
+}
+
+/// One photo on a plant's growth journey.
+struct JourneyPhoto: Identifiable, Hashable, Codable {
+    var id = UUID().uuidString
+    var date: Date
+    var note: String?
+    var image: Data       // small JPEG
 }
