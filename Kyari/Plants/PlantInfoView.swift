@@ -16,6 +16,12 @@ struct PlantInfoView: View {
     @State private var stage: GrowthStage = .established
     @State private var showMove = false
     @State private var confirmRemove = false
+    @State private var showAddPhoto = false
+    @State private var showReplay = false
+    @State private var toast: String?
+
+    /// The saved copy, so new journey photos show up straight away.
+    private var current: GardenPlant { garden.plants.first { $0.id == plant.id } ?? plant }
 
     var body: some View {
         // Care facts for this plant, if the dataset has it. `flatMap` turns "id or nil" into "plant or nil".
@@ -31,12 +37,14 @@ struct PlantInfoView: View {
                     if let care {
                         needs(care)
                         growthStages(care)
+                        journey
                         textSection("Through the year", text: care.indiaSeasons)
                         textSection("Watch out for", text: care.commonPests)
                     } else {
                         Text("Care details for this plant are coming soon.")
                             .font(.system(size: 15))
                             .foregroundStyle(Color.kSubtle)
+                        journey
                     }
                 }
                 .padding(20)
@@ -64,6 +72,29 @@ struct PlantInfoView: View {
             .presentationDragIndicator(.visible)
         }
         .overlay { if confirmRemove { removeCard } }
+        .overlay(alignment: .bottom) {
+            if let toast {
+                Label(toast, systemImage: "checkmark")
+                    .font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
+                    .padding(.horizontal, 18).padding(.vertical, 11)
+                    .background(Color.kInk.opacity(0.92), in: Capsule())
+                    .padding(.bottom, 24)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .fullScreenCover(isPresented: $showAddPhoto) {
+            AddJourneyPhotoFlow(plant: current) {
+                withAnimation { toast = "Photo added to \(plant.name) journey" }
+                Task { try? await Task.sleep(for: .seconds(2.5)); withAnimation { toast = nil } }
+            }
+            .environment(garden)
+        }
+        .fullScreenCover(isPresented: $showReplay) { JourneyReplay(plant: current) }
+    }
+
+    /// Photos over time, the replay and "Add photo" (JourneyViews.swift).
+    private var journey: some View {
+        GrowthJourneySection(plant: current, onAddPhoto: { showAddPhoto = true }, onReplay: { showReplay = true })
     }
 
     // MARK: Menu
