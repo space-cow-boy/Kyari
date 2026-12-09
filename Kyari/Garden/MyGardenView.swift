@@ -371,7 +371,7 @@ struct MyGardenView: View {
     /// A plant needs care if any of today's tasks is for it.
     private func needsCare(_ plant: GardenPlant?) -> Bool {
         guard let plant else { return false }
-        return garden.tasks.contains { $0.plant.id == plant.id }
+        return garden.openTasks.contains { $0.plant.id == plant.id }
     }
 }
 

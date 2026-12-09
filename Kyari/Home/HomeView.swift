@@ -10,7 +10,7 @@ struct HomeView: View {
 
     /// Figma's sleepy mascot shows when nothing is due; the happy one when there is work or no plants yet.
     private var mascotRelaxed: Bool {
-        !garden.plants.isEmpty && garden.tasks.isEmpty
+        !garden.plants.isEmpty && garden.openTasks.isEmpty
     }
 
     var body: some View {
@@ -76,7 +76,7 @@ struct HomeView: View {
     /// One short line under the greeting, built from the garden (no weather yet: that needs an on-device source).
     private var todayLine: String {
         if garden.plants.isEmpty { return "Let's start your garden." }
-        let due = Set(garden.tasks.map(\.plant.id)).count   // plants with something to do today
+        let due = Set(garden.openTasks.map(\.plant.id)).count   // plants with something to do today
         switch due {
         case 0: return "Your plants are all set today."
         case 1: return "1 plant needs you today."
