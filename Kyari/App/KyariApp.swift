@@ -86,7 +86,7 @@ struct AppShell: View {
                     switch shell.tab {
                     case .home: HomeView()
                     case .garden: MyGardenView()
-                    case .diagnosis: DiagnosisPlaceholder()
+                    case .diagnosis: DiagnosisView()
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -202,16 +202,6 @@ struct ProfileButton: View {
                 .overlay(Circle().stroke(Color.kHairline))
         }
         .buttonStyle(.plain)
-    }
-}
-
-/// Diagnosis is on hold until its redesign (Ishant, 30 Nov).
-struct DiagnosisPlaceholder: View {
-    var body: some View {
-        VStack(spacing: 8) {
-            Text("Diagnosis").font(.heading(34)).foregroundStyle(Color.kInk)
-            Text("Coming soon").foregroundStyle(Color.kSubtle)
-        }
     }
 }
 
