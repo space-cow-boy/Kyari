@@ -8,6 +8,8 @@ import SwiftUI
 struct CameraView: View {
     var onPhoto: (UIImage) -> Void
     var onClose: () -> Void
+    /// The line over the camera. Add plant uses the default; Diagnosis asks for a close leaf.
+    var hint: String = "Fit the leaves and pot in the frame"
 
     @State private var camera = CameraModel()
     /// The item chosen in the photo library picker. Changing it loads the image (see `.onChange`).
@@ -74,7 +76,7 @@ struct CameraView: View {
                         .frame(width: 44, height: 44)
                         .background(.black.opacity(0.35), in: Circle())
                 }
-                Text(hint)
+                Text(hintText)
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 14).padding(.vertical, 8)
@@ -86,10 +88,10 @@ struct CameraView: View {
         }
     }
 
-    private var hint: String {
+    private var hintText: String {
         if camera.accessDenied { return "Allow camera access in Settings, or pick a photo" }
         if !camera.isAvailable { return "No camera here. Tap the shutter to use a sample" }
-        return "Fit the leaves and pot in the frame"
+        return hint
     }
 
     /// Bottom bar: gallery on the left, shutter in the middle.
