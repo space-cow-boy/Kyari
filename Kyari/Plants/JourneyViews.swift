@@ -133,7 +133,8 @@ struct AddJourneyPhotoFlow: View {
                 .padding(.bottom, 10)
                 .background(Color.kBackground, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
             }
-            .ignoresSafeArea(edges: .bottom)
+            // Only the screen edge, not the keyboard: the panel rises with the keyboard so the note stays visible.
+            .ignoresSafeArea(.container, edges: .bottom)
         } else {
             CameraView(onPhoto: { photo = $0 }, onClose: { dismiss() })
         }
