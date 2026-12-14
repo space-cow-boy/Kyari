@@ -13,6 +13,13 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		AA0000000000000000000002 /* Kyari */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFolders = (
+				Diagnosis,
+				Find,
+				Identify,
+				Resources/Photos,
+				Spaces,
+			);
 			path = Kyari;
 			sourceTree = "<group>";
 		};
