@@ -74,6 +74,8 @@ struct LoginArt: View {
 struct WelcomeCard: View {
     let dark: Bool
     var onSignIn: () -> Void
+    /// Shown on the Account screen ("Signed in with Apple").
+    @AppStorage("signInMethod") private var signInMethod = "Apple"
 
     var body: some View {
         VStack(spacing: 0) {
@@ -90,7 +92,7 @@ struct WelcomeCard: View {
                 .padding(.bottom, 34)
 
             VStack(spacing: 10) {
-                Button(action: onSignIn) {
+                Button { signInMethod = "Google"; onSignIn() } label: {
                     HStack(spacing: 8) {
                         Image("signin_google_logo").resizable().frame(width: 20, height: 20)
                         Text("Continue with Google").font(.system(size: 18)).foregroundStyle(Color(hex: 0x007AFF))
@@ -101,7 +103,7 @@ struct WelcomeCard: View {
                     .overlay(Capsule().stroke(Color(hex: 0x8C8C8C), lineWidth: 1.5))
                 }
 
-                Button(action: onSignIn) {
+                Button { signInMethod = "Apple"; onSignIn() } label: {
                     Label("Continue with Apple", systemImage: "apple.logo")
                         .font(.system(size: 18))
                         .foregroundStyle(.white)

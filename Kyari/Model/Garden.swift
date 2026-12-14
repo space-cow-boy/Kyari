@@ -234,16 +234,17 @@ final class Garden {
         tasks(kind).forEach { complete($0) }
     }
 
-    #if DEBUG
-    /// Settings (debug builds): swap in the Figma demo, or wipe the saved garden to test a new user.
-    func loadDemo() {
-        let demo = Garden.demo
-        plants = demo.plants; tasks = demo.tasks; isDemo = true
-    }
-
+    /// Wipe the saved garden: Account > Delete account, and the debug "Start as a new user".
     func removeAll() {
         isDemo = false; plants = []; tasks = []
         save()
+    }
+
+    #if DEBUG
+    /// Settings (debug builds): swap in the Figma demo to see the Figma story.
+    func loadDemo() {
+        let demo = Garden.demo
+        plants = demo.plants; tasks = demo.tasks; isDemo = true
     }
     #endif
 }

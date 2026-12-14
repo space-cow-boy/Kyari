@@ -138,6 +138,15 @@ struct AppShell: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { garden.refreshTasks() }
         }
+        // Watering reminders follow the garden: adding a plant or watering one moves its notification.
+        .onChange(of: garden.plants) { _, plants in
+            Task {
+                await CareReminders.reschedule(
+                    plants: plants,
+                    enabled: UserDefaults.standard.bool(forKey: CareReminders.enabledKey),
+                    minutes: UserDefaults.standard.object(forKey: CareReminders.minutesKey) as? Int ?? CareReminders.defaultMinutes)
+            }
+        }
         .sheet(item: $shell.careSheet) { kind in
             CareSheet(kind: kind)
                 .sharedEnvironment(store, garden, spaces, shell)
