@@ -33,10 +33,9 @@ struct GrowthJourneySection: View {
                     .defaultScrollAnchor(photos.count > 4 ? .trailing : .leading)   // keep the newest in view
                 }
                 HStack(spacing: 10) {
-                    Button(action: onReplay) { Label("Watch the replay", systemImage: "play.fill") }
+                    // Always the full #0B6B35 green (Figma); it only plays once there are two photos.
+                    Button { if photos.count >= 2 { onReplay() } } label: { Label("Watch the replay", systemImage: "play.fill") }
                         .buttonStyle(.primary)
-                        .disabled(photos.count < 2)
-                        .opacity(photos.count < 2 ? 0.5 : 1)
                     Button(action: onAddPhoto) { Label("Add photo", systemImage: "camera") }
                         .buttonStyle(.secondary)
                 }
@@ -101,8 +100,12 @@ struct AddJourneyPhotoFlow: View {
     var body: some View {
         if let photo {
             ZStack(alignment: .bottom) {
-                Image(uiImage: photo).resizable().scaledToFill()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity).clipped().ignoresSafeArea()
+                // The photo sits in an overlay so its size can't stretch the screen: a wide photo is
+                // cropped to the screen instead of pushing the text and buttons off the edges.
+                Color.black
+                    .overlay { Image(uiImage: photo).resizable().scaledToFill() }
+                    .clipped()
+                    .ignoresSafeArea()
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Add to \(plant.name) journey").font(.heading(24)).foregroundStyle(Color.kInk)
                     Text("Today, Day \(plant.day(of: .now))")

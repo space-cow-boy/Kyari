@@ -181,6 +181,14 @@ final class Garden {
         save()
     }
 
+    /// Plant page > Details > Care: the user tells us when they last watered, so the schedule starts from there.
+    func setLastWatered(_ plantID: String, _ date: Date) {
+        guard let i = plants.firstIndex(where: { $0.id == plantID }) else { return }
+        plants[i].lastWatered = date
+        save()
+        refreshTasks()
+    }
+
     /// Plant page: a new photo for the growth journey.
     func addJourneyPhoto(_ plantID: String, image: Data, note: String?, at date: Date = .now) {
         guard let i = plants.firstIndex(where: { $0.id == plantID }) else { return }
