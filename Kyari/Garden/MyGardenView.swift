@@ -357,7 +357,6 @@ struct MyGardenView: View {
             .buttonStyle(.plain)
             Spacer()
         }
-        .overlay { Image("page_dots").resizable().frame(width: 56, height: 24) }
     }
 
     /// A plant needs care if any of today's tasks is for it.
