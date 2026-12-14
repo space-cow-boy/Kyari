@@ -13,7 +13,7 @@ struct GardenItem: Identifiable {
     let pin: CGPoint          // top-left corner of the name pin
     let base: CGPoint         // bottom of the pot (top of the hook for hanging plants) in the Figma layout
     let home: String          // the spot it stands in on the Figma screen (GardenSpots.swift)
-    let kinds: Set<SpotKind>  // where this artwork can go: only Tulsi goes on the shelf, only baskets hang
+    let kinds: Set<SpotKind>  // where this artwork can go: pots on the floor or the shelf, baskets only on hooks
 }
 
 /// The balcony layout copied from Figma. An enum with only static values is just a namespace:
@@ -25,15 +25,15 @@ enum BalconyScene {
         GardenItem(id: "Money plant", dataId: 2, plant: "gplant_money", plantFrame: CGRect(x: 0, y: 0, width: 124, height: 270.5),
                    pin: CGPoint(x: 10, y: 141), base: CGPoint(x: 62, y: 0), home: "hang-0", kinds: [.hanging]),
         GardenItem(id: "Tulsi", dataId: nil, plant: "gplant_tulsi", plantFrame: CGRect(x: 323, y: 93, width: 62, height: 148.5),
-                   pin: CGPoint(x: 318, y: 182), base: CGPoint(x: 354, y: 241), home: "shelf", kinds: [.shelf]),
+                   pin: CGPoint(x: 318, y: 182), base: CGPoint(x: 354, y: 241), home: "shelf", kinds: [.floor, .shelf]),
         GardenItem(id: "Chinese Hibiscus", dataId: 67, plant: "gplant_hibiscus", plantFrame: CGRect(x: 238.5, y: 320, width: 86.5, height: 119),
-                   pin: CGPoint(x: 215, y: 384), base: CGPoint(x: 282, y: 439), home: "floor-2", kinds: [.floor]),
+                   pin: CGPoint(x: 215, y: 384), base: CGPoint(x: 282, y: 439), home: "floor-2", kinds: [.floor, .shelf]),
         GardenItem(id: "Marigold", dataId: 903, plant: "gplant_marigold", plantFrame: CGRect(x: 33, y: 359.5, width: 74.5, height: 123),
-                   pin: CGPoint(x: 25, y: 418), base: CGPoint(x: 70, y: 482), home: "floor-0", kinds: [.floor]),
+                   pin: CGPoint(x: 25, y: 418), base: CGPoint(x: 70, y: 482), home: "floor-0", kinds: [.floor, .shelf]),
         GardenItem(id: "Spider plant", dataId: 12, plant: "gplant_spider", plantFrame: CGRect(x: 157.5, y: 401.5, width: 244.5, height: 219.5),
-                   pin: CGPoint(x: 244, y: 468), base: CGPoint(x: 296, y: 528), home: "floor-5", kinds: [.floor]),
+                   pin: CGPoint(x: 244, y: 468), base: CGPoint(x: 296, y: 528), home: "floor-5", kinds: [.floor, .shelf]),
         GardenItem(id: "Aloe vera", dataId: 62, plant: "gplant_aloe", plantFrame: CGRect(x: 62, y: 426.5, width: 160.5, height: 121.5),
-                   pin: CGPoint(x: 89, y: 479), base: CGPoint(x: 142, y: 544), home: "floor-4", kinds: [.floor]),
+                   pin: CGPoint(x: 89, y: 479), base: CGPoint(x: 142, y: 544), home: "floor-4", kinds: [.floor, .shelf]),
     ]
 }
 
@@ -438,40 +438,51 @@ struct WeatherCard: View {
 /// A plant's shadow, worked out from where it stands and how big it is drawn, so it follows the plant.
 /// Floor plants: a dark patch under the pot plus a soft one stretching right, the way the railing's
 /// shadows fall in the balcony picture (light from the left). Hanging and shelf plants: a soft dark
-/// copy of the plant on the wall just behind it.
+/// copy of the plant on the wall just behind it. Every pot also gets a dark contact shadow where it stands.
 struct PlantShadow: View {
     let item: GardenItem
     let spot: GardenSpot
 
     private let ink = Color(hex: 0x2A2118)
 
+    /// Width of each pot's base at Figma size, measured from the plant pictures (the leaves don't count).
+    private static let potWidths: [String: CGFloat] = [
+        "Tulsi": 33, "Marigold": 37, "Chinese Hibiscus": 35, "Aloe vera": 42, "Spider plant": 46,
+    ]
+
     var body: some View {
         let frame = item.place(item.plantFrame, in: spot)
         let k = frame.height / item.plantFrame.height
-        // The pot is about 60 points wide at full size; the leaves decide how long the shadow is.
-        let pot = 60 * k
+        let pot = (Self.potWidths[item.id] ?? 40) * k
+        // The leaves decide how long the soft floor shadow is.
         let length = min(frame.width, 170 * k) * 1.1
 
-        if spot.kind == .floor {
-            ZStack(alignment: .topLeading) {
+        ZStack(alignment: .topLeading) {
+            if spot.kind == .floor {
+                // Soft shadow stretching right, the way the railing's shadows fall (light from the left).
                 Ellipse()
-                    .fill(ink.opacity(0.22))
-                    .frame(width: length, height: pot * 0.38)
+                    .fill(ink.opacity(0.2))
+                    .frame(width: length, height: pot * 0.55)
                     .blur(radius: 6 * k)
-                    .offset(x: spot.anchor.x - pot * 0.3, y: spot.anchor.y - pot * 0.3)
-                Ellipse()
-                    .fill(ink.opacity(0.35))
-                    .frame(width: pot * 1.05, height: pot * 0.22)
-                    .blur(radius: 3 * k)
-                    .offset(x: spot.anchor.x - pot * 0.5, y: spot.anchor.y - pot * 0.14)
+                    .offset(x: spot.anchor.x - pot * 0.4, y: spot.anchor.y - pot * 0.3)
+            } else {
+                // A soft dark copy of the plant on the wall just behind it.
+                Image(item.plant).renderingMode(.template).resizable().scaledToFill()
+                    .foregroundStyle(ink)
+                    .frame(width: frame.width, height: frame.height)
+                    .blur(radius: 5)
+                    .opacity(0.16)
+                    .offset(x: frame.minX + 10, y: frame.minY + 8)
             }
-        } else {
-            Image(item.plant).renderingMode(.template).resizable().scaledToFill()
-                .foregroundStyle(ink)
-                .frame(width: frame.width, height: frame.height)
-                .blur(radius: 5)
-                .opacity(0.16)
-                .offset(x: frame.minX + 10, y: frame.minY + 8)
+            if spot.kind != .hanging {
+                // Contact shadow: a dark oval right where the pot touches the floor or shelf, a little wider
+                // than the pot and reaching just below its bottom edge, so the pot sits on the ground.
+                Ellipse()
+                    .fill(ink.opacity(0.55))
+                    .frame(width: pot * 1.25, height: pot * 0.3)
+                    .blur(radius: 2.5 * k)
+                    .offset(x: spot.anchor.x - pot * 0.625, y: spot.anchor.y - pot * 0.2)
+            }
         }
     }
 }

@@ -2,7 +2,7 @@
 // Where plants can stand in the My Garden balcony scene, and how a plant's Figma artwork is drawn in any spot.
 // Figma "My Garden / Balcony" (235:2731) has one plant hanging, one on the wall shelf and four on the floor.
 // Figma has no grid, so the spots are laid out on the balcony picture by hand: nine floor spots, one in the
-// middle of each tile of the three tile rows, the shelf (Tulsi only) and two hooks (hanging plants only).
+// middle of each tile of the three tile rows, the shelf (any potted plant) and two hooks (hanging plants only).
 // The Figma plants start where Figma puts them. All numbers are Figma scene points (402 x 635).
 import SwiftUI
 
@@ -65,14 +65,15 @@ extension GardenItem {
 
     func fits(_ spot: GardenSpot) -> Bool { kinds.contains(spot.kind) }
 
-    /// The floor depth the artwork was drawn for, from where Figma puts it. Only floor artwork goes on the floor.
-    private var floorDepth: CGFloat { GardenSpot.depth(at: base.y) }
+    /// The floor depth the artwork was drawn for, from where Figma puts it. Tulsi is drawn on the shelf,
+    /// at about the size of a pot in the back row, so it counts as drawn there (0.8).
+    private var floorDepth: CGFloat { homeSpot.kind == .floor ? GardenSpot.depth(at: base.y) : 0.8 }
 
     /// How much bigger or smaller the artwork is drawn in a spot than in its Figma spot.
     func scale(in spot: GardenSpot) -> CGFloat {
         switch spot.kind {
         case .floor: spot.depth / floorDepth
-        case .shelf: min(1, 150 / plantFrame.height)   // keep shelf plants about Tulsi's size
+        case .shelf: min(1, 150 / plantFrame.height, 110 / plantFrame.width)   // about Tulsi's size; wide plants fit the shelf
         case .hanging: 1
         }
     }
