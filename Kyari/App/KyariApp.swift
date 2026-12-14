@@ -71,6 +71,11 @@ final class ShellModel {
 /// tab bar included, the way the Figma plant page looks.
 struct AppShell: View {
     var onSignOut: () -> Void
+
+    init(onSignOut: @escaping () -> Void) {
+        self.onSignOut = onSignOut
+        TabBarLook.apply()
+    }
     @State private var shell = ShellModel()
     @Environment(Garden.self) private var garden
     @Environment(PlantStore.self) private var store
@@ -83,20 +88,22 @@ struct AppShell: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                // `Group` lets the switch return different views; they all get the same frame below.
-                Group {
-                    switch shell.tab {
-                    case .home: HomeView()
-                    case .garden: MyGardenView()
-                    case .diagnosis: DiagnosisView()
+            // The native iOS tab bar (floating glass on iOS 26). Kyari green marks the selected tab.
+            TabView(selection: $shell.tab) {
+                ForEach(AppTab.allCases, id: \.self) { tab in
+                    Group {
+                        switch tab {
+                        case .home: HomeView()
+                        case .garden: MyGardenView()
+                        case .diagnosis: DiagnosisView()
+                        }
                     }
+                    .background(Color.kBackground)
+                    .tabItem { Label { Text(tab.title) } icon: { Image(tab.icon).renderingMode(.template) } }
+                    .tag(tab)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-                TabBar(selected: $shell.tab)
             }
-            .background(Color.kBackground)
+            .tint(Color.kGreen)
             // We draw our own headers, so the system navigation bar stays hidden.
             .toolbar(.hidden, for: .navigationBar)
             // When `openPlant` is set, push the plant page. Clearing it (the back button) pops it.
@@ -168,37 +175,22 @@ extension View {
     }
 }
 
-/// White bar with a hairline on top; the selected tab sits in a lime pill (Figma "Tab bar").
-struct TabBar: View {
-    /// `@Binding` means the tab bar changes the parent's `tab` value directly.
-    @Binding var selected: AppTab
-
-    var body: some View {
-        HStack(alignment: .top) {
-            // `id: \.self` tells ForEach to tell the tabs apart by their own value.
-            ForEach(AppTab.allCases, id: \.self) { tab in
-                let isSelected = tab == selected
-                Button { selected = tab } label: {
-                    VStack(spacing: 2) {
-                        // `.template` drops the icon's own colour so `foregroundStyle` can tint it.
-                        Image(tab.icon).renderingMode(.template).resizable().frame(width: 26, height: 26)
-                        Text(tab.title).font(.system(size: 12, weight: isSelected ? .bold : .semibold))
-                    }
-                    .foregroundStyle(isSelected ? Color.kGreen : Color.kInk)
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 7)
-                    .background(isSelected ? Color.kLime : .clear, in: RoundedRectangle(cornerRadius: 22))
-                }
-                .buttonStyle(.plain)   // no default blue tint / highlight
-
-                if tab != AppTab.allCases.last { Spacer(minLength: 0) }
-            }
+/// Before iOS 26 the native tab bar has no highlight behind the selected tab, so we draw the Figma
+/// lime pill there. iOS 26 draws its own glass highlight; only the green tint (set on the TabView) applies.
+enum TabBarLook {
+    static func apply() {
+        if #available(iOS 26, *) { return }
+        let size = CGSize(width: 96, height: 46)
+        let pill = UIGraphicsImageRenderer(size: size).image { _ in
+            UIColor(Color.kLime).setFill()
+            UIBezierPath(roundedRect: CGRect(origin: .zero, size: size).insetBy(dx: 0, dy: 1), cornerRadius: 22).fill()
         }
-        .padding(.horizontal, 26)
-        .padding(.top, 8)
-        .frame(maxWidth: .infinity)
-        .background(.white)
-        .overlay(alignment: .top) { Rectangle().fill(Color.kHairline).frame(height: 1) }
+        let look = UITabBarAppearance()
+        look.configureWithDefaultBackground()
+        look.selectionIndicatorImage = pill
+        UITabBar.appearance().standardAppearance = look
+        UITabBar.appearance().scrollEdgeAppearance = look
+        UITabBar.appearance().selectionIndicatorImage = pill   // older property; SwiftUI's TabView reads this one
     }
 }
 
@@ -237,8 +229,4 @@ extension View {
 
 #Preview("App") {
     AppShell(onSignOut: {}).previewEnvironment()
-}
-
-#Preview("Tab bar") {
-    TabBar(selected: .constant(.garden))   // `.constant` = a fixed value, fine for a preview
 }
