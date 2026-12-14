@@ -14,6 +14,7 @@ struct AccountView: View {
     @Environment(Garden.self) private var garden
     @Environment(SpaceStore.self) private var spaces
     @Environment(ShellModel.self) private var shell
+    @Environment(SavedPlants.self) private var saved
     @Environment(\.dismiss) private var dismiss
 
     @AppStorage("signInMethod") private var signInMethod = "Apple"
@@ -50,7 +51,7 @@ struct AccountView: View {
             .confirmationDialog("Delete your account?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Delete account", role: .destructive, action: deleteEverything)
             } message: {
-                Text("This removes your plants, spaces, leaf check reports and settings from this phone. It can't be undone.")
+                Text("This removes your plants, spaces, saved plants, leaf check reports and settings from this phone. It can't be undone.")
             }
         }
         .presentationDetents([.large])
@@ -92,7 +93,9 @@ struct AccountView: View {
                 AccountRow(title: "Plants", value: "\(garden.plants.count)")
             }
             AccountDivider()
-            AccountRow(title: "Saved plants", value: "Soon", chevron: false, dimmed: true)
+            NavigationLink { SavedPlantsView() } label: {
+                AccountRow(title: "Saved plants", value: "\(saved.items.count)")
+            }
             AccountDivider()
             NavigationLink { LocationView() } label: {
                 AccountRow(title: "Location", subtitle: "Used for sun hours and weather",
@@ -182,6 +185,7 @@ struct AccountView: View {
     private func deleteEverything() {
         garden.removeAll()
         spaces.removeAll()
+        saved.removeAll()
         try? FileManager.default.removeItem(at: DiagnosisHistory.defaultFileURL)
         Task { await CareReminders.reschedule(plants: [], enabled: false, minutes: reminderMinutes) }
         for key in ["signInMethod", "userCity", CareReminders.enabledKey, CareReminders.minutesKey,

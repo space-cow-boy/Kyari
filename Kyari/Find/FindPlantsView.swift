@@ -4,7 +4,7 @@
 // best fits first. "Plant now" adds the plant to the garden as a seed in that space.
 //
 // Differences from Figma, because of the data: the kinds are the dataset's own groups (it has no vegetables
-// and one herb), and there's no "Good to plant now" by season or "Save" list yet.
+// and one herb), and there's no "Good to plant now" by season. The bookmark saves a plant to Saved Plants.
 import SwiftUI
 
 /// What kind of plant the user wants, mapped onto the dataset's sub_category groups.
@@ -208,6 +208,7 @@ struct FindPlantsResults: View {
 
     @Environment(PlantStore.self) private var store
     @Environment(Garden.self) private var garden
+    @Environment(SavedPlants.self) private var saved
     @Environment(\.dismiss) private var dismiss
     /// Plants added from this list, so their button turns into "Added".
     @State private var added: Set<String> = []
@@ -262,7 +263,16 @@ struct FindPlantsResults: View {
         HStack(spacing: 12) {
             picture(plant)
             VStack(alignment: .leading, spacing: 4) {
-                Text(plant.commonName).font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.kInk)
+                HStack(alignment: .top) {
+                    Text(plant.commonName).font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.kInk)
+                    Spacer(minLength: 4)
+                    // Save for later: it shows up in Account > Saved plants.
+                    Button { saved.toggle(plant.plantId, space: space.name) } label: {
+                        Image(systemName: saved.contains(plant.plantId) ? "bookmark.fill" : "bookmark")
+                            .font(.system(size: 17)).foregroundStyle(Color.kGreen)
+                    }
+                    .accessibilityLabel(saved.contains(plant.plantId) ? "Remove from saved plants" : "Save for later")
+                }
                 Text(plant.scientificName).font(.system(size: 13)).italic().foregroundStyle(Color.kSubtle)
                 Label(fit.verdict == .good ? "Good for your \(space.name.lowercased())" : fit.text, systemImage: fit.verdict == .good ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
                     .font(.system(size: 13, weight: .medium))

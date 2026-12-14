@@ -11,6 +11,7 @@ struct KyariApp: App {
     @State private var store = PlantStore()   // care facts + plant pictures
     @State private var garden = Garden.loadSaved()   // the user's plants (saved on the phone) and today's tasks
     @State private var spaces = SpaceStore.loadSaved()   // where the plants grow (saved on the phone)
+    @State private var saved = SavedPlants.loadSaved()   // plants to buy later (saved on the phone)
 
     var body: some Scene {
         WindowGroup {
@@ -18,6 +19,7 @@ struct KyariApp: App {
                 .environment(store)
                 .environment(garden)
                 .environment(spaces)
+                .environment(saved)
         }
     }
 }
@@ -73,6 +75,7 @@ struct AppShell: View {
     @Environment(Garden.self) private var garden
     @Environment(PlantStore.self) private var store
     @Environment(SpaceStore.self) private var spaces
+    @Environment(SavedPlants.self) private var saved
     @Environment(\.scenePhase) private var scenePhase
     /// Set by RootView when the user signs in with an empty garden: show the stage question (Figma 79) once.
     /// Skipping it lands on the empty Home, which has its own "Add your first plant" button.
@@ -105,7 +108,7 @@ struct AppShell: View {
         // Sheets and covers get the shared data passed in explicitly: their content is a separate
         // view tree, and a missing @Environment object crashes the app (seen with the care sheet).
         .sheet(isPresented: $shell.showProfile) {
-            SettingsView(onSignOut: onSignOut).sharedEnvironment(store, garden, spaces, shell)
+            SettingsView(onSignOut: onSignOut).sharedEnvironment(store, garden, spaces, shell, saved)
         }
         // `sheet(item:)` opens when careSheet gets a value and closes when it goes back to nil.
         // "A plant I own" closes the sheet, then opens the camera flow.
@@ -121,10 +124,10 @@ struct AppShell: View {
             .presentationBackground(Color.kBackground)
         }
         .fullScreenCover(isPresented: $shell.showFindPlants) {
-            FindPlantsView().sharedEnvironment(store, garden, spaces, shell)
+            FindPlantsView().sharedEnvironment(store, garden, spaces, shell, saved)
         }
         .fullScreenCover(isPresented: $shell.showAddPlant) {
-            AddPlantFlow(isOnboarding: shell.addPlantIsOnboarding).sharedEnvironment(store, garden, spaces, shell)
+            AddPlantFlow(isOnboarding: shell.addPlantIsOnboarding).sharedEnvironment(store, garden, spaces, shell, saved)
         }
         // Step 3 of the first sign-in (see RootView.swift): open the stage question right after login.
         // `.task` runs once the shell is on screen, so the cover has a view to present from.
@@ -149,7 +152,7 @@ struct AppShell: View {
         }
         .sheet(item: $shell.careSheet) { kind in
             CareSheet(kind: kind)
-                .sharedEnvironment(store, garden, spaces, shell)
+                .sharedEnvironment(store, garden, spaces, shell, saved)
                 .presentationDetents([.medium, .large])   // half height first, can be pulled up to full
                 .presentationDragIndicator(.visible)      // the small grey handle at the top
                 .presentationBackground(Color.kBackground)
@@ -159,8 +162,9 @@ struct AppShell: View {
 
 extension View {
     /// The shared objects every screen may read.
-    func sharedEnvironment(_ store: PlantStore, _ garden: Garden, _ spaces: SpaceStore, _ shell: ShellModel) -> some View {
-        environment(store).environment(garden).environment(spaces).environment(shell)
+    func sharedEnvironment(_ store: PlantStore, _ garden: Garden, _ spaces: SpaceStore, _ shell: ShellModel,
+                           _ saved: SavedPlants) -> some View {
+        environment(store).environment(garden).environment(spaces).environment(shell).environment(saved)
     }
 }
 
@@ -226,6 +230,7 @@ extension View {
             .environment(Garden.demo)
             .environment(SpaceStore.demo)
             .environment(ShellModel())
+            .environment(SavedPlants())
     }
 }
 #endif
